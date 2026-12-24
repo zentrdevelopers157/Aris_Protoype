@@ -17,6 +17,9 @@ The Augma silhouette shown in the reference set is the intended finalized device
 - [Sketchfab model register](research/sketchfab-models.md) — resolved model links, metadata, and download/license status.
 - [Sources](research/sources.md) — links and provenance.
 - [Prototype 1 engineering plan](engineering/prototype-1/README.md) — proposed scope, decisions, work breakdown, and BOM template.
+- [Current technology landscape](research/current-technology.md) — direct retinal display, compute, privacy, and safety references.
+- [P1 system architecture](engineering/prototype-1/system-architecture.md) — proposed modular internal layout under the confirmed constraints.
+- [Privacy model](engineering/prototype-1/privacy-model.md) — P1 data flow and privacy requirements.
 - [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
 
 ## Evidence labels

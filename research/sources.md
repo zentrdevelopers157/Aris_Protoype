@@ -32,6 +32,21 @@ The video description also lists these links. They are recorded for provenance, 
 
 - [Microsoft Learn: HoloLens 2 hardware](https://learn.microsoft.com/en-us/hololens/hololens2-hardware) — official hardware and sensing specifications used to distinguish present mixed-reality capabilities from the fictional Augma brain-interface claims.
 
+## Retinal display, compute, and safety research
+
+Checked 24 December 2026. These are technical references, not approved ARIS components.
+
+- [QD Laser: VISIRIUM technology](https://www.qdlaser.com/module/pdf/eyeware/VISIRIUM_Technology_en.pdf) — manufacturer explanation of RGB laser/MEMS direct retinal projection and pupil alignment.
+- [QD Laser: RETISSA Display II](https://www.qdlaser.com/news/394/) — manufacturer product reference for a 720p-equivalent, 60 Hz direct-retinal display with about 26° horizontal field of view; includes separate control/power equipment.
+- [QD Laser: RETISSA VIEWCLEAR purchase information](https://retissa-vc.qdlaser.com/en/purchase) — current availability and fitting information; Japan-only, made to order, with an in-person trial recommended.
+- [TDK: direct-retinal display demonstration](https://www.tdk.com/en/news_center/press/20261002_01.html) — company demonstration of a meta-optic mirror; current monochrome status and future full-color/mass-production goals are explicitly described.
+- [Qualcomm: Snapdragon AR1 Gen 1](https://www.qualcomm.com/xr-vr-ar/products/ar-series/snapdragon-ar1-gen-1-platform) — smart-glasses compute platform reference, including single- or double-lens support and on-device AI.
+- [Qualcomm: Snapdragon AR2 Gen 1](https://www.qualcomm.com/xr-vr-ar/products/ar-series/snapdragon-ar2-gen-1-platform) — distributed smart-glasses compute reference; compatibility with ARIS retinal optics is unverified.
+- [FDA: frequently asked questions about lasers](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/frequently-asked-questions-about-lasers) and [FDA: laser products and instruments](https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments) — eye exposure, classification, labeling, and product requirements context.
+- [IEC TS 60825-20:2025](https://webstore.iec.ch/en/publication/67231) — standard scope for fault considerations in Class 1 laser devices directed toward eyes or face.
+
+ARIS's current synthesis and open engineering implications are in [current technology landscape](current-technology.md). No component is marked selected or safety-approved based on these references alone.
+
 ## Research practice
 
 Keep user goals, visual observations, external facts, and hypotheses labeled separately. Add the date checked when documenting volatile product status or pricing.

@@ -6,6 +6,16 @@ Demonstrate that ARIS can preserve the selected thin Augma-inspired form while d
 
 **Assumption to confirm:** P1 is an engineering demonstrator for controlled indoor use. Outdoor use, all-day battery life, production-grade comfort, and a broad app ecosystem are later milestones unless the team sets different requirements.
 
+## Confirmed product constraints
+
+- Monocular display.
+- Direct retinal image projection is the intended optical direction.
+- Compute runs inside the ARIS device; the core demo must not depend on a phone, PC, or cloud service at runtime.
+- Privacy is a primary system requirement, not a later software feature.
+- Internals are divided into modules for development and service while the external Augma-inspired ARIS form is preserved.
+
+See the [system architecture](system-architecture.md), [privacy model](privacy-model.md), and [current technology landscape](../../research/current-technology.md).
+
 ## P1 demonstration loop
 
 1. The wearer looks toward a known object or location.
@@ -21,7 +31,7 @@ Demonstrate that ARIS can preserve the selected thin Augma-inspired form while d
 | Mechanical/industrial design | Original ARIS CAD, fit mockup, mass and balance estimate | Form dimensions and component envelopes |
 | Display/optics | Bench-tested display path and overlay legibility | Optical engine choice, eye box, FOV target |
 | Sensors and input | Head pose plus one reliable user input path | Camera/IMU/mic/control selection |
-| Compute and power | Block diagram, power budget, thermal plan, prototype wiring | On-device versus companion compute decision |
+| Compute and power | Block diagram, power budget, thermal plan, prototype wiring | Onboard SoC/module selection and measured load |
 | Interface software | Minimal spatial shell for the P1 scenario | Display API and coordinate system |
 | AI experience | Context-to-response loop with visible uncertainty | Data flow, latency, privacy, model placement |
 | Integration and evaluation | Wearable demo and recorded acceptance results | Completed component bench checks |
@@ -32,7 +42,7 @@ Demonstrate that ARIS can preserve the selected thin Augma-inspired form while d
 
 - Pick one high-value scenario and define its start-to-finish task.
 - Name the wearer, environment, duration, and success conditions.
-- Decide whether the prototype is monocular or binocular and whether a companion compute pack is acceptable.
+- Keep the confirmed monocular/onboard-compute constraints in the interface definition. External lab instruments may characterize optics on the bench, but are not runtime compute.
 
 ### Gate 1 — Validate the physical envelope
 
@@ -74,8 +84,15 @@ Numbers remain **TBD** until the team chooses hardware and a use case.
 
 The two Sketchfab Augma meshes are marked non-downloadable by the Sketchfab API and have no license identifier in the API response. Treat them as linked visual references; use original ARIS geometry unless the creators grant permission or publish download terms.
 
+## Current technical constraint
+
+Direct retinal projection has been demonstrated and has product references, but current references do not establish a drop-in, full-color optical engine that fits the ARIS form with the complete compute and battery onboard. A 2026 TDK meta-optic demonstration is monochrome today; TDK says full-color and mass production are future development goals. The P1 critical path is therefore optical-engine access, alignment/eye-box behavior, safety evidence, and the mass/thermal budget for onboard compute.
+
 ## Next deliverables
 
 - [Requirements and decision log](requirements-and-decisions.md)
 - [Work breakdown](work-breakdown.md)
 - [BOM template](bom-template.csv)
+- [Mass budget template](mass-budget.csv)
+- [System architecture](system-architecture.md)
+- [Privacy model](privacy-model.md)

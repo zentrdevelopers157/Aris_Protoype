@@ -1,0 +1,10 @@
+Module,Included parts,Target mass,Current estimate,Power peak,Power average,Placement,Status,Notes
+M1 - Retinal optical engine,RGB source MEMS scanner relay optics,TBD,TBD,TBD,TBD,Monocular front/temple,TBD,Get vendor data and interface-control document
+M2 - Safety and alignment,Interlock scan monitor pupil alignment sensing,TBD,TBD,TBD,TBD,Near optical engine,TBD,Do not finalize before vendor safety review
+M3 - Compute core,SoC NPU RAM storage board,TBD,TBD,TBD,TBD,Frame/temple,TBD,Onboard runtime requirement
+M4 - Perception,Camera IMU ambient light optional eye tracking,TBD,TBD,TBD,TBD,Front/temple,TBD,Minimum set depends on P1 use case
+M5 - Power,Battery BMS charging and rails,TBD,TBD,TBD,TBD,Balanced temple/frame,TBD,Measure with full demo load
+M6 - Frame and thermal,Original shell internal spine spreader connectors,TBD,TBD,TBD,TBD,Whole wearable,TBD,Preserve outer Augma-inspired silhouette
+M7 - Interaction I/O,Microphone speaker physical control indicator,TBD,TBD,TBD,TBD,Frame/temple,TBD,Privacy state must be visible
+M8 - Privacy/security control,Hardware sensor enable indicator logic secure element if needed,TBD,TBD,TBD,TBD,Compute/power control boards,TBD,Indicator and disable behavior must follow hardware state
+Total,System total,TBD,TBD,TBD,TBD,TBD,Open,Targets require component selection and fit mockup

@@ -6,7 +6,7 @@ Prioritize in dependency order. Estimates and owners remain open until the P1 sc
 
 - [ ] Choose the single P1 scenario and user journey.
 - [ ] Set initial mass, runtime, FOV, latency, and environment targets.
-- [ ] Choose monocular/binocular and companion-compute assumptions for P1.
+- [ ] Carry the confirmed monocular direct-retinal and onboard-compute constraints into the interface definition.
 - [ ] Produce system block diagram and interface boundary list.
 
 ## 1. Wearable/mechanical
@@ -33,7 +33,7 @@ Prioritize in dependency order. Estimates and owners remain open until the P1 sc
 ## 4. Compute, power, and thermal
 
 - [ ] Estimate peak and average power for display, sensors, compute, and audio.
-- [ ] Compare on-device, tethered, and companion compute layouts.
+- [ ] Compare onboard compute modules and board placements against the frame, thermal, and mass budgets.
 - [ ] Estimate battery volume and runtime; identify charging/service approach.
 - [ ] Measure surface temperature under representative sessions.
 
