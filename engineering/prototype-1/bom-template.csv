@@ -1,0 +1,9 @@
+Item ID,Workstream,Part or function,Manufacturer,Part number,Source URL,Estimated cost,Mass,Power,Availability,Decision status,Notes
+P1-OPT-01,Optics,Display engine,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-CMP-01,Compute,Compute module,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-SEN-01,Sensing,Head pose sensor/IMU,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-SEN-02,Sensing,Camera for P1 scenario,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-AUD-01,Audio,Microphone/speaker path,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-PWR-01,Power,Battery and power management,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-MEC-01,Mechanical,Frame and fit components,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,
+P1-IO-01,Input,Primary input device,TBD,TBD,TBD,TBD,TBD,TBD,TBD,Research,

@@ -14,7 +14,9 @@ The Augma silhouette shown in the reference set is the intended finalized device
 - [Augma visual references](research/augma-visual-analysis.md) — form-factor and interface observations from the provided images.
 - [AI and interaction model](research/ai-and-interaction.md) — how spatial context, AI, and input could work together.
 - [Reality check](research/reality-check.md) — what is demonstrated today versus fictional or still speculative.
+- [Sketchfab model register](research/sketchfab-models.md) — resolved model links, metadata, and download/license status.
 - [Sources](research/sources.md) — links and provenance.
+- [Prototype 1 engineering plan](engineering/prototype-1/README.md) — proposed scope, decisions, work breakdown, and BOM template.
 - [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
 
 ## Evidence labels

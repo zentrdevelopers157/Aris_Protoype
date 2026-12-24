@@ -4,6 +4,7 @@
 
 - [Augma video by VRelity](https://youtu.be/cxQgLIhVy2c) — “The Sword Art Online Augma Headset: How does it Work & Can We Make it?” (published 14 November 2021; 5:52). The available YouTube transcript and description were reviewed. The video is commentary about a fictional concept, not a hardware demonstration.
 - [Shared ARIS discussion](https://chatgpt.com/share/6b2cd11d-0028-83ee-9b20-e28344968dec) — shared concept discussion. Visible user direction: retain the Augma-like final form, fit the features into the thin ARIS form, and prioritize a flawless experience while recognizing the scale of building a full OS.
+- [Sketchfab model register](sketchfab-models.md) — records both Augma model pages, creators, dates, geometry metadata, and current download/license state.
 - Eleven Augma-related images supplied in chat — copied to [`../references/augma/`](../references/augma/) and indexed in [Augma visual analysis](augma-visual-analysis.md). These are reference images, not original ARIS product assets.
 
 ### Video transcript notes
