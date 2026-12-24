@@ -1,0 +1,29 @@
+# ARIS Research
+
+Working research repository for ARIS: a thin, Augma-inspired spatial computing device and the AI experience built around it.
+
+## Current direction
+
+ARIS carries computing from shared computers, to personal computers, to pocket devices, into the space around the wearer. The real world remains present; digital information and actions become spatial and contextual.
+
+The Augma silhouette shown in the reference set is the intended finalized device form. It should not drift into a conventional glasses silhouette or a bulky VR headset. Interface and AI concepts must respect the thin wearable form and deliver a consistently smooth experience.
+
+## Research map
+
+- [Product thesis](research/product-thesis.md) — the product idea and experience principles.
+- [Augma visual references](research/augma-visual-analysis.md) — form-factor and interface observations from the provided images.
+- [AI and interaction model](research/ai-and-interaction.md) — how spatial context, AI, and input could work together.
+- [Reality check](research/reality-check.md) — what is demonstrated today versus fictional or still speculative.
+- [Sources](research/sources.md) — links and provenance.
+- [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
+
+## Evidence labels
+
+- **User direction:** decisions or goals stated by the ARIS team.
+- **Reference observation:** a visible element in the supplied Augma images or linked video.
+- **External fact:** supported by a cited source.
+- **Open question:** needs a design, engineering, or product decision.
+
+## Status
+
+This is a research baseline, not a final technical specification. The device silhouette is treated as a user-set design constraint; implementation details such as optics, compute placement, battery, thermals, and input hardware remain open until validated.
