@@ -19,7 +19,13 @@ The notes below summarize the available transcript; they are not a replacement f
 | 3:50–5:20 | Price, form factor, and field of view | Relevant constraints to evaluate against ARIS’s thin form. |
 | 5:20–5:52 | Future competition in AR and VR | Dated prediction from a 2021 video; do not treat as current roadmap information. |
 
-The video description contains Quest 3 and Quest 3S referral links and creator social links. These are recorded as source-page links, not endorsed product recommendations.
+The video description also lists these links. They are recorded for provenance, not as endorsed product recommendations:
+
+- Quest 3 referral: <https://metacreator.pxf.io/Gb2vBE>
+- Quest 3S referral: <https://metacreator.pxf.io/6kDJ9N>
+- VRelity channel: <https://www.youtube.com/@VRelity>
+- VRelity Instagram: <https://www.instagram.com/vrelity_official/>
+- VRelity TikTok: <https://www.tiktok.com/@vrelity>
 
 ## External technical reference
 
