@@ -23,6 +23,7 @@ The Augma silhouette shown in the reference set is the intended finalized device
 - [P1 thermal management](engineering/prototype-1/thermal-management.md) — material options and the heat-spreading principles for a wearable.
 - [Privacy model](engineering/prototype-1/privacy-model.md) — P1 data flow and privacy requirements.
 - [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
+- [ARIS visual board and source links](references/ARIS-visual-board.md) — an inline image gallery and one-page map to the supplied concept, model and engineering references.
 
 ## Evidence labels
 
