@@ -19,6 +19,8 @@ The Augma silhouette shown in the reference set is the intended finalized device
 - [Prototype 1 engineering plan](engineering/prototype-1/README.md) — proposed scope, decisions, work breakdown, and BOM template.
 - [Current technology landscape](research/current-technology.md) — direct retinal display, compute, privacy, and safety references.
 - [P1 system architecture](engineering/prototype-1/system-architecture.md) — proposed modular internal layout under the confirmed constraints.
+- [P1 electronics map](engineering/prototype-1/electronics-map.md) — functions, interfaces, data flow and order for the electronics groups.
+- [P1 thermal management](engineering/prototype-1/thermal-management.md) — material options and the heat-spreading principles for a wearable.
 - [Privacy model](engineering/prototype-1/privacy-model.md) — P1 data flow and privacy requirements.
 - [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
 

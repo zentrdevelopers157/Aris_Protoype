@@ -44,6 +44,8 @@ Checked 24 December 2026. These are technical references, not approved ARIS comp
 - [Qualcomm: Snapdragon AR2 Gen 1](https://www.qualcomm.com/xr-vr-ar/products/ar-series/snapdragon-ar2-gen-1-platform) — distributed smart-glasses compute reference; compatibility with ARIS retinal optics is unverified.
 - [FDA: frequently asked questions about lasers](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/frequently-asked-questions-about-lasers) and [FDA: laser products and instruments](https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments) — eye exposure, classification, labeling, and product requirements context.
 - [IEC TS 60825-20:2025](https://webstore.iec.ch/en/publication/67231) — standard scope for fault considerations in Class 1 laser devices directed toward eyes or face.
+- [Panasonic: Pyrolytic Graphite Sheet product information](https://na.industrial.panasonic.com/products/thermal-management/lineup/thermal-management/series/70458) and [PGS technical overview](https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/910#page=2) — thin flexible heat-spreading material and product-family data.
+- [CeramTec: Aluminum Nitride substrates](https://www.ceramtec-industrial.com/en/products-applications/substrates/aln-substrates) — AlN thermal/electrical substrate properties, including a 170 W/m·K conductivity listing for Alunit AlN HP.
 
 ARIS's current synthesis and open engineering implications are in [current technology landscape](current-technology.md). No component is marked selected or safety-approved based on these references alone.
 
