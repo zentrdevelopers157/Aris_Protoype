@@ -58,3 +58,5 @@ Keep user goals, visual observations, external facts, and hypotheses labeled sep
 [Display supplier data, cell catalogue and fault references](../engineering/prototype-1/retinal.md)
 
 [TDK and QD Laser PDF archive](../references/optics/README.md)
+
+[Optical geometry literature and evidence by route](../engineering/prototype-1/geometry.md)

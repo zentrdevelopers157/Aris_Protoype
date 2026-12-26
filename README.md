@@ -8,6 +8,12 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Centre of vision · nine optical routes](engineering/prototype-1/geometry.md)
+
+[Offline geometry explorer](engineering/prototype-1/explorer.html) · Download the raw HTML and open locally.
+
+![Optical routes](engineering/prototype-1/paths.svg)
+
 ## [Open-view optics and real-world AI](engineering/prototype-1/open-view.md)
 
 [Six manufacturer PDFs and source links](references/optics/README.md)

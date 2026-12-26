@@ -40,3 +40,7 @@ The open arc could climb or rotate. Compare two contours at equal mass before in
 ## Open-view optical geometry
 
 A pupil intersection alone cannot establish central registration. [Study lower-field cues and audio first](../engineering/prototype-1/open-view.md). Keep the 2022 and 2025 source packages distinct.
+
+## Central field study
+
+[Compare nine routes](../engineering/prototype-1/geometry.md). Separate forward fixation from glancing down. No front optical surface has been approved.

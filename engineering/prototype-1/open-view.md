@@ -43,3 +43,5 @@ Use an inert headform and a CAD visibility study first. Include eyelid and cheek
 If only lower-field cues are possible, preserve the open design and use audio for targets elsewhere. If central registration is essential, reconsider the position of the final optical surface before changing the battery or compute design.
 
 [All six manufacturer PDFs and related sources](../../references/optics/README.md)
+
+[Geometry calculations and interactive model](geometry.md)

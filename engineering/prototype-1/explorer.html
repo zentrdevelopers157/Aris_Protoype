@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARIS • Geometry lab</title>
+<style>body{max-width:920px;margin:4vh auto;padding:16px;background:#0c1b29;color:#eef6fa;font:17px/1.5 system-ui}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}label,article{background:#193043;padding:14px;border-radius:14px}input{display:block;width:100%;accent-color:#53e1ca}output,b{color:#62ead3}svg{width:100%}button{background:#62ead3;border:none;border-radius:20px;padding:9px 20px;font:inherit}small{color:#b6cfdf}</style>
+<main><small>ARIS   /   REV C   •   SIDE VIEW</small><h1>Can the tip reach centre?</h1>
+<p>Gold shows a direct path. Teal shows the same tip feeding a clear reflector. The eye faces left. Drag the controls to compare them.</p>
+<svg viewBox="0 0 800 340" role="img" aria-label="Side view of tip, eye and proposed central reflector"><circle cx="710" cy="120" r="62" fill="#dbe7ee"/><path d="M25 120H650" stroke="#a1c8fa" stroke-dasharray="6 5"/><path id="cone" fill="#5ce0d32a"/><path id="arm" stroke="#edf5ff" stroke-width="11" stroke-linecap="round"/><path id="direct" stroke="#ffbb57" stroke-width="4"/><path id="fold" fill="none" stroke="#55ead4" stroke-width="3"/><path id="patch" stroke="#55ead4" stroke-width="8" opacity=".75"/><path id="pupil" stroke="#3986aa" stroke-width="8"/><g fill="white" font-family="Arial" font-size="19"><text x="25" y="106">Straight ahead</text><text id="tag" y="32">Clear patch</text><text x="659" y="213">Eye</text><text id="tip">Tip</text></g></svg>
+<section id="controls"></section><p><button id="reset">Reset example</button></p><article aria-live="polite" id="result"></article>
+<p><small>Illustrative 2D air paths to an entrance pupil. A patch is shown by projected height. The turning mechanism, focus, refraction, head movement, eye rotation and safety require separate assessment. These controls do not set a laser alignment.</small></p></main>
+<script>
+const el=id=>document.getElementById(id),sets=[['Forward distance',10,40,20,'mm'],['Drop below centre',0,22,12,'mm'],['Pupil diameter',2,8,4,'mm'],['Full field height',2,24,10,'°'],['Vertical drift ±',0,5,2,'mm']];
+el('controls').innerHTML=sets.map(([name,min,max,v,u],i)=>'<label>'+name+' <output id="v'+i+'"></output><input type="range" min="'+min+'" max="'+max+'" value="'+v+'" id="p'+i+'"></label>').join('')
+function draw(){
+const [d,h,p,f,m]=sets.map((s,i)=>{let v=+el('p'+i).value;el('v'+i).value=v+' '+s[4];return v})
+const ang=x=>Math.atan(x/d)*180/Math.PI,span=2*d*Math.tan(f*Math.PI/360)+p+2*m,x=650-8*d,y=120+8*h
+const path=(id,s)=>el(id).setAttribute('d',s)
+path('arm','M'+x+' '+y+' L758 302');path('direct','M'+x+' '+y+' L650 120');path('fold','M'+(x-4)+' '+y+' V120 H650');path('patch','M'+x+' '+(120-4*span)+' v'+8*span);path('pupil','M650 '+(120-4*p)+' v'+8*p);path('cone','M'+x+' '+(120-4*span)+' L650 '+(120-4*p-8*m)+' V'+(120+4*p+8*m)+' L'+x+' '+(120+4*span)+' Z')
+el('tip').setAttribute('x',x-48);el('tip').setAttribute('y',y+18);el('tag').setAttribute('x',x-60)
+el('result').innerHTML='Direct centre ray comes from <b>'+ang(h).toFixed(1)+'° below forward</b>. Closest direction through the nominal pupil edge is '+ang(Math.max(0,h-p/2)).toFixed(1)+'° off axis for a point exit.<br>Projected patch height for full pupil coverage is <b>'+span.toFixed(1)+' mm</b>. A narrow tracked beam uses a different model. This calculation cannot predict usable image quality.'
+}
+el('controls').oninput=draw;el('reset').onclick=()=>{sets.forEach((s,i)=>el('p'+i).value=s[3]);draw()};draw()
+</script></html>
