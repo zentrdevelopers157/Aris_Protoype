@@ -4,9 +4,13 @@
 
 **Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
 
-[Revision C and three references](references/aris/worn-c.md) · One ear loop, an high open rear band and a suspended under-eye tip. AI concept image. Optical alignment remains open.
+[Revision C and three references](references/aris/worn-c.md) · One ear loop, a high open rear band and a suspended under-eye tip. AI concept image. Optical alignment remains open.
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
+
+## [C1 and C2 dimensions and packaging](engineering/prototype-1/dimensions.md)
+
+![High and low band studies](engineering/prototype-1/comparison.svg)
 
 ## [Right-side fit, comfort and heat](engineering/prototype-1/comfort.md)
 

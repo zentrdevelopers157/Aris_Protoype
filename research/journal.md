@@ -28,3 +28,7 @@ The standalone view left arm height unclear. [Side and rear studies](../referenc
 ## Right-side fit study
 
 The open arc could climb or rotate. Compare two contours at equal mass before increasing grip. [Study and blank trial record](../engineering/prototype-1/comfort.md).
+
+## C1 and C2 fixture assumptions
+
+[Compare band heights](../engineering/prototype-1/dimensions.md) with equal dummy loads. The first space estimate separates curved bays from flex zones. Supplier fit, actual mass and retention remain unknown.

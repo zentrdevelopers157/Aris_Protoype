@@ -1,0 +1,8 @@
+Zone,Outer_L_mm,Outer_H_mm,Outer_D_mm,Wall_mm,Reserve_L_mm,Reserve_H_mm,Reserve_D_mm,Box_L_mm,Box_H_mm,Box_D_mm,Box_cm3,Trial_g
+Optical tip,18,8,7,1,2,1,1,14,5,4,0.28,3
+Ear junction,24,14,9,1,2,2,2,20,10,5,1,5
+Compute,44,20,10,1,2,2,4,40,16,4,2.56,9
+Cell,44,20,10,1,2,2,4,40,16,4,2.56,12
+Power and controls,42,20,10,1,2,2,4,38,16,4,2.432,5
+Structure,,,,,,,,,,,,26
+Total,,,,,,,,,,,8.832,60

@@ -100,3 +100,5 @@ Direct retinal projection has been demonstrated and has product references, but 
 - [Mass budget template](mass-budget.csv)
 - [System architecture](system-architecture.md)
 - [Privacy model](privacy-model.md)
+
+[C1 and C2 sizing, stiffness and component envelopes](dimensions.md)

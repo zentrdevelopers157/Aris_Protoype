@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 730">
+<rect width="1100" height="730" rx="22" fill="#101e2a"/>
+<g font-family="Arial,sans-serif" fill="#edf6fb">
+<text x="32" y="48" font-size="29">ARIS    /    Band height study</text>
+<text x="32" y="79" font-size="18" fill="#a9c5d3">Matched side views   ·   1.5 drawing units per mm vertically   ·   dashed datum through upper ear loop</text>
+<g transform="translate(0 100)">
+ <text x="30" y="28" font-size="25">C1   /   High return</text>
+ <path fill="#263d50" stroke="#7194a5" stroke-width="2" d="M136 370 L139 314 Q75 319 84 260 L60 248 L96 190 C76 30 364 5 417 137 Q462 228 342 311 L346 370"/>
+ <path d="M100 182 Q118 173 137 183 M110 184 L118 187" fill="none" stroke="#c3d5de" stroke-width="4"/>
+ <path d="M260 180 Q340 120 426 130" stroke="#ecf4f6" stroke-width="30" fill="none"/>
+ <path d="M260 180 Q340 120 426 130" stroke="#0f988e" stroke-width="2" fill="none"/>
+ <path d="M214 190 Q249 137 279 188 Q294 218 250 259 Q221 249 214 190Z" fill="#192836" stroke="#ecf4f6" stroke-width="12"/>
+ <path d="M234 208 Q267 168 267 208 L247 238" fill="none" stroke="#7496a6" stroke-width="5"/>
+ <path d="M219 196 L116 217 L99 214" fill="none" stroke="#ecf4f6" stroke-width="8" stroke-linecap="round"/>
+ <path d="M95 210 L116 214" stroke="#42e7d1" stroke-width="4"/>
+ <path d="M300 190 H490 M426 130 H490" stroke="#86a7b6" stroke-dasharray="4 4"/>
+ <text x="442" y="120" font-size="17" fill="#57e9d6">+40 mm</text>
+ <text x="25" y="406" font-size="18">Watch for upward slip and arm drift</text></g><g transform="translate(545 100)">
+ <text x="30" y="28" font-size="25">C2   /   Lower return</text>
+ <path fill="#263d50" stroke="#7194a5" stroke-width="2" d="M136 370 L139 314 Q75 319 84 260 L60 248 L96 190 C76 30 364 5 417 137 Q462 228 342 311 L346 370"/>
+ <path d="M100 182 Q118 173 137 183 M110 184 L118 187" fill="none" stroke="#c3d5de" stroke-width="4"/>
+ <path d="M260 180 Q340 180 426 190" stroke="#ecf4f6" stroke-width="30" fill="none"/>
+ <path d="M260 180 Q340 180 426 190" stroke="#0f988e" stroke-width="2" fill="none"/>
+ <path d="M214 190 Q249 137 279 188 Q294 218 250 259 Q221 249 214 190Z" fill="#192836" stroke="#ecf4f6" stroke-width="12"/>
+ <path d="M234 208 Q267 168 267 208 L247 238" fill="none" stroke="#7496a6" stroke-width="5"/>
+ <path d="M219 196 L116 217 L99 214" fill="none" stroke="#ecf4f6" stroke-width="8" stroke-linecap="round"/>
+ <path d="M95 210 L116 214" stroke="#42e7d1" stroke-width="4"/>
+ <path d="M300 190 H490 M426 190 H490" stroke="#86a7b6" stroke-dasharray="4 4"/>
+ <text x="442" y="180" font-size="17" fill="#57e9d6">0 mm</text>
+ <text x="25" y="406" font-size="18">Watch for neck contact and rotation</text></g>
+<text x="32" y="558" font-size="20">Rear arc   /   240 mm unrolled from left loop to free right end</text>
+<rect x="32" y="580" width="186.2" height="48" fill="#60dacc"/><text x="126.6" y="611" text-anchor="middle" fill="#102333" font-size="18">CPU 44</text><rect x="221.2" y="580" width="48.599999999999994" height="48" fill="#a7bccc"/><text x="246.99999999999997" y="611" text-anchor="middle" fill="#102333" font-size="18"> 12</text><rect x="272.79999999999995" y="580" width="186.2" height="48" fill="#60dacc"/><text x="367.4" y="611" text-anchor="middle" fill="#102333" font-size="18">Cell 44</text><rect x="461.99999999999994" y="580" width="61.5" height="48" fill="#a7bccc"/><text x="494.25" y="611" text-anchor="middle" fill="#102333" font-size="18"> 15</text><rect x="526.5" y="580" width="177.6" height="48" fill="#60dacc"/><text x="616.8" y="611" text-anchor="middle" fill="#102333" font-size="18">Power 42</text><rect x="707.1" y="580" width="224.89999999999998" height="48" fill="#a7bccc"/><text x="821.05" y="611" text-anchor="middle" fill="#102333" font-size="18">Flex 53</text><rect x="935" y="580" width="126" height="48" fill="#a7bccc"/><text x="999.5" y="611" text-anchor="middle" fill="#102333" font-size="18">Pad 30</text>
+<text x="32" y="666" font-size="19">Grey intervals 12 and 15 are flexible links. White band continues behind the head.</text>
+<text x="32" y="700" fill="#9dbdce" font-size="17">Concept fixture only   /   60 g trial mass   /   8.832 cm³ across five separate boxes   /   no measured fit data</text>
+</g></svg>
