@@ -21,3 +21,5 @@
 - [TDK mirror technology](https://www.tdk.com/en/about_tdk/innovation/meta-optic-mirror/index.html)
 
 These records document different generations. The publishers retain their rights. The set contains public technical literature. OEM drawings, pricing and integration manuals are still outstanding.
+
+[Explore ten annotated diagrams from these PDFs](figures/README.md)

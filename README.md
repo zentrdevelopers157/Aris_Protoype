@@ -12,6 +12,10 @@ ARIS connects physical reality with digital tools while keeping the wearer engag
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Inside the optics · 10 manufacturer diagrams](references/optics/figures/README.md)
+
+[![QD Laser VISIRIUM, page 1 — scanning mirror and example views](references/optics/figures/01-scene.png)](references/optics/figures/README.md)
+
 ## [Guided HOE and selective AI cues](engineering/prototype-1/guided.md)
 
 [Offline wearer demo](engineering/prototype-1/cue-demo.html) · Download the raw HTML to explore cue states.

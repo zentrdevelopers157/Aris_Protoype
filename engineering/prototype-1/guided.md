@@ -43,3 +43,5 @@ In the [interactive example](cue-demo.html), download the raw HTML and open loca
 The optical output defaults off until validated. An independent hardware safety path must override applications and the OS. Software removing a cue cannot substitute for optical shutdown. A qualified lab must assess the assembled system under normal use and faults using an artificial eye before wearer trials. [IEC TS 60825-20](https://webstore.iec.ch/en/publication/67231) covers fault considerations only.
 
 After hardware selection, prototype a small local service that manages permission, cue lifetime, tracking and display availability. The app requests an outcome such as pointing to a bin. Keep hardware-specific optical control outside the app. Defer a custom OS decision until drivers, power states and hardware support are understood. A separate OS does not protect files already shared publicly.
+
+[Compare the original QD Laser and TDK optical diagrams](../../references/optics/figures/README.md)
