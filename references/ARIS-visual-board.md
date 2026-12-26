@@ -1,8 +1,8 @@
 # ARIS visual board and source links
 
-[Browse all five ARIS design studies and the latest illustration](aris/README.md) · [See the engineering sketch](aris/exterior.md)
+[Browse all five ARIS design studies and the latest illustration](aris/README.md) · [See the engineering sketch](aris/worn-c.md)
 
-![Current single-ear concept](aris/exterior.png)
+![Current single-ear concept](aris/worn-c.png)
 
 This page puts the user-provided Augma images and the key ARIS research links in one GitHub-rendered view. Images are references for discussion and visual analysis; they are not manufacturing drawings or verified ARIS product assets.
 

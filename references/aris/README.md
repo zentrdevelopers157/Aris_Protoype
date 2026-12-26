@@ -12,14 +12,14 @@ These five original PNG downloads follow the order of the generated images in [A
 |---|---|
 | [![Study four](04.png)](04.png) | [![Study five](05.png)](05.png) |
 
-## [Current exterior · Revision B](exterior.md)
+## [Current exterior · Revision C](worn-c.md)
 
-![Extended arm and rear band](exterior.png)
+![Extended arm and rear band](worn-c.png)
 
 ## Archived short-arm concept
 
 ![New AI concept illustration](concept.png)
 
-Revision B supersedes this short rear support and temple tip.
+Revision C supersedes this short rear support and temple tip.
 
 [Original visual references](../ARIS-visual-board.md) · [Lessons from the iterations](../../research/journal.md)

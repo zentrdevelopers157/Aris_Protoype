@@ -27,7 +27,7 @@ The power and privacy controller gates the sensor and optical paths. Network int
 
 ## Onboard-compute packaging strategy
 
-[Revision B](../../references/aris/exterior.md) uses one ear attachment and an extended rear arc. Compare M3 and M5 dummy masses along the arc. Reserve the tip for M1 optical output. Keep M8 controls near the loop.
+[Revision C](../../references/aris/worn-c.md) uses one ear attachment and an extended rear arc. Compare M3 and M5 dummy masses along the arc. Reserve the tip for M1 optical output. Keep M8 controls near the loop.
 
 - Place the display engine and alignment-sensitive optics near the monocular output path.
 - Place compute and power-management boards in serviceable subassemblies distributed along the allowed frame volume; use the internal spine as a heat spreader only after material and temperature tests.

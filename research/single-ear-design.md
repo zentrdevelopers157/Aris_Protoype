@@ -4,7 +4,7 @@ The [ARIS Brand Design discussion](https://chatgpt.com/share/6b2f50fe-94e0-83e8-
 
 ## What to draw
 
-Follow the [Revision B exterior](../references/aris/exterior.md). Use one ear loop, a padded open rear arc and a suspended forward arm. The earlier illustration below shows the wearing context only.
+Follow the [Revision C exterior](../references/aris/worn-c.md). Use one ear loop, a padded open rear arc and a suspended forward arm. The earlier illustration below shows the wearing context only.
 
 ![Ear loop and arm position](../references/augma/04-fit-and-wear.jpeg)
 

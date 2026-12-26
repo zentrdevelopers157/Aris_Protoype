@@ -20,3 +20,7 @@ For each future trial record the date, hardware revision, question, setup, resul
 ## Exterior revision B
 
 The earlier render shortened both ends and left the aperture facing the viewer. The [new baseline](../references/aris/exterior.md) restores the padded rear arc and free front extension. Use the top view to resolve aperture orientation. The longer lever makes tip drift a priority for the inert mockup.
+
+## Revision C
+
+The standalone view left arm height unclear. [Side and rear studies](../references/aris/worn-c.md) establish the lower tip and higher rear band. Check moving cheek clearance before placing optics.

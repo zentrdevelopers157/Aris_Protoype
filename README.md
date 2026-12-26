@@ -1,10 +1,10 @@
 # ARIS Research
 
-![Revision B exterior](references/aris/exterior.png)
+![Revision C exterior](references/aris/worn-c.png)
 
 **Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
 
-[Revision B and four references](references/aris/exterior.md) · One ear loop, an extended open rear band and a suspended eye-facing tip. AI concept image. Optical alignment remains open.
+[Revision C and three references](references/aris/worn-c.md) · One ear loop, an high open rear band and a suspended under-eye tip. AI concept image. Optical alignment remains open.
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 

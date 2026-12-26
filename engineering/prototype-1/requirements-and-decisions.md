@@ -18,7 +18,7 @@ Use this as the live decision record. `TBD` entries are intentionally not guesse
 | P1-R10 | Privacy/sensing indication and stop control | Privacy-first; visible sensing state, user-controlled activation, local processing | Requirement; implementation TBD |
 | P1-R11 | AI response latency target | TBD | Open |
 | P1-R12 | Required comfort and task-completion test | TBD | Open |
-| P1-R13 | Mechanical support | One ear loop, extended open rear arc and suspended inward-facing tip | [Revision B](../../references/aris/exterior.md), fit and optics open |
+| P1-R13 | Mechanical support | One ear loop, extended open rear arc and suspended under-eye tip | [Revision C](../../references/aris/worn-c.md), fit and optics open |
 
 ## Decision log
 
