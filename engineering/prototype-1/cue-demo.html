@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARIS • One cue</title>
+<style>body{background:#0b1825;color:#eaf3fa;font:17px/1.5 system-ui;max-width:950px;margin:4vh auto;padding:16px}button{border:1px solid #59929c;border-radius:22px;background:#142b3b;color:white;padding:10px 16px;margin:4px;font-size:16px;cursor:pointer}button[aria-pressed=true]{background:#85e6d4;color:#102435}svg{width:100%;border-radius:18px}small{color:#9ec5d9}h1{margin:.3em 0}#response{border-left:4px solid #7ae4cc;padding:12px;background:#193146}</style>
+<small>ARIS   /   WEARER VIEW    •    SIMULATED</small><h1>“Which bin has the spare cable?”</h1>
+<svg viewBox="0 0 900 410" role="img" aria-label="Three workshop bins. A small luminous cue appears over the centre bin only in the aligned state.">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#82969b"/><stop offset="1" stop-color="#283941"/></linearGradient><pattern id="holes" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="#324953"/></pattern></defs>
+<rect width="900" height="410" fill="url(#wall)"/><rect width="900" height="200" fill="url(#holes)"/>
+<rect y="315" width="900" height="95" fill="#bb936a"/><rect y="355" width="900" height="55" fill="#805b41"/>
+<g id="bins"></g>
+<g id="cue" visibility="hidden" fill="none" stroke="#74ffb0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M450 185V222M436 208L450 222L464 208"/></g>
+</svg>
+<div id="buttons"></div><p id="response" aria-live="polite"></p>
+<small>Controls and audio transcript are outside the wearer view. Illustration assumes a 60° wide scene and a 4° central cue area. No sensor, audio, tracking or optical hardware is active.</small>
+<script>
+const $=id=>document.getElementById(id)
+$('bins').innerHTML=['A','B','C'].map((id,i)=>'<g transform="translate('+(45+280*i)+' 128)"><rect width="250" height="196" rx="12" fill="#172f3a"/><rect x="7" y="8" width="236" height="175" rx="10" fill="'+['#507481','#445f70','#967057'][i]+'"/><rect x="76" y="20" width="98" height="16" rx="8" fill="#203640"/><rect x="85" y="111" width="80" height="46" rx="5" fill="#ebdfc9"/><text x="125" y="144" font-size="30" fill="#293943" text-anchor="middle">'+id+'</text></g>').join('')
+const states=[['Idle','Clear view. Camera off.'],['Request','Capture indicator on. Check the labels locally. Hold the overlay until the target is verified.'],['Aligned','One arrow points to B. Audio transcript • “Middle bin.”'],['Outside field','No arrow. Audio transcript • “Look to your right.”'],['Uncertain','Clear the arrow. Audio transcript • “I can’t confirm the label.”'],['Tracking lost','Remove the old cue immediately. Do not imply a location.'],['Privacy off-switch','Capture disabled. Clear transient scene data and dismiss the cue.']]
+function show(i){$('cue').setAttribute('visibility',i===2?'visible':'hidden');$('response').textContent=states[i][1];Array.from($('buttons').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+states.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);$('buttons').append(b)});show(0)
+</script></html>

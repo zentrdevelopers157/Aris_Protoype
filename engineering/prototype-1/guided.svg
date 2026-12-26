@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 595">
+<rect width="1080" height="595" rx="22" fill="#101e2c"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#eef5fa">
+<text x="35" y="50" font-size="29">ARIS   /   Two paths into one eye</text>
+<text x="35" y="86" fill="#b0cddb">Side view   ·   concept only   /   no optical prescription</text>
+<rect x="365" y="140" width="48" height="320" rx="6" fill="#87eada" fill-opacity=".18" stroke="#8beadf" stroke-width="2"/>
+<rect x="365" y="140" width="48" height="94" fill="#8beadf" opacity=".45"/>
+<circle cx="850" cy="188" r="92" fill="#38576d" stroke="#8fbed6" stroke-width="2"/>
+<ellipse cx="762" cy="188" rx="10" ry="30" fill="#0a1721"/>
+<path d="M45 183H752" stroke="#9dcafe" stroke-width="3" stroke-dasharray="10 5"/>
+<path d="M75 427 H389 L368 365 L410 306 L368 245 L389 193 H756" stroke="#ffcd73" fill="none" stroke-width="4"/>
+<path d="M749 186L761 193L749 200" fill="#ffcd73"/>
+<rect x="38" y="385" width="263" height="78" rx="14" fill="#334d60"/>
+<text x="56" y="418">Prepared image</text><text x="56" y="444" fill="#ffcd73">from sealed engine</text>
+<text x="45" y="162" fill="#9dcafe">Light from the scene</text>
+<text x="442" y="152" fill="#8beadf">3   HOE redirects image</text>
+<text x="441" y="293">2   Light travels inside</text><text x="469" y="320">the transparent guide</text>
+<text x="441" y="433">1   Input coupler</text>
+<text x="817" y="195">Eye</text><text x="725" y="306">Pupil</text>
+<text x="37" y="519" fill="#ffcd73">The upper patch must overlap the forward view. The lower tip alone cannot do that.</text>
+<text x="37" y="555" fill="#b0cddb">One direction shown. A complete image needs a range of angles and a usable eye box.</text>
+</g></svg>

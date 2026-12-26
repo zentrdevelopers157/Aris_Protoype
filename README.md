@@ -8,6 +8,12 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Guided HOE and selective AI cues](engineering/prototype-1/guided.md)
+
+[Offline wearer demo](engineering/prototype-1/cue-demo.html) · Download the raw HTML to explore cue states.
+
+![Guide concept](engineering/prototype-1/guided.svg)
+
 ## [Original versus miniature HOE](engineering/prototype-1/hoe.md)
 
 ![Side-by-side design](references/aris/hoe-comparison.png)

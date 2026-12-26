@@ -52,3 +52,7 @@ A pupil intersection alone cannot establish central registration. [Study lower-f
 ## HOE fit study
 
 [Compare the bare tip and two passive mockups](../engineering/prototype-1/hoe.md). A narrow pupil sample saves width but the required vertical reach remains. Guided delivery needs supplier evidence.
+
+## Guided display concept
+
+[Use one cue and clear stale overlays](../engineering/prototype-1/guided.md). Optical transport and registration are separate problems. No wearable exposure or validation.

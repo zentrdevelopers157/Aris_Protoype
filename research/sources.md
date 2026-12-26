@@ -64,3 +64,5 @@ Keep user goals, visual observations, external facts, and hypotheses labeled sep
 [Reflector, Bayfol film and TDK surface references](../engineering/prototype-1/surfaces.md)
 
 [HOE film, guide and eye-box literature](../engineering/prototype-1/hoe.md)
+
+[Guided HOE studies and optical safety scope](../engineering/prototype-1/guided.md)
