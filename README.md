@@ -1,5 +1,29 @@
 # ARIS Research
 
+![ARIS concept with an open ear loop and a slim arm beside the eye](references/aris/concept.png)
+
+**Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
+
+The image above is an AI concept illustration. A single ear supports the device. One eye receives the intended display. The hardest question is whether the optics can stay aligned as the wearer moves with the computer and battery on that same ear.
+
+![Rough layout showing the proposed optical tip, onboard compute and rear battery](references/aris/layout.svg)
+
+## How a first demo could work
+
+```mermaid
+flowchart LR
+ A[Press to identify] --> B{Camera enabled?}
+ B -->|No| C[Show paused]
+ B -->|Yes| D[Capture with indicator on]
+ D --> E[Process locally]
+ E --> F{Confident?}
+ F -->|Yes| G[Show one object card]
+ F -->|No| H[Ask wearer to retry]
+ E --> I[Discard raw frame]
+```
+
+This proposed demo uses a known tabletop object. The team still needs to choose the task and measure performance. No wearable has been assembled.
+
 Working research repository for ARIS: a thin, Augma-inspired spatial computing device and the AI experience built around it.
 
 ## Current direction

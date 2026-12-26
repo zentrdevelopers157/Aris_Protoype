@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350">
+<rect width="960" height="350" rx="22" fill="#101c27"/>
+<g font-family="Arial,sans-serif" fill="#eff8ff">
+<text x="36" y="44" font-size="18" letter-spacing="3">ARIS  /  PACKAGING STUDY</text>
+<text x="925" y="44" text-anchor="end" font-size="16" fill="#aac3cf">Side view · proposed · no scale</text>
+<path d="M100 184 Q330 162 508 128 C550 39 739 69 700 205 Q675 300 595 288 Q525 280 508 157 Z M542 146 C566 80 705 95 665 200 Q642 269 597 254 Q551 244 542 146Z" fill="#d5e5eb" fill-rule="evenodd"/>
+<path d="M566 150 C570 108 670 105 645 184 Q624 240 597 228 Q572 215 608 182 Q623 154 593 162" fill="none" stroke="#557682" stroke-width="6"/>
+<path d="M480 144 L532 134 M689 137 Q700 181 674 224" stroke="#18b7ae" stroke-width="21" stroke-linecap="round"/>
+<circle cx="109" cy="183" r="9" fill="#18b7ae"/>
+<path d="M109 184 V119 H60 M504 140 L433 86 H330 M693 179 L752 121 H898 M600 277 L530 315 H353" stroke="#5de4db" stroke-width="2" fill="none"/>
+<g font-size="19"><text x="60" y="109">Optical tip</text><text x="330" y="76">Compute</text><text x="752" y="110">Battery option</text><text x="353" y="304">Single-ear support</text></g>
+<text x="38" y="246" font-size="16" fill="#aac3cf">Measure tip drift during motion</text>
+</g></svg>

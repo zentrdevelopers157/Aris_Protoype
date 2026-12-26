@@ -1,5 +1,7 @@
 # ARIS Prototype 1 engineering plan
 
+[Visual component guide](components.md) · [Research journal](../../research/journal.md)
+
 ## Proposed P1 objective
 
 Demonstrate that ARIS can preserve the selected thin Augma-inspired form while delivering one dependable spatial-computing experience. P1 should test the wearable, display, interaction, and AI loop together. It is not a full operating system, a consumer-ready device, or a neural-interface prototype.

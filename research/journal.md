@@ -1,0 +1,18 @@
+# ARIS research journal
+
+## How the design changed
+
+| Record | What helped | Mistake or limitation | What changed |
+|---|---|---|---|
+| 0ea083a · ea00eee · a021ecd | Eleven images and [timestamped video notes](sources.md) made the idea easy to explain. | A floating card in fiction gives no optical dimensions. | Keep the UI goal and require independent hardware evidence. |
+| 796b5ba | [Two 3D references](sketchfab-models.md) help compare silhouettes. | We could view the meshes but lacked download access and licensing details. | Use original measured geometry for CAD. |
+| 4c8b54d | [Eight modules](../engineering/prototype-1/system-architecture.md) separate the design problems. | Early planning left phone compute open. | Keep the core demo local and size its workload to fit. |
+| e20d47e | We mapped the heat path. | A conductive body can also carry heat to skin. | Compare outward spreaders and measure both contact and board temperatures. |
+| d462a63 · aed9294 | The [gallery](../references/ARIS-visual-board.md) made the mounting ambiguity visible. | Specifying one eye still allowed a design supported on both sides. | Require one ear and check a rear view before accepting a render. |
+| Visual archive | [Five studies](../references/aris/README.md) recovered alongside a new concept. | The first export attempt misread the returned path and later downloads timed out. | Reload the share between downloads and preserve the original sequence. |
+
+## What still needs proof
+
+The temple tip in the illustration may have no usable optical path to the pupil. Ask for the supplier's optical drawing before freezing the arm. If the module needs a lens in front of the eye, record the conflict explicitly. An unpowered fit mockup can proceed independently.
+
+For each future trial record the date, hardware revision, question, setup, result with units, failure, decision and link to evidence. Keep raw bystander images and audio out of the public log.
