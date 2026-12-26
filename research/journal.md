@@ -44,3 +44,7 @@ A pupil intersection alone cannot establish central registration. [Study lower-f
 ## Central field study
 
 [Compare nine routes](../engineering/prototype-1/geometry.md). Separate forward fixation from glancing down. No front optical surface has been approved.
+
+## Transparent surface comparison
+
+[Retain the Rev C envelope](../engineering/prototype-1/surfaces.md). Thin optical layers cannot close the modelled 8 mm forward-path gap. A transparent extension remains a separate study.

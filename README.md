@@ -8,6 +8,10 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Reflectors, holograms and metasurfaces](engineering/prototype-1/surfaces.md)
+
+![Tip geometry comparison](engineering/prototype-1/surfaces.svg)
+
 ## [Centre of vision · nine optical routes](engineering/prototype-1/geometry.md)
 
 [Offline geometry explorer](engineering/prototype-1/explorer.html) · Download the raw HTML and open locally.

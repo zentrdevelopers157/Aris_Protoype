@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 750">
+<rect width="1080" height="750" rx="25" fill="#0c1a29"/>
+<g font-family="Arial,sans-serif" font-size="19" fill="#ebf3fa">
+<text x="35" y="50" font-size="30">ARIS   /   Can a coating stay inside the tip?</text>
+<text x="35" y="84" fill="#aec7d9">Side view   •   20 mm forward   /   12 mm below centre   /   4 mm pupil   /   illustrative dimensions</text>
+<g transform="translate(25 110)">
+<rect width="505" height="310" rx="16" fill="#162b3e"/>
+<text x="20" y="36" fill="#71ebd3">A    Original envelope</text>
+<circle cx="402" cy="125" r="51" fill="#3a5163"/><path d="M352 109 V141" stroke="#a9defc" stroke-width="9"/>
+<path d="M18 109 H352 V141 H18" fill="#88cafa" opacity=".13"/><path d="M18 125 H352" stroke="#8accff" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="22" y="97">Scene</text><text x="382" y="131">Eye</text>
+<rect x="136" y="205" width="112" height="32" rx="10" fill="#e9f1f3"/><path d="M240 221 L461 238" stroke="#e9f1f3" stroke-width="14"/>
+<text x="26" y="227">Tip box</text>
+<path d="M192 205 L352 141" stroke="#ffca75" stroke-width="3"/><path d="M111 141 V205 M105 141 H117 M105 205 H117" stroke="#c7dce8"/><text x="44" y="180">8 mm</text><text x="20" y="282">No overlap with forward pupil corridor</text></g><g transform="translate(550 110)">
+<rect width="505" height="310" rx="16" fill="#162b3e"/>
+<text x="20" y="36" fill="#71ebd3">B    Added transparent carrier</text>
+<circle cx="402" cy="125" r="51" fill="#3a5163"/><path d="M352 109 V141" stroke="#a9defc" stroke-width="9"/>
+<path d="M18 109 H352 V141 H18" fill="#88cafa" opacity=".13"/><path d="M18 125 H352" stroke="#8accff" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="22" y="97">Scene</text><text x="382" y="131">Eye</text>
+<rect x="136" y="205" width="112" height="32" rx="10" fill="#e9f1f3"/><path d="M240 221 L461 238" stroke="#e9f1f3" stroke-width="14"/>
+<text x="26" y="227">Tip box</text>
+<path d="M192 205 V79" stroke="#79e5db" opacity=".35" stroke-width="7"/><path d="M192 171 V79" stroke="#79e5db" stroke-width="6"/><path d="M192 205 V125 H352" stroke="#ffca75" stroke-width="3" fill="none"/><text x="207" y="76">11.5 mm active</text><text x="20" y="282">15.75 mm rise including clear support</text></g>
+<g transform="translate(25 448)"><rect width="330" height="234" rx="16" fill="#162b3e"/><text x="19" y="37" font-size="23">Partial mirror</text><rect x="33" y="100" width="260" height="27" fill="#50778b"/>
+<path d="M33 96 H293" stroke="#73ebd4" stroke-width="6"/>
+<text x="19" y="166">Coating splits light</text><text x="19" y="202" fill="#b8cede">Tilt and ghost reflections</text></g><g transform="translate(375 448)"><rect width="330" height="234" rx="16" fill="#162b3e"/><text x="19" y="37" font-size="23">Volume hologram</text><rect x="33" y="100" width="260" height="27" fill="#50778b"/>
+<path d="M40 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M57 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M74 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M91 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M108 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M125 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M142 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M159 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M176 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M193 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M210 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M227 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M244 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M261 98 l10 -29" stroke="#73ebd4" stroke-width="3"/><path d="M278 98 l10 -29" stroke="#73ebd4" stroke-width="3"/>
+<text x="19" y="166">Recorded index pattern</text><text x="19" y="202" fill="#b8cede">Angle and colour response</text></g><g transform="translate(725 448)"><rect width="330" height="234" rx="16" fill="#162b3e"/><text x="19" y="37" font-size="23">Metasurface</text><rect x="33" y="100" width="260" height="27" fill="#50778b"/>
+<path d="M40 98 l0 -10" stroke="#73ebd4" stroke-width="7"/><path d="M57 98 l0 -15" stroke="#73ebd4" stroke-width="7"/><path d="M74 98 l0 -20" stroke="#73ebd4" stroke-width="7"/><path d="M91 98 l0 -25" stroke="#73ebd4" stroke-width="7"/><path d="M108 98 l0 -10" stroke="#73ebd4" stroke-width="7"/><path d="M125 98 l0 -15" stroke="#73ebd4" stroke-width="7"/><path d="M142 98 l0 -20" stroke="#73ebd4" stroke-width="7"/><path d="M159 98 l0 -25" stroke="#73ebd4" stroke-width="7"/><path d="M176 98 l0 -10" stroke="#73ebd4" stroke-width="7"/><path d="M193 98 l0 -15" stroke="#73ebd4" stroke-width="7"/><path d="M210 98 l0 -20" stroke="#73ebd4" stroke-width="7"/><path d="M227 98 l0 -25" stroke="#73ebd4" stroke-width="7"/><path d="M244 98 l0 -10" stroke="#73ebd4" stroke-width="7"/><path d="M261 98 l0 -15" stroke="#73ebd4" stroke-width="7"/><path d="M278 98 l0 -20" stroke="#73ebd4" stroke-width="7"/>
+<text x="19" y="166">Nanostructured layer</text><text x="19" y="202" fill="#b8cede">Substrate and bandwidth</text></g>
+<text x="31" y="722" fill="#aec7d9">Gold = conceptual display path   /   Blue = real scene   /   Layer details enlarged   /   No optical prescription</text></g></svg>

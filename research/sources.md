@@ -60,3 +60,5 @@ Keep user goals, visual observations, external facts, and hypotheses labeled sep
 [TDK and QD Laser PDF archive](../references/optics/README.md)
 
 [Optical geometry literature and evidence by route](../engineering/prototype-1/geometry.md)
+
+[Reflector, Bayfol film and TDK surface references](../engineering/prototype-1/surfaces.md)

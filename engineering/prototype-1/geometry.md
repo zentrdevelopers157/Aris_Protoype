@@ -38,3 +38,5 @@ Preserve the original no-front-element configuration as the control. If a small 
 2. Compare centre, field corners, scene transmission, obscuration and dropout over measured drift. Record the actual fraction of pupil positions that pass. A clear ray proves access only. A resolved image still needs the correct wavefront.
 3. Request a sealed engine field plot and independent fault evidence. Restrict powered evaluation to a qualified lab with an artificial eye pending safety assessment. [IEC fault scope](https://webstore.iec.ch/en/publication/67231)
 4. For the AI demo, use a known object with a printed reference. Measure label error during turns, latency and loss of tracking. Fall back to audio whenever the target lies outside the validated field. A centred icon alone cannot demonstrate world registration.
+
+[Three surface options and carrier footprint](surfaces.md)
