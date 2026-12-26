@@ -1,5 +1,9 @@
 # ARIS Research
 
+[Vision and roadmap](research/vision-roadmap.md) · [Ear-EEG research](research/ear-eeg.md) · [Design provenance](research/design-review.md)
+
+ARIS connects physical reality with digital tools while keeping the wearer engaged with the world.
+
 ![Revision C exterior](references/aris/worn-c.png)
 
 **Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
@@ -70,7 +74,7 @@ Working research repository for ARIS: a thin, Augma-inspired spatial computing d
 
 ARIS carries computing from shared computers, to personal computers, to pocket devices, into the space around the wearer. The real world remains present; digital information and actions become spatial and contextual.
 
-The Augma silhouette shown in the reference set is the intended finalized device form. It should not drift into a conventional glasses silhouette or a bulky VR headset. Interface and AI concepts must respect the thin wearable form and deliver a consistently smooth experience.
+The early Augma references inform the concept. Develop an original exterior from fit and optical constraints. It should not drift into a conventional glasses silhouette or a bulky VR headset. Interface and AI concepts must respect the thin wearable form and deliver a consistently smooth experience.
 
 ## Research map
 

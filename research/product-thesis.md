@@ -10,7 +10,7 @@ ARIS is not meant to make the physical world disappear. Its promise is to make d
 
 ARIS combines three parts:
 
-1. **A distinctive thin wearable:** the Augma-inspired silhouette in the supplied references is the chosen form direction. The design should not become ordinary smart glasses or a bulky immersive headset.
+1. **A distinctive thin wearable:** use a single ear loop and develop the exterior from measured ergonomic needs. The design should not become ordinary smart glasses or a bulky immersive headset.
 2. **A spatial interface:** information, controls, and digital objects can appear in relation to the wearer’s view and environment.
 3. **A context-aware AI layer:** AI helps interpret what the wearer is looking at and what they are trying to do, then presents timely help through the spatial interface.
 

@@ -66,3 +66,5 @@ Keep user goals, visual observations, external facts, and hypotheses labeled sep
 [HOE film, guide and eye-box literature](../engineering/prototype-1/hoe.md)
 
 [Guided HOE studies and optical safety scope](../engineering/prototype-1/guided.md)
+
+[Product principles](vision-roadmap.md) · [Ear-EEG literature](ear-eeg.md) · [Design review sources](design-review.md)

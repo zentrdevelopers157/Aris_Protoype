@@ -56,3 +56,7 @@ A pupil intersection alone cannot establish central registration. [Study lower-f
 ## Guided display concept
 
 [Use one cue and clear stale overlays](../engineering/prototype-1/guided.md). Optical transport and registration are separate problems. No wearable exposure or validation.
+
+## Product vision and Research X
+
+[Roadmap](vision-roadmap.md) keeps ear-EEG optional and separate from P1. [Design review](design-review.md) distinguishes early inspiration from commercial clearance.
