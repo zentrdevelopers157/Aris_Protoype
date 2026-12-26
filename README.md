@@ -8,6 +8,10 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Retinal display and 20% battery study](engineering/prototype-1/retinal.md)
+
+![Battery and optics comparison](engineering/prototype-1/retinal.svg)
+
 ## [C1 and C2 dimensions and packaging](engineering/prototype-1/dimensions.md)
 
 ![High and low band studies](engineering/prototype-1/comparison.svg)

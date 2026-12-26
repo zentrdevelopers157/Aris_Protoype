@@ -54,3 +54,5 @@ ARIS's current synthesis and open engineering implications are in [current techn
 ## Research practice
 
 Keep user goals, visual observations, external facts, and hypotheses labeled separately. Add the date checked when documenting volatile product status or pricing.
+
+[Display supplier data, cell catalogue and fault references](../engineering/prototype-1/retinal.md)

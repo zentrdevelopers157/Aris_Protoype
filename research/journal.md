@@ -32,3 +32,7 @@ The open arc could climb or rotate. Compare two contours at equal mass before in
 ## C1 and C2 fixture assumptions
 
 [Compare band heights](../engineering/prototype-1/dimensions.md) with equal dummy loads. The first space estimate separates curved bays from flex zones. Supplier fit, actual mass and retention remain unknown.
+
+## Display packaging
+
+[20% battery alternative](../engineering/prototype-1/retinal.md) releases rear volume only. A source can pass volume and weight checks while failing width. No engine selected.

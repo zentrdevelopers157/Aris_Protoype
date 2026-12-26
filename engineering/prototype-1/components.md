@@ -42,3 +42,5 @@ flowchart LR
 Keep the cell and skin contact points away from hot spots. Record measured values in the [mass and power sheet](mass-budget.csv) and candidate revisions in the [parts list](bom-template.csv). All selections remain open.
 
 [Electronics](electronics-map.md) · [Thermal principles](thermal-management.md) · [Privacy](privacy-model.md) · [Decision log](requirements-and-decisions.md)
+
+[Retinal engine sourcing and battery scenarios](retinal.md)
