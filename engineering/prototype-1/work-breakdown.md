@@ -11,6 +11,8 @@ Prioritize in dependency order. Estimates and owners remain open until the P1 sc
 
 ## 1. Wearable/mechanical
 
+- [ ] Compare [two single-ear layouts](../../research/single-ear-design.md#first-mechanical-comparison) at equal mass. Record arm drift and repeatability before fixing board positions.
+
 - [ ] Build original CAD envelope based on the ARIS silhouette and measured components.
 - [ ] Make a non-electronic fit mockup.
 - [ ] Record balance, contact points, adjustment range, cable routing, and service access.

@@ -10,6 +10,8 @@ The Augma silhouette shown in the reference set is the intended finalized device
 
 ## Research map
 
+- [Single-ear industrial design](research/single-ear-design.md) — attachment geometry, finish options and a balance comparison for the first mockup.
+
 - [Product thesis](research/product-thesis.md) — the product idea and experience principles.
 - [Augma visual references](research/augma-visual-analysis.md) — form-factor and interface observations from the provided images.
 - [AI and interaction model](research/ai-and-interaction.md) — how spatial context, AI, and input could work together.

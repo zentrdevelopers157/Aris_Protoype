@@ -27,6 +27,8 @@ The power and privacy controller gates the sensor and optical paths. Network int
 
 ## Onboard-compute packaging strategy
 
+P1-R13 confines every wearable module to one side. Use the ear loop as the mechanical reference for M1 alignment. Compare M3 and M5 positions near and behind that ear using the [balance procedure](../../research/single-ear-design.md). Reserve space for M8 controls within reach on the same side.
+
 - Place the display engine and alignment-sensitive optics near the monocular output path.
 - Place compute and power-management boards in serviceable subassemblies distributed along the allowed frame volume; use the internal spine as a heat spreader only after material and temperature tests.
 - Place battery mass where it balances the projector and compute without changing the external silhouette. Keep the total mass budget open until component envelopes exist.

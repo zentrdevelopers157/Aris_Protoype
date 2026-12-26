@@ -4,6 +4,8 @@ This page puts the user-provided Augma images and the key ARIS research links in
 
 ## Device form references
 
+**Read the renders with the [single-ear brief](../research/single-ear-design.md).** The open loop surrounds one ear. The rear support stays on that side. See the [additional concept renders](https://chatgpt.com/share/6b2f50fe-94e0-83e8-9f28-22cedaae8138?ogimg=plain) for earlier iterations.
+
 <table>
   <tr>
     <td align="center"><img src="augma/01-temple-detail.jpeg" width="360" alt="Augma temple detail"><br><strong>Temple detail</strong></td>

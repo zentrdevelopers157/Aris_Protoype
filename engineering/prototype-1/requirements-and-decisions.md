@@ -18,6 +18,7 @@ Use this as the live decision record. `TBD` entries are intentionally not guesse
 | P1-R10 | Privacy/sensing indication and stop control | Privacy-first; visible sensing state, user-controlled activation, local processing | Requirement; implementation TBD |
 | P1-R11 | AI response latency target | TBD | Open |
 | P1-R12 | Required comfort and task-completion test | TBD | Open |
+| P1-R13 | Mechanical support | One ear only, with a slim forward arm and same-side rear support. No bridge or opposite attachment. | [Confirmed geometry](../../research/single-ear-design.md), fit and stability open |
 
 ## Decision log
 

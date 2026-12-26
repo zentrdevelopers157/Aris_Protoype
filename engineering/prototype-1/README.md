@@ -8,6 +8,8 @@ Demonstrate that ARIS can preserve the selected thin Augma-inspired form while d
 
 ## Confirmed product constraints
 
+- [Single-ear mounting](../../research/single-ear-design.md) with no opposite support. Compare balance and arm drift on an unpowered mockup at Gate 1.
+
 - Monocular display.
 - Direct retinal image projection is the intended optical direction.
 - Compute runs inside the ARIS device; the core demo must not depend on a phone, PC, or cloud service at runtime.
