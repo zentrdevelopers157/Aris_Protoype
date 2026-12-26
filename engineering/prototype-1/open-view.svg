@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540">
+<rect width="1000" height="540" rx="18" fill="#101e2c"/>
+<g fill="#eef6fa" font-family="Arial,sans-serif" font-size="19">
+<text x="34" y="46" font-size="27">ARIS   /   Where does the image enter the eye?</text>
+<g transform="translate(0 0)">
+<text x="34" y="94" fill="#60dfca">01    Glasses example  ·  folding mirror</text>
+<circle cx="810" cy="165" r="61" fill="#263d50" stroke="#becfdc" stroke-width="3"/>
+<ellipse cx="751" cy="165" rx="7" ry="18" fill="#071018"/>
+<text x="792" y="171">Eye</text>
+<path stroke="#bad7e8" stroke-width="3" d="M155 165 H750"/>
+<text x="35" y="171">Real scene</text>
+<path d="M570 122 L652 206" stroke="#65dfd2" stroke-width="10"/>
+<path d="M505 243 L611 165 H750" fill="none" stroke="#ffca77" stroke-width="4"/>
+<text x="331" y="249">Scanned light</text><text x="260" y="140">See-through reflector</text>
+</g><g transform="translate(0 213)">
+<text x="34" y="94" fill="#60dfca">02    ARIS hypothesis  ·  open front</text>
+<circle cx="810" cy="165" r="61" fill="#263d50" stroke="#becfdc" stroke-width="3"/>
+<ellipse cx="751" cy="165" rx="7" ry="18" fill="#071018"/>
+<text x="792" y="171">Eye</text>
+<path stroke="#bad7e8" stroke-width="3" d="M155 165 H750"/>
+<text x="35" y="171">Real scene</text>
+<path d="M605 233 L932 242" stroke="#edf6ff" stroke-width="15" stroke-linecap="round"/>
+<path d="M605 225 L750 165" stroke="#ffca77" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="354" y="236">Suspended exit</text><text x="36" y="273" fill="#ffca77">Below-axis entry • Can a cue stay visible as the pupil moves?</text>
+</g>
+<text x="34" y="520" fill="#adc1d0" font-size="16">Side-view concept only   /   gold = display path   /   blue = scene   /   no optical prescription</text></g></svg>

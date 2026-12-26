@@ -8,6 +8,12 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Open-view optics and real-world AI](engineering/prototype-1/open-view.md)
+
+[Six manufacturer PDFs and source links](references/optics/README.md)
+
+![Optical paths](engineering/prototype-1/open-view.svg)
+
 ## [Retinal display and 20% battery study](engineering/prototype-1/retinal.md)
 
 ![Battery and optics comparison](engineering/prototype-1/retinal.svg)

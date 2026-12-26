@@ -36,3 +36,7 @@ The open arc could climb or rotate. Compare two contours at equal mass before in
 ## Display packaging
 
 [20% battery alternative](../engineering/prototype-1/retinal.md) releases rear volume only. A source can pass volume and weight checks while failing width. No engine selected.
+
+## Open-view optical geometry
+
+A pupil intersection alone cannot establish central registration. [Study lower-field cues and audio first](../engineering/prototype-1/open-view.md). Keep the 2022 and 2025 source packages distinct.

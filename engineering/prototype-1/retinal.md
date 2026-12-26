@@ -67,3 +67,5 @@ A 30-minute example permits about 0.99 W average for the entire device at 20%. S
 3. Use inert gauges for fit and an ordinary monitor for the UI. Have qualified personnel evaluate a documented enclosed engine on an instrumented artificial eye before any wearer exposure. Compare measured eye-box margin against C1 and C2 motion.
 4. If the tip cannot accommodate a supplier engine, preserve both battery options and reconsider the front geometry before purchasing parts. Regenerate the diagram and scenarios with node retinal.cjs beside zones.csv.
 
+
+[Updated 2025 source dimensions, open-view limits and 2026 agreement](open-view.md)
