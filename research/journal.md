@@ -48,3 +48,7 @@ A pupil intersection alone cannot establish central registration. [Study lower-f
 ## Transparent surface comparison
 
 [Retain the Rev C envelope](../engineering/prototype-1/surfaces.md). Thin optical layers cannot close the modelled 8 mm forward-path gap. A transparent extension remains a separate study.
+
+## HOE fit study
+
+[Compare the bare tip and two passive mockups](../engineering/prototype-1/hoe.md). A narrow pupil sample saves width but the required vertical reach remains. Guided delivery needs supplier evidence.

@@ -23,3 +23,7 @@ These five original PNG downloads follow the order of the generated images in [A
 Revision C supersedes this short rear support and temple tip.
 
 [Original visual references](../ARIS-visual-board.md) · [Lessons from the iterations](../../research/journal.md)
+
+## [HOE experiment](../../engineering/prototype-1/hoe.md)
+
+![Original and transparent extension](hoe-comparison.png)

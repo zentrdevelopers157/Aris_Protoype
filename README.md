@@ -8,6 +8,12 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Original versus miniature HOE](engineering/prototype-1/hoe.md)
+
+![Side-by-side design](references/aris/hoe-comparison.png)
+
+![Tab sizes](engineering/prototype-1/hoe-sizes.svg)
+
 ## [Reflectors, holograms and metasurfaces](engineering/prototype-1/surfaces.md)
 
 ![Tip geometry comparison](engineering/prototype-1/surfaces.svg)

@@ -1,0 +1,5 @@
+case,footprint_mm,shift_each_way_mm,full_field_deg,active_square_mm,clear_neck_mm,total_rise_mm
+Original,0,0,0,0.000,0.000,0.000
+Narrow beam,1,0.5,4,3.397,8.302,11.698
+Full pupil,4,0.5,4,6.397,6.802,13.198
+Wider field,4,2,10,11.500,4.250,15.750
