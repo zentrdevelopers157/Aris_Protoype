@@ -1,0 +1,8 @@
+flowchart TD
+ A[User request] --> B[Permissions]
+ B --> C[Onboard perception]
+ C --> D[Spatial cue service]
+ D --> E[Display service]
+ D --> F[Audio feedback]
+ G[Safety controller] --> E
+ H[Local storage] --> C

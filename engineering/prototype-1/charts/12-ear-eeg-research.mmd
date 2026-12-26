@@ -1,0 +1,8 @@
+flowchart LR
+ A[Opt in] --> B[Removable liner]
+ B --> C[Isolated research recorder]
+ C --> D{Contact and signal quality}
+ E[Motion and task timing] --> D
+ D -->|Poor| F[Abstain]
+ D -->|Adequate| G[Local response estimate]
+ G --> H[Research feedback only]

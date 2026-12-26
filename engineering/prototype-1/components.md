@@ -4,19 +4,9 @@
 
 ## What can progress together
 
-```mermaid
-flowchart TD
- A[Supplier optical drawing and fault evidence] --> B[Check pupil access and video interface]
- C[Unpowered ear loop] --> D[Measure drift with dummy weights]
- B --> E{Alignment tolerance met?}
- D --> E
- E -->|No| C
- E -->|Yes| F[Review mechanical integration]
- B --> G[Compute and local recognition bench]
- G --> H[Measure peak and average power]
- H --> I[Size cell and thermal spreader]
- I --> F
-```
+![Prototype build sequence](charts/05-prototype-build-sequence.png)
+
+[Editable Mermaid source](charts/05-prototype-build-sequence.mmd)
 
 ## Selection chart
 
@@ -32,12 +22,9 @@ flowchart TD
 
 ## Proposed heat path
 
-```mermaid
-flowchart LR
- A[Processor] --> B[Interface pad] --> C[Graphite or aluminum] --> D[Outer surface] --> E[Air]
- A -. monitor .-> F[Temperature control]
- F --> G[Reduce workload]
-```
+![Passive cooling](charts/06-passive-cooling.png)
+
+[Editable Mermaid source](charts/06-passive-cooling.mmd)
 
 Keep the cell and skin contact points away from hot spots. Record measured values in the [mass and power sheet](mass-budget.csv) and candidate revisions in the [parts list](bom-template.csv). All selections remain open.
 

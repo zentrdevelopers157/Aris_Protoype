@@ -1,5 +1,7 @@
 # Prototype 1 system architecture
 
+![ARIS OS concept](charts/02-aris-os-concept.png)
+
 ## Architecture objective
 
 Separate the internal engineering into testable assemblies while retaining the confirmed external Augma-inspired ARIS form. All runtime compute belongs inside the wearable. During bench characterization, external lab instruments may be used to measure or drive a component; they are not part of the P1 runtime architecture.

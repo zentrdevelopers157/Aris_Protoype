@@ -1,0 +1,9 @@
+flowchart LR
+ A[Explicit request] --> B[Local recognition]
+ B --> C{Confident?}
+ C -->|No| D[Ask for another look]
+ C -->|Yes| E[Track object and head pose]
+ E --> F{Inside verified display field?}
+ F -->|Yes| G[Show brief cue]
+ F -->|No| H[Audio only]
+ E --> I[Drop stale anchors]

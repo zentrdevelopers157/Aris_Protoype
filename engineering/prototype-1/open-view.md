@@ -20,17 +20,9 @@ Trace a central viewing direction backwards from the pupil. It runs straight ahe
 
 A wearer asks which box contains a particular tool. Local vision reads the labels and estimates positions. The wearer hears “second box from the left” and sees a short lower-field arrow if available. The real boxes remain visible. A lower-field pointer is a directional cue. A label that sticks to a moving box requires additional evidence.
 
-~~~mermaid
-flowchart LR
- A[Explicit request] --> B[Local recognition]
- B --> C{Confident?}
- C -->|No| D[Ask for another look]
- C -->|Yes| E[Track object and head pose]
- E --> F{Inside verified display field?}
- F -->|Yes| G[Show brief cue]
- F -->|No| H[Audio only]
- E --> I[Drop stale anchors]
-~~~
+![Object tracking](charts/11-object-tracking.png)
+
+[Editable Mermaid source](charts/11-object-tracking.mmd)
 
 For a true overlay calibrate camera-to-eye geometry and object depth. Update the projected bearing with timestamped head pose. Hide cues when tracking fails. Measure angular offset from the target, delay during turns, dropout and time to reacquire. Keep raw frames transient and hardware capture indication active.
 

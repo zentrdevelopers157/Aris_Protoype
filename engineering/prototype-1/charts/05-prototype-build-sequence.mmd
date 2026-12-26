@@ -1,0 +1,11 @@
+flowchart TD
+ A[Supplier optical drawing and fault evidence] --> B[Check pupil access and video interface]
+ C[Unpowered ear loop] --> D[Measure drift with dummy weights]
+ B --> E{Alignment tolerance met?}
+ D --> E
+ E -->|No| C
+ E -->|Yes| F[Review mechanical integration]
+ B --> G[Compute and local recognition bench]
+ G --> H[Measure peak and average power]
+ H --> I[Size cell and thermal spreader]
+ I --> F

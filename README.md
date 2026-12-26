@@ -1,5 +1,11 @@
 # ARIS Research
 
+**[Prototype 1 visual guide](engineering/prototype-1/README.md) · [12 flowcharts](engineering/prototype-1/charts/README.md) · [Logo and design archive](references/aris/README.md)**
+
+| 01 · Angular mark | 02 · Curved mark | 03 · Launch artwork |
+|---|---|---|
+| [![ARIS logo study 1](references/aris/01.png)](references/aris/01.png) | [![ARIS logo study 2](references/aris/02.png)](references/aris/02.png) | [![ARIS logo study 3](references/aris/03.png)](references/aris/03.png) |
+
 [Vision and roadmap](research/vision-roadmap.md) · [Ear-EEG research](research/ear-eeg.md) · [Design provenance](research/design-review.md)
 
 ARIS connects physical reality with digital tools while keeping the wearer engaged with the world.
@@ -58,17 +64,9 @@ ARIS connects physical reality with digital tools while keeping the wearer engag
 
 ## How a first demo could work
 
-```mermaid
-flowchart LR
- A[Press to identify] --> B{Camera enabled?}
- B -->|No| C[Show paused]
- B -->|Yes| D[Capture with indicator on]
- D --> E[Process locally]
- E --> F{Confident?}
- F -->|Yes| G[Show one object card]
- F -->|No| H[Ask wearer to retry]
- E --> I[Discard raw frame]
-```
+![Object recognition](engineering/prototype-1/charts/04-object-recognition.png)
+
+[Editable Mermaid source](engineering/prototype-1/charts/04-object-recognition.mmd)
 
 This proposed demo uses a known tabletop object. The team still needs to choose the task and measure performance. No wearable has been assembled.
 

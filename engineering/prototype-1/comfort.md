@@ -29,14 +29,9 @@ Keep the front arm stiff with a tapered hollow section. Reserve the tip for the 
 
 ## Heat path and controls
 
-~~~mermaid
-flowchart LR
- A[Compute] --> B[Interface pad] --> C[Insulated graphite spreader] --> D[Air-facing shell]
- E[Contact sensors] --> F[Power controller]
- G[Cell and chip sensors] --> F
- F --> H[Reduce inference rate]
- H --> I[Stop on persistent overtemperature]
-~~~
+![Temperature control](charts/07-temperature-control.png)
+
+[Editable Mermaid source](charts/07-temperature-control.mmd)
 
 Keep the spreader clear of the cell, the pressure pads and the flexible end. Measure heat on the inside even when the outer shell feels cool. Hair or a cushion can block cooling. Shorten camera and inference duty cycles between requests. Preserve the capture indicator and optical interlock during throttling.
 

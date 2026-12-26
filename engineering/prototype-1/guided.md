@@ -23,18 +23,9 @@ The [earlier coverage estimate](hoe.md) almost consumes the proposed window afte
 
 ## When should AI show a cue?
 
-~~~mermaid
-flowchart TD
- A[Explicit request] --> B{Capture permitted?}
- B -->|No| C[Clear view]
- B -->|Yes| D[Indicate capture and process locally]
- D --> E{Reliable and current?}
- E -->|No| F[Clear cue and ask for another look]
- E -->|Yes| G{Inside calibrated field?}
- G -->|No| H[Optional audio direction]
- G -->|Yes| I[One short cue]
- I --> J[Clear on expiry, dismissal or tracking loss]
-~~~
+![Selective AI cues](charts/10-selective-ai-cues.png)
+
+[Editable Mermaid source](charts/10-selective-ai-cues.mmd)
 
 In the [interactive example](cue-demo.html), download the raw HTML and open locally. Choose Request, Aligned, then Tracking lost. The wearer sees a single arrow above a bin while the surrounding workshop stays visible. The buttons simulate state transitions. No camera or AI runs. For actual object registration, measure camera-to-eye calibration, depth, motion delay and anchor drift.
 

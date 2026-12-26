@@ -1,5 +1,83 @@
 # ARIS Prototype 1 engineering plan
 
+[All 12 flowcharts](charts/README.md) · [Design archive](../../references/aris/README.md) · [Manufacturer diagrams](../../references/optics/figures/README.md) · [Project home](../../README.md)
+
+| 01 · Angular mark | 02 · Curved mark | 03 · Launch artwork |
+|---|---|---|
+| [![ARIS logo study 1](../../references/aris/01.png)](../../references/aris/01.png) | [![ARIS logo study 2](../../references/aris/02.png)](../../references/aris/02.png) | [![ARIS logo study 3](../../references/aris/03.png)](../../references/aris/03.png) |
+
+![Revision C side and rear views](../../references/aris/worn-c.png)
+
+**Research stage.** These drawings show proposed system behaviour. No integrated hardware has been validated. Select any diagram for a larger view.
+
+## Prototype visual guide
+
+### Build and fit
+
+| Prototype build sequence | Electronics and power |
+|---|---|
+| [![Prototype build sequence](charts/05-prototype-build-sequence.png)](charts/05-prototype-build-sequence.png) | [![Electronics and power](charts/01-electronics-and-power.png)](charts/01-electronics-and-power.png) |
+
+| Passive cooling | Temperature control |
+|---|---|
+| [![Passive cooling](charts/06-passive-cooling.png)](charts/06-passive-cooling.png) | [![Temperature control](charts/07-temperature-control.png)](charts/07-temperature-control.png) |
+
+### Optical system
+
+| Retinal display and interlock | Holographic optical path |
+|---|---|
+| [![Retinal display and interlock](charts/08-retinal-display-and-interlock.png)](charts/08-retinal-display-and-interlock.png) | [![Holographic optical path](charts/09-holographic-optical-path.png)](charts/09-holographic-optical-path.png) |
+
+### Wearer experience
+
+| Object recognition | Selective AI cues |
+|---|---|
+| [![Object recognition](charts/04-object-recognition.png)](charts/04-object-recognition.png) | [![Selective AI cues](charts/10-selective-ai-cues.png)](charts/10-selective-ai-cues.png) |
+
+| Object tracking | Related study |
+|---|---|
+| [![Object tracking](charts/11-object-tracking.png)](charts/11-object-tracking.png) | [![Ear loop](../../research/ear-loop.svg)](../../research/ear-eeg.md) |
+
+### Platform and future research
+
+| ARIS OS concept | Development roadmap |
+|---|---|
+| [![ARIS OS concept](charts/02-aris-os-concept.png)](charts/02-aris-os-concept.png) | [![Development roadmap](charts/03-development-roadmap.png)](charts/03-development-roadmap.png) |
+
+| Ear EEG research | Related study |
+|---|---|
+| [![Ear EEG research](charts/12-ear-eeg-research.png)](charts/12-ear-eeg-research.png) | [![Ear loop](../../research/ear-loop.svg)](../../research/ear-eeg.md) |
+
+## Mechanical and optical drawings
+
+### Fit and volume
+
+![Fit and volume · comparison](comparison.svg)
+
+![Fit and volume · retinal](retinal.svg)
+
+### Optical geometry
+
+![Optical geometry · paths](paths.svg)
+
+![Optical geometry · surfaces](surfaces.svg)
+
+### Light delivery
+
+![Light delivery · guided](guided.svg)
+
+![Light delivery · hoe-sizes](hoe-sizes.svg)
+
+### Sightline and position
+
+![Sightline and position · open-view](open-view.svg)
+
+![Sightline and position · top](../../references/aris/top.svg)
+
+[Right-side fit](comfort.md) · [Dimensions](dimensions.md) · [Guide optics](guided.md) · [Battery scenarios](retinal.md) · [Offline cue demo](cue-demo.html) · [Geometry explorer](explorer.html)
+
+---
+
 [Visual component guide](components.md) · [Research journal](../../research/journal.md)
 
 ## Proposed P1 objective

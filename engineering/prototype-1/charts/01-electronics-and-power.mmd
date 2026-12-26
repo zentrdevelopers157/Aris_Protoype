@@ -1,0 +1,9 @@
+flowchart TD
+ A[Camera and IMU] --> B[Local AI and compositor]
+ B --> C[Display controller] --> D[Optical output]
+ E[Battery] --> F[Protection and regulated rails]
+ F --> A
+ F --> B
+ F --> C
+ G[Physical privacy switch] --> H[Sensor gate and indicator] --> A
+ I[Safety interlock] --> D

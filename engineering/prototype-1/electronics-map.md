@@ -17,16 +17,7 @@ This map describes what each electronic group does and how the groups connect. I
 
 ## Basic data and power flow
 
-```text
-Camera / IMU / user input
-          ↓
-Sensor and input services → local perception / AI → compositor
-                                                 ↓
-                                      display-engine driver → retinal engine
-
-Battery → protection / charger → regulated rails → compute, sensors, display
-Physical privacy/safety control → gates sensor and optical enables + indicator
-```
+![Electronics and power](charts/01-electronics-and-power.png)
 
 The SoC may not directly drive the retinal engine. First obtain the engine's interface-control document: accepted video format, driver board, control bus, voltage rails, startup order, thermal path, alignment constraints and fault response.
 

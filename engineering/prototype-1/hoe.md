@@ -30,14 +30,9 @@ Use 7 × 14 mm for the full-pupil dummy. The smallest option assumes the optical
 
 A volume holographic optical element (HOE) contains a recorded pattern of refractive-index changes. For a designed incoming wave and colour, that pattern diffracts light toward the eye. Much of the other scene light can pass through. The film needs a prepared image and a matched optical design. It has no pixels or independent light source.
 
-~~~mermaid
-flowchart LR
- A[Local AI cue] --> B[Sealed image engine]
- B --> C[Relay or guided feed]
- C --> D[Recorded HOE region]
- E[Real scene] --> D
- D --> F[Eye]
-~~~
+![Holographic optical path](charts/09-holographic-optical-path.png)
+
+[Editable Mermaid source](charts/09-holographic-optical-path.mmd)
 
 **The hidden packaging problem is the feed.** A point directly under a vertical tab would illuminate it almost edge-on. A free-space reflective HOE needs a suitable incident angle and clear beam footprint, likely requiring an offset or folded relay. A guided option would carry light up a transparent substrate and diffract it out near the pupil. This adds an input coupler, propagation and alignment constraints. Neither path is established in the current tip. Evaluate guided delivery first if keeping the narrow silhouette is mandatory.
 

@@ -1,0 +1,10 @@
+flowchart TD
+ A[Explicit request] --> B{Capture permitted?}
+ B -->|No| C[Clear view]
+ B -->|Yes| D[Indicate capture and process locally]
+ D --> E{Reliable and current?}
+ E -->|No| F[Clear cue and ask for another look]
+ E -->|Yes| G{Inside calibrated field?}
+ G -->|No| H[Optional audio direction]
+ G -->|Yes| I[One short cue]
+ I --> J[Clear on expiry, dismissal or tracking loss]

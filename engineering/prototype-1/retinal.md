@@ -8,20 +8,9 @@
 
 ## How a pixel reaches the eye
 
-~~~mermaid
-flowchart TD
- A[Local compositor] --> B[Video and scan controller]
- B --> C[RGB intensity modulation]
- B --> D[MEMS mirror timing]
- C --> E[Combined light]
- E --> F[Scanning mirror]
- D --> F
- F --> G[Relay optics and exit pupil]
- G --> H[Wearer pupil]
- H --> I[Retinal image]
- J[Independent fault monitoring] --> K[Hardware emission inhibit]
- K --> C
-~~~
+![Retinal display and interlock](charts/08-retinal-display-and-interlock.png)
+
+[Editable Mermaid source](charts/08-retinal-display-and-interlock.mmd)
 
 The controller varies red, green and blue intensity in sync with the position of a tiny moving mirror. Successive positions form the image. Relay optics place the scanned light where the pupil can accept it. When the eye rotates or the arm shifts, part or all of the image can disappear. The region where the image remains usable is the eye box. See [ST scanning principle](https://www.st.com/content/dam/technology-tour-2017/session-1_track-6_mems-micro-actuators.pdf) and [QD Laser VISIRIUM](https://www.qdlaser.com/module/pdf/eyeware/VISIRIUM_Technology_en.pdf).
 

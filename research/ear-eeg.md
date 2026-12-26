@@ -15,16 +15,9 @@ Ear electroencephalography measures small voltage differences near the ear. The 
 
 ## Proposed architecture
 
-~~~mermaid
-flowchart LR
- A[Opt in] --> B[Removable liner]
- B --> C[Isolated research recorder]
- C --> D{Contact and signal quality}
- E[Motion and task timing] --> D
- D -->|Poor| F[Abstain]
- D -->|Adequate| G[Local response estimate]
- G --> H[Research feedback only]
-~~~
+![Ear EEG research](../engineering/prototype-1/charts/12-ear-eeg-research.png)
+
+[Editable Mermaid source](../engineering/prototype-1/charts/12-ear-eeg-research.mmd)
 
 Keep structural clamping separate from contact pressure. Compare upper and posterior skin contacts against a professionally fitted research array. A qualified electrophysiology team must establish the recording, reference and bias arrangement. The diagram specifies no channel count. Keep the first recorder external to avoid adding weight before signal quality is established. This research fixture is separate from P1's onboard computing requirement.
 

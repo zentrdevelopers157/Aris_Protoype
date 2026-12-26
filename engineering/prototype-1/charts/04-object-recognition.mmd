@@ -1,0 +1,9 @@
+flowchart LR
+ A[Press to identify] --> B{Camera enabled?}
+ B -->|No| C[Show paused]
+ B -->|Yes| D[Capture with indicator on]
+ D --> E[Process locally]
+ E --> F{Confident?}
+ F -->|Yes| G[Show one object card]
+ F -->|No| H[Ask wearer to retry]
+ E --> I[Discard raw frame]

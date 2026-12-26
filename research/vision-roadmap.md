@@ -1,5 +1,7 @@
 # ARIS | Vision and roadmap
 
+![Development roadmap](../engineering/prototype-1/charts/03-development-roadmap.png)
+
 **ARIS connects what people see in the real world with digital tools that help them understand, decide and create while keeping their attention on their surroundings.**
 
 Shared computers brought computing into institutions. PCs brought it home and phones put it in a pocket. ARIS asks what becomes possible when people can keep looking at their work. Imagine repairing a bicycle. Ask which fastener comes next, hear the answer, see a brief cue if tracking is reliable, then continue with both hands free.

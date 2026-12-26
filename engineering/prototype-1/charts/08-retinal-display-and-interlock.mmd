@@ -1,0 +1,12 @@
+flowchart TD
+ A[Local compositor] --> B[Video and scan controller]
+ B --> C[RGB intensity modulation]
+ B --> D[MEMS mirror timing]
+ C --> E[Combined light]
+ E --> F[Scanning mirror]
+ D --> F
+ F --> G[Relay optics and exit pupil]
+ G --> H[Wearer pupil]
+ H --> I[Retinal image]
+ J[Independent fault monitoring] --> K[Hardware emission inhibit]
+ K --> C
