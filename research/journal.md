@@ -16,3 +16,7 @@
 The temple tip in the illustration may have no usable optical path to the pupil. Ask for the supplier's optical drawing before freezing the arm. If the module needs a lens in front of the eye, record the conflict explicitly. An unpowered fit mockup can proceed independently.
 
 For each future trial record the date, hardware revision, question, setup, result with units, failure, decision and link to evidence. Keep raw bystander images and audio out of the public log.
+
+## Exterior revision B
+
+The earlier render shortened both ends and left the aperture facing the viewer. The [new baseline](../references/aris/exterior.md) restores the padded rear arc and free front extension. Use the top view to resolve aperture orientation. The longer lever makes tip drift a priority for the inert mockup.

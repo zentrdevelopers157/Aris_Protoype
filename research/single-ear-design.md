@@ -4,7 +4,7 @@ The [ARIS Brand Design discussion](https://chatgpt.com/share/6b2f50fe-94e0-83e8-
 
 ## What to draw
 
-Start with the [wearing illustration](../references/augma/04-fit-and-wear.jpeg). Trace the open loop around the outer ear, the short rear support following the same side of the head and the narrow arm ending near the eye. Leave the opposite side free. Exclude a nose bridge, second arm, cross-head band, spectacle lenses and visor. Earlier renders in the discussion predate the correction. Use the final written brief to resolve conflicts.
+Follow the [Revision B exterior](../references/aris/exterior.md). Use one ear loop, a padded open rear arc and a suspended forward arm. The earlier illustration below shows the wearing context only.
 
 ![Ear loop and arm position](../references/augma/04-fit-and-wear.jpeg)
 

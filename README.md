@@ -1,12 +1,12 @@
 # ARIS Research
 
-![ARIS concept with an open ear loop and a slim arm beside the eye](references/aris/concept.png)
+![Revision B exterior](references/aris/exterior.png)
 
 **Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
 
-The image above is an AI concept illustration. A single ear supports the device. One eye receives the intended display. The hardest question is whether the optics can stay aligned as the wearer moves with the computer and battery on that same ear.
+[Revision B and four references](references/aris/exterior.md) · One ear loop, an extended open rear band and a suspended eye-facing tip. AI concept image. Optical alignment remains open.
 
-![Rough layout showing the proposed optical tip, onboard compute and rear battery](references/aris/layout.svg)
+![Top view of the suspended optical tip](references/aris/top.svg)
 
 ## How a first demo could work
 

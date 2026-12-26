@@ -12,10 +12,14 @@ These five original PNG downloads follow the order of the generated images in [A
 |---|---|
 | [![Study four](04.png)](04.png) | [![Study five](05.png)](05.png) |
 
-## After the single-ear correction
+## [Current exterior · Revision B](exterior.md)
+
+![Extended arm and rear band](exterior.png)
+
+## Archived short-arm concept
 
 ![New AI concept illustration](concept.png)
 
-The new illustration uses the [revised brief](../../research/single-ear-design.md). Follow the arm from the eye toward the oval loop. All support ends at the same ear. White and turquoise are finish options. The tiny aperture is illustrative. The light path, alignment window and internal volume remain unresolved.
+Revision B supersedes this short rear support and temple tip.
 
 [Original visual references](../ARIS-visual-board.md) · [Lessons from the iterations](../../research/journal.md)

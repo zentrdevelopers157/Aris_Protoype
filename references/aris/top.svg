@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470">
+<rect width="1000" height="470" rx="20" fill="#101c27"/>
+<g font-family="Arial,sans-serif" fill="#edf6ff" font-size="19">
+<text x="34" y="42" letter-spacing="3">ARIS   /   REV B    •    TOP VIEW</text>
+<text x="960" y="42" text-anchor="end">Front on left · schematic</text>
+<path d="M320 241 Q315 126 514 119 C825 93 853 407 525 404 Q337 401 320 281 L282 265Z" fill="#24394a" stroke="#638394" stroke-width="2"/>
+<path d="M254 159 Q247 95 415 99 L545 99 C857 99 864 413 584 422" fill="none" stroke="#e1e7ea" stroke-width="18" stroke-linecap="round"/>
+<path d="M514 99 C857 99 864 413 584 422" fill="none" stroke="#96b0bc" stroke-width="35" stroke-linecap="round"/>
+<ellipse cx="511" cy="111" rx="65" ry="19" stroke="#4cdbcb" stroke-width="6" fill="#162935"/>
+<circle cx="350" cy="196" r="22" fill="#edf6ff"/><circle cx="331" cy="196" r="8" fill="#132731"/>
+<path d="M254 159 L331 196" stroke="#57e5d5" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="254" cy="159" r="10" fill="#57e5d5"/>
+<path d="M65 139 H182 L241 156 M291 188 L231 249 H66 M510 137 V171 M789 243 H925" stroke="#97bccc" fill="none"/>
+<text x="65" y="129">Optical exit</text><text x="66" y="275">Free air gap</text><text x="390" y="198">One ear loop</text><text x="804" y="230">Rear band</text>
+<text x="346" y="242">Eye</text><text x="40" y="370" fill="#57e5d5">Dashes indicate intended facing direction only</text>
+<text x="40" y="449">Open end behind the head · no second ear attachment</text>
+</g></svg>

@@ -1,6 +1,6 @@
 # Component selection for Prototype 1
 
-![Proposed positions](../../references/aris/layout.svg)
+![Proposed positions](../../references/aris/top.svg)
 
 ## What can progress together
 
