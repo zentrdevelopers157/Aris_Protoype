@@ -1,85 +1,360 @@
-# ARIS Research
+# ARIS
 
-**[Prototype 1 visual guide](engineering/prototype-1/README.md) · [12 flowcharts](engineering/prototype-1/charts/README.md) · [Logo and design archive](references/aris/README.md)**
+**Single-ear spatial computer · Prototype 1 research**
 
-| 01 · Angular mark | 02 · Curved mark | 03 · Launch artwork |
+Imagine repairing a bicycle. You ask which fastener comes next. A short cue appears beside the part, then disappears as you return to work. ARIS aims to bring digital assistance into the scene while you keep your eyes and hands on the task.
+
+[![Revision C concept seen from the left and rear](references/aris/worn-c.png)](references/aris/worn-c.png)
+
+**Where we stand.** The form, interaction model and engineering studies are documented. The wearable has yet to be built. The central question is whether a small, safe display can keep a cue aligned with a real object as the wearer moves.
+
+## Contents
+
+[How ARIS works](#how-aris-works) · [Design gallery](#design-gallery) · [Inside the wearable](#inside-the-wearable) · [Fit and heat](#fit-and-heat) · [Optical geometry](#optical-geometry) · [Battery and power](#battery-and-power)
+
+[Flowchart library](#flowchart-library) · [Roadmap](#roadmap) · [Manufacturer diagrams](#manufacturer-diagrams) · [Visual inspiration](#visual-inspiration) · [Research desk](#research-desk)
+
+All illustrations appear on this page. Select one to enlarge it. Product renders are concepts, dimensions are trial assumptions, and supplier images show other hardware.
+
+## How ARIS works
+
+### One request, one cue
+
+| What happens | What the wearer experiences |
+|---|---|
+| At rest | The scene stays clear. Capture is off. |
+| “Which bin has the spare cable?” | A visible indicator signals capture. Local software reads the labels. |
+| The target is clear and in view | A small arrow points to the bin. |
+| The target is outside the display area | Optional audio gives a direction. |
+| Recognition is uncertain or tracking fails | The arrow clears. ARIS can ask for another look. |
+| The wearer disables sensing | Capture stops and transient scene data is discarded. |
+
+The first proposed demonstration uses a known tabletop object. A real implementation must account for the offset between camera and eye, estimate depth, and update the cue as the head turns. A fixed icon would move with the wearer and drift away from the object.
+
+**Privacy by default.** The core task should run on the wearable with radios off. A physical control disables sensing. The external indicator follows capture hardware. Raw frames, audio and gaze history stay out of routine logs. Apps request a cue through a permission service. An independent safety controller can inhibit optical output.
+
+[Interactive cue demo](engineering/prototype-1/cue-demo.html) · [Optical geometry explorer](engineering/prototype-1/explorer.html) — download the HTML to interact locally. GitHub displays the source.
+
+[↑ Contents](#contents)
+
+## Design gallery
+
+### Identity studies
+
+| Angular mark | Curved mark | Early launch artwork |
 |---|---|---|
-| [![ARIS logo study 1](references/aris/01.png)](references/aris/01.png) | [![ARIS logo study 2](references/aris/02.png)](references/aris/02.png) | [![ARIS logo study 3](references/aris/03.png)](references/aris/03.png) |
+| [![Angular mark](references/aris/01.png)](references/aris/01.png) | [![Curved mark](references/aris/02.png)](references/aris/02.png) | [![Early launch artwork](references/aris/03.png)](references/aris/03.png) |
 
-[Vision and roadmap](research/vision-roadmap.md) · [Ear-EEG research](research/ear-eeg.md) · [Design provenance](research/design-review.md)
+The three marks explore a shared visual identity. The early tagline is part of the artwork. ARIS is the working product name.
 
-ARIS connects physical reality with digital tools while keeping the wearer engaged with the world.
+| Early form study A | Early form study B |
+|---|---|
+| [![Early form study A](references/aris/04.png)](references/aris/04.png) | [![Early form study B](references/aris/05.png)](references/aris/05.png) |
 
-![Revision C exterior](references/aris/worn-c.png)
+### From a short temple arm to an open rear band
 
-**Concept stage · Prototype 1**  |  [Five early studies](references/aris/README.md) · [11 Augma references](references/ARIS-visual-board.md) · [Project journal](research/journal.md) · [Component guide](engineering/prototype-1/components.md)
+| First worn concept | Early placement sketch |
+|---|---|
+| [![First worn concept](references/aris/concept.png)](references/aris/concept.png) | [![Early placement sketch](references/aris/layout.svg)](references/aris/layout.svg) |
 
-[Revision C and three references](references/aris/worn-c.md) · One ear loop, a high open rear band and a suspended under-eye tip. AI concept image. Optical alignment remains open.
+The original arm ended beside the temple. The early sketch concentrated the mass around one ear. Extending the rear support introduced more room to distribute weight.
 
-![Top view of the suspended optical tip](references/aris/top.svg)
+| Revision B · extended arm | Overhead orientation |
+|---|---|
+| [![Revision B · extended arm](references/aris/exterior.png)](references/aris/exterior.png) | [![Overhead orientation](references/aris/top.svg)](references/aris/top.svg) |
 
-## [Inside the optics · 10 manufacturer diagrams](references/optics/figures/README.md)
+Revision B established a free tip with an air gap and a padded arc. The overhead sketch shows the intended direction of the optical exit. The Revision C profile at the top of this page sets its height.
 
-[![QD Laser VISIRIUM, page 1 — scanning mirror and example views](references/optics/figures/01-scene.png)](references/optics/figures/README.md)
+| Revision C · free right ear | Bare arm and optional clear extension |
+|---|---|
+| [![Revision C · free right ear](references/aris/right-c.png)](references/aris/right-c.png) | [![Bare arm and optional clear extension](references/aris/hoe-comparison.png)](references/aris/hoe-comparison.png) |
 
-## [Guided HOE and selective AI cues](engineering/prototype-1/guided.md)
+Revision C moves the tip below the eye. One triangular loop locates the device. The rear band ends before the other ear. The clear tab is an optical experiment. The bare arm remains the reference shape.
 
-[Offline wearer demo](engineering/prototype-1/cue-demo.html) · Download the raw HTML to explore cue states.
+[↑ Contents](#contents)
 
-![Guide concept](engineering/prototype-1/guided.svg)
+## Inside the wearable
 
-## [Original versus miniature HOE](engineering/prototype-1/hoe.md)
+A pendant follows the chest. A watch requires a glance at the wrist. The ear position follows head motion and supports private audio, at the cost of tighter limits on heat, fit and weight.
 
-![Side-by-side design](references/aris/hoe-comparison.png)
+| Assembly | Job | First thing to establish |
+|---|---|---|
+| Optical engine | Deliver a monocular image | Usable field and complete package dimensions |
+| Safety and alignment | Inhibit output when unsafe | Documented fault response and alignment range |
+| Compute and storage | Run local AI, graphics and settings | Peak RAM, model size, update space and power |
+| Sensors | Capture the scene and head motion | Timestamp accuracy and calibration |
+| Power | Protect the cell and regulate voltage | Peak current, runtime and temperature |
+| Structure | Carry loads, spread heat and route signals | Drift, pressure and cable durability |
+| Interaction | Accept physical, gesture or voice input | False activations and an accessible fallback |
+| Privacy | Gate capture and protect saved data | Independent stop control and deletion |
 
-![Tab sizes](engineering/prototype-1/hoe-sizes.svg)
+**Proposed data path** · Camera and motion sensor → local recognition → object position → cue selection → optical driver or audio. The power controller supplies regulated rails. Safety and privacy controls must keep working if the main software stalls.
 
-## [Reflectors, holograms and metasurfaces](engineering/prototype-1/surfaces.md)
+[↑ Contents](#contents)
 
-![Tip geometry comparison](engineering/prototype-1/surfaces.svg)
+## Fit and heat
 
-## [Centre of vision · nine optical routes](engineering/prototype-1/geometry.md)
+[![C1 and C2 profiles with unrolled band](engineering/prototype-1/comparison.svg)](engineering/prototype-1/comparison.svg)
 
-[Offline geometry explorer](engineering/prototype-1/explorer.html) · Download the raw HTML and open locally.
+C1 places the rear midpoint 40 mm above the ear reference. C2 lowers it to that reference. Hold total mass constant and compare upward slip, neck clearance, pressure and tip drift after refitting.
 
-![Optical routes](engineering/prototype-1/paths.svg)
+| Trial measurement | Starting assumption |
+|---|---|
+| Head fixture | 155 × 195 mm, with width trials from 145 to 165 mm |
+| Rear arc | 240 mm along curve × 20 mm high, 10 mm electronics depth plus 2 mm liner |
+| Loop | 52 × 78 mm exterior, 40 × 66 mm opening |
+| Arm | 100 mm projected length, compare 90 and 110 mm substitutes |
+| Tip | 18 × 8 × 7 mm outside, 14 × 5 × 4 mm inside |
+| Flexible strip | Compare 0.8 and 1.0 mm sections. The thicker strip has about 1.95 times the local bending stiffness for equal material and width. |
 
-## [Open-view optics and real-world AI](engineering/prototype-1/open-view.md)
+**Comfort.** Keep rigid boards and cells out of bending zones. Use broad, rounded contact areas and the lowest retaining force that prevents slip. Measure pressure peaks and cheek clearance while speaking, smiling and turning with a blunt unpowered mockup.
 
-[Six manufacturer PDFs and source links](references/optics/README.md)
+**Heat.** Route processor heat through an interface pad and insulated graphite or aluminium spreader to the outside shell. Keep that path away from contact pads and the cell. Measure inside and outside temperatures with partial airflow obstruction. Reduce workload or stop when required. No contact-temperature limit has been validated.
 
-![Optical paths](engineering/prototype-1/open-view.svg)
+[↑ Contents](#contents)
 
-## [Retinal display and 20% battery study](engineering/prototype-1/retinal.md)
+## Optical geometry
 
-![Battery and optics comparison](engineering/prototype-1/retinal.svg)
+### Why the low tip is difficult
 
-## [C1 and C2 dimensions and packaging](engineering/prototype-1/dimensions.md)
+[![Reflected and direct paths to the eye](engineering/prototype-1/open-view.svg)](engineering/prototype-1/open-view.svg)
 
-![High and low band studies](engineering/prototype-1/comparison.svg)
+A scanned display synchronizes colour with a moving mirror. Relay optics deliver the image to the pupil. The eye box is the region where the image remains usable. A cue can reach the pupil yet appear below the point the wearer is looking at.
 
-## [Right-side fit, comfort and heat](engineering/prototype-1/comfort.md)
+In the example the tip sits 20 mm forward and 12 mm below the pupil. The centre ray arrives about 31° below forward. With a 4 mm pupil and 4 mm emitting window, the nearest ray in that plane is still about 22° low. Looking down changes gaze. Eye tracking alone cannot create a missing forward path.
 
-![Right ear clearance concept](references/aris/right-c.png)
+[![Nine possible optical paths](engineering/prototype-1/paths.svg)](engineering/prototype-1/paths.svg)
 
-## How a first demo could work
+A raised exit risks blocking the scene. A transparent reflector could redirect the image while passing scene light. A guide could carry it to a higher exit. A contact optic changes the wearing requirement, and projection onto objects depends on external surfaces.
 
-![Object recognition](engineering/prototype-1/charts/04-object-recognition.png)
+### What a transparent tab could change
 
-[Editable Mermaid source](engineering/prototype-1/charts/04-object-recognition.mmd)
+[![Partial mirrors, holograms and metasurfaces](engineering/prototype-1/surfaces.svg)](engineering/prototype-1/surfaces.svg)
 
-This proposed demo uses a known tabletop object. The team still needs to choose the task and measure performance. No wearable has been assembled.
+A partial mirror splits light and can produce ghost reflections. A volume hologram redirects selected wavelengths and angles. A metasurface uses nanoscale features. Each needs support. In this model even the nearest forward ray misses the unmodified tip by 8 mm.
 
-Working research repository for ARIS: a thin, Augma-inspired spatial computing device and the AI experience built around it.
+[![Proposed guided holographic optical element](engineering/prototype-1/guided.svg)](engineering/prototype-1/guided.svg)
 
-## Current direction
+A holographic optical element (HOE) could redirect a prepared image out of the clear guide. The film itself has no pixels. The input coupler, internal propagation and exit all need to work together. Start with one symbol and measure visibility against bright and dark backgrounds.
 
-ARIS carries computing from shared computers, to personal computers, to pocket devices, into the space around the wearer. The real world remains present; digital information and actions become spatial and contextual.
+[![Projected footprint of three candidate apertures](engineering/prototype-1/hoe-sizes.svg)](engineering/prototype-1/hoe-sizes.svg)
 
-The early Augma references inform the concept. Develop an original exterior from fit and optical constraints. It should not drift into a conventional glasses silhouette or a bulky VR headset. Interface and AI concepts must respect the thin wearable form and deliver a consistently smooth experience.
+| Study | Active width | Estimated rise | Assumed field |
+|---|---:|---:|---:|
+| Narrow pupil sample | 3.40 mm | 11.70 mm | 4° |
+| Full pupil | 6.40 mm | 13.20 mm | 4° |
+| Wider field | 11.50 mm | 15.75 mm | 10° |
 
-## Research map
+The 4 × 12 mm mockup leaves virtually no spare width after borders. Compare a 7 × 14 mm passive shape for more coverage. Neither establishes a usable eye box. Use an artificial eye and qualified optical safety assessment of normal operation and faults before powered wearer trials.
 
+[↑ Contents](#contents)
+
+## Battery and power
+
+[![Original battery versus the 20 percent option](engineering/prototype-1/retinal.svg)](engineering/prototype-1/retinal.svg)
+
+| Zone | Trial usable box in mm | Volume in cm³ | Dummy mass |
+|---|---|---:|---:|
+| Tip | 14 × 5 × 4 | 0.280 | 3 g |
+| Ear junction | 20 × 10 × 5 | 1.000 | 5 g |
+| Compute and storage | 40 × 16 × 4 | 2.560 | 9 g |
+| Battery | 40 × 16 × 4 | 2.560 | 12 g |
+| Power and controls | 38 × 16 × 4 | 2.432 | 5 g |
+| Frame, liner and connections | Distributed | — | 26 g |
+| **Trial total** | **Five separate spaces** | **8.832** | **60 g** |
+
+Reducing the battery share from 29% to 20% releases **0.7936 cm³ in the rear band** before wiring and partitions. The optical tip stays the same size. At an illustrative 350 Wh/L and 80% usable energy, runtime falls by 31%.
+
+| Battery option | Nominal energy | 0.5 W load | 1 W load | 2 W load |
+|---|---:|---:|---:|---:|
+| Original | 0.896 Wh | 86 min | 43 min | 21.5 min |
+| Compact | 0.618 Wh | 59 min | 29.7 min | 14.8 min |
+
+The compact option allows about 0.99 W average for a 30-minute demonstration. Confirm actual pack size, peak current and system draw before choosing.
+
+[↑ Contents](#contents)
+
+## Flowchart library
+
+Read the arrows from top to bottom. Teal nodes indicate decisions. The numbered sources are available in the [editable chart library](engineering/prototype-1/charts/README.md).
+
+How a request becomes a brief response, and when to stay quiet.
+
+| 04 · Object recognition | 10 · Selective AI cues |
+|---|---|
+| [![04 · Object recognition](engineering/prototype-1/charts/04-object-recognition.png)](engineering/prototype-1/charts/04-object-recognition.png) | [![10 · Selective AI cues](engineering/prototype-1/charts/10-selective-ai-cues.png)](engineering/prototype-1/charts/10-selective-ai-cues.png) |
+
+How to remove stale labels and separate app requests from hardware control.
+
+| 11 · Tracking an object | 02 · ARIS OS concept |
+|---|---|
+| [![11 · Tracking an object](engineering/prototype-1/charts/11-object-tracking.png)](engineering/prototype-1/charts/11-object-tracking.png) | [![02 · ARIS OS concept](engineering/prototype-1/charts/02-aris-os-concept.png)](engineering/prototype-1/charts/02-aris-os-concept.png) |
+
+How the modules connect and which decisions depend on optical measurements.
+
+| 01 · Electronics and power | 05 · Prototype build sequence |
+|---|---|
+| [![01 · Electronics and power](engineering/prototype-1/charts/01-electronics-and-power.png)](engineering/prototype-1/charts/01-electronics-and-power.png) | [![05 · Prototype build sequence](engineering/prototype-1/charts/05-prototype-build-sequence.png)](engineering/prototype-1/charts/05-prototype-build-sequence.png) |
+
+How light reaches the eye and where independent shutdown acts.
+
+| 08 · Retinal display and interlock | 09 · Holographic optical path |
+|---|---|
+| [![08 · Retinal display and interlock](engineering/prototype-1/charts/08-retinal-display-and-interlock.png)](engineering/prototype-1/charts/08-retinal-display-and-interlock.png) | [![09 · Holographic optical path](engineering/prototype-1/charts/09-holographic-optical-path.png)](engineering/prototype-1/charts/09-holographic-optical-path.png) |
+
+Where the heat travels and how control software responds.
+
+| 06 · Passive cooling | 07 · Temperature control |
+|---|---|
+| [![06 · Passive cooling](engineering/prototype-1/charts/06-passive-cooling.png)](engineering/prototype-1/charts/06-passive-cooling.png) | [![07 · Temperature control](engineering/prototype-1/charts/07-temperature-control.png)](engineering/prototype-1/charts/07-temperature-control.png) |
+
+How future sensing stays separate from the core prototype.
+
+| 03 · Development roadmap | 12 · Ear EEG research |
+|---|---|
+| [![03 · Development roadmap](engineering/prototype-1/charts/03-development-roadmap.png)](engineering/prototype-1/charts/03-development-roadmap.png) | [![12 · Ear EEG research](engineering/prototype-1/charts/12-ear-eeg-research.png)](engineering/prototype-1/charts/12-ear-eeg-research.png) |
+
+[↑ Contents](#contents)
+
+## Roadmap
+
+| Stage | Evidence needed to advance |
+|---|---|
+| P1 · Feasibility | One local task, measured fit, eye-box feasibility and an optical safety review |
+| P2 · Integrated wearable | Repeatable alignment, reliable privacy controls, measured battery life and temperatures |
+| P3 · Software platform | Drivers, permissions, accessible input and secure updates before choosing a custom OS |
+| Generation 1 | Reliability, manufacturing, compliance and rights review |
+| Generation 2 | Smaller packaging and better assistance without increased distraction |
+
+### Research X · Optional ear sensing
+
+[![Candidate removable sensing liner around the ear](research/ear-loop.svg)](research/ear-loop.svg)
+
+Ear EEG measures small voltage differences. A future study could ask whether a response to a known sound repeats after refitting. Jaw motion and blinking can overwhelm the signal. Keep sensing opt-in, protect neural data, and retain physical controls. The diagram identifies research regions only.
+
+[↑ Contents](#contents)
+
+## Manufacturer diagrams
+
+QD Laser and TDK provide the following examples. Compare their complete optical paths with the ARIS proposal. Select a source for the original PDF.
+
+### 01 · How projection and the real scene meet
+
+[![How projection and the real scene meet](references/optics/figures/01-scene.png)](references/optics/figures/01-scene.png)
+
+Follow the beam from the scanning mirror to the reflecting mirror and through the pupil. The two scenes illustrate the intended overlay at different viewing distances. The reflector is a separate part that ARIS still needs to account for.  [Source · QD-VISIRIUM, page 1](references/optics/QD-VISIRIUM.pdf#page=1)
+
+### 02 · Two ways to form an image
+
+[![Two ways to form an image](references/optics/figures/02-paths.png)](references/optics/figures/02-paths.png)
+
+Compare the optical paths. Look for where each design creates an image and what sits in front of the eye.  [Source · QD-VISIRIUM, page 1](references/optics/QD-VISIRIUM.pdf#page=1)
+
+### 03 · Inside the RGB light source
+
+[![Inside the RGB light source](references/optics/figures/03-source.png)](references/optics/figures/03-source.png)
+
+The coloured lines show where the three colours combine. The dimensions describe the source package alone.  [Source · TDK-2025-CEATEC, page 2](references/optics/TDK-2025-CEATEC.pdf#page=2)
+
+### 04 · How TDK shrinks the module
+
+[![How TDK shrinks the module](references/optics/figures/04-combining.png)](references/optics/figures/04-combining.png)
+
+Compare the discrete optical path on the left with the integrated path on the right. This is where the source saves space.  [Source · TDK-2025-CEATEC, page 3](references/optics/TDK-2025-CEATEC.pdf#page=3)
+
+### 05 · From source to scanned image
+
+[![From source to scanned image](references/optics/figures/05-scanner.png)](references/optics/figures/05-scanner.png)
+
+Match the labelled components to the prototype. The moving mirror scans the light. The rest of the optics determine where the image reaches the eye.  [Source · TDK-2025-CEATEC, page 4](references/optics/TDK-2025-CEATEC.pdf#page=4)
+
+### 06 · What field of view changes
+
+[![What field of view changes](references/optics/figures/06-field.png)](references/optics/figures/06-field.png)
+
+At the same viewing distance a larger angle covers more of the scene. These examples belong to the manufacturer’s glasses demonstration.  [Source · TDK-2025-CEATEC, page 5](references/optics/TDK-2025-CEATEC.pdf#page=5)
+
+### 07 · Where the electronics go
+
+[![Where the electronics go](references/optics/figures/07-packaging.png)](references/optics/figures/07-packaging.png)
+
+Look for the separate box alongside the eyewear. The ARIS weight budget must include onboard electronics as well as the frame.  [Source · QD-VISIRIUM, page 2](references/optics/QD-VISIRIUM.pdf#page=2)
+
+### 08 · The eye and reflecting mirror
+
+[![The eye and reflecting mirror](references/optics/figures/08-eye.png)](references/optics/figures/08-eye.png)
+
+The enlarged side diagram distinguishes the scanner from the final reflector. Compare this with the proposed clear tab.  [Source · QD-RETISSA, page 2](references/optics/QD-RETISSA.pdf#page=2)
+
+### 09 · Other ways to package retinal projection
+
+[![Other ways to package retinal projection](references/optics/figures/09-handheld.png)](references/optics/figures/09-handheld.png)
+
+These handheld examples illustrate different mounting arrangements. A wearable must maintain alignment as the head moves.  [Source · QD-2019-Handy, page 1](references/optics/QD-2019-Handy.pdf#page=1)
+
+### 10 · Earlier source dimensions
+
+[![Earlier source dimensions](references/optics/figures/10-2022.png)](references/optics/figures/10-2022.png)
+
+Compare this 2022 specification table with the later module slide above. Keep the two revisions separate when estimating fit.  [Source · TDK-2022-FCLM, page 2](references/optics/TDK-2022-FCLM.pdf#page=2)
+
+**What the supplier data means for ARIS.** The 2022 TDK source is listed at 10.8 × 5.5 × 2.6 mm. The 2025 table gives 2.7 mm thickness and 0.38 g. Both exceed the proposed 5 mm width in straight mounting. Their complete glasses demonstration also includes scanning and relay hardware. No complete engine has been selected.
+
+[↑ Contents](#contents)
+
+## Visual inspiration
+
+The original Augma references from *Sword Art Online: Ordinal Scale* helped define the early brief. These third-party images document inspiration. Dimensions, commercial rights and technical performance cannot be inferred from them.
+
+| First arm profile | Rear sweep |
+|---|---|
+| [![First arm profile](references/aris/ref-1.png)](references/aris/ref-1.png) | [![Rear sweep](references/aris/ref-2.png)](references/aris/ref-2.png) |
+
+| Inner padding | Prop sheet |
+|---|---|
+| [![Inner padding](references/aris/ref-3.png)](references/aris/ref-3.png) | [![Prop sheet](references/aris/ref-4.png)](references/aris/ref-4.png) |
+
+| Under-eye position | Loop proportions | Rear support |
+|---|---|---|
+| [![Under-eye position](references/aris/c-1.png)](references/aris/c-1.png) | [![Loop proportions](references/aris/c-2.png)](references/aris/c-2.png) | [![Rear support](references/aris/c-3.png)](references/aris/c-3.png) |
+
+| Temple detail | Red rim study | Blue rim study |
+|---|---|---|
+| [![Temple detail](references/augma/01-temple-detail.jpeg)](references/augma/01-temple-detail.jpeg) | [![Red rim study](references/augma/02-product-render-red-rim.jpeg)](references/augma/02-product-render-red-rim.jpeg) | [![Blue rim study](references/augma/03-product-render-blue-rim.jpeg)](references/augma/03-product-render-blue-rim.jpeg) |
+
+| Handling and fit | Side profile |
+|---|---|
+| [![Handling and fit](references/augma/04-fit-and-wear.jpeg)](references/augma/04-fit-and-wear.jpeg) | [![Side profile](references/augma/06-device-in-use.jpeg)](references/augma/06-device-in-use.jpeg) |
+
+| Food warning | Object information |
+|---|---|
+| [![Food warning](references/augma/05-contextual-food-overlay.jpeg)](references/augma/05-contextual-food-overlay.jpeg) | [![Object information](references/augma/11-food-recognition-overlay.jpeg)](references/augma/11-food-recognition-overlay.jpeg) |
+
+| Messaging | Spatial audio |
+|---|---|
+| [![Messaging](references/augma/07-social-chat-overlay.jpeg)](references/augma/07-social-chat-overlay.jpeg) | [![Spatial audio](references/augma/08-spatial-companion-audio.jpeg)](references/augma/08-spatial-companion-audio.jpeg) |
+
+| Social companion | Navigation |
+|---|---|
+| [![Social companion](references/augma/09-social-companion.jpeg)](references/augma/09-social-companion.jpeg) | [![Navigation](references/augma/10-city-navigation-overlays.jpeg)](references/augma/10-city-navigation-overlays.jpeg) |
+
+The interface references explore many simultaneous overlays. The first ARIS task instead keeps one useful cue visible only as long as the wearer needs it. The hardware studies guide independent work on the loop contour, arm and band.
+
+[↑ Contents](#contents)
+
+## Research desk
+
+**What changed.** We separated the one-ear mounting requirement from the one-eye display requirement. The early short arm led to a longer suspended tip. Measuring the direction of the last light path exposed the limits of that tip. The clear tab and two band heights remain competing research options.
+
+**Next decision.** Measure actual pupil-relative positions on inert fixtures, compare them with an optical supplier’s field plot and check the full assembly against the mass and power budgets. Record failures as well as successful trials.
+
+[Vision and roadmap](research/vision-roadmap.md) · [Journal](research/journal.md) · [Requirements](engineering/prototype-1/requirements-and-decisions.md) · [Work breakdown](engineering/prototype-1/work-breakdown.md) · [Fit worksheet](engineering/prototype-1/fit-trials.csv) · [Parts list](engineering/prototype-1/bom-template.csv)
+
+[Original video](https://youtu.be/cxQgLIhVy2c) · [3D study A](https://skfb.ly/6Y8xT) · [3D study B](https://skfb.ly/orvxz) · [Design history](references/aris/README.md) · [Design rights review](research/design-review.md) · [EEG sources](research/ear-eeg.md)
+
+[Six manufacturer PDFs](references/optics/README.md) · [Optical evidence](engineering/prototype-1/open-view.md) · [Display candidates](engineering/prototype-1/retinal.md) · [Battery calculations](engineering/prototype-1/battery-scenarios.csv) · [Geometry](engineering/prototype-1/geometry.md) · [HOE calculations](engineering/prototype-1/hoe.md) · [Thermal and fit](engineering/prototype-1/comfort.md)
+
+### Detailed records
 - [Single-ear industrial design](research/single-ear-design.md) — attachment geometry, finish options and a balance comparison for the first mockup.
 
 - [Product thesis](research/product-thesis.md) — the product idea and experience principles.
@@ -97,13 +372,4 @@ The early Augma references inform the concept. Develop an original exterior from
 - [Reference images](references/augma/) — the 11 images supplied for this research, kept as visual references.
 - [ARIS visual board and source links](references/ARIS-visual-board.md) — an inline image gallery and one-page map to the supplied concept, model and engineering references.
 
-## Evidence labels
-
-- **User direction:** decisions or goals stated by the ARIS team.
-- **Reference observation:** a visible element in the supplied Augma images or linked video.
-- **External fact:** supported by a cited source.
-- **Open question:** needs a design, engineering, or product decision.
-
-## Status
-
-This is a research baseline, not a final technical specification. The device silhouette is treated as a user-set design constraint; implementation details such as optics, compute placement, battery, thermals, and input hardware remain open until validated.
+[↑ Contents](#contents)
