@@ -254,25 +254,29 @@ Compare the optical paths. Look for where each design creates an image and what 
 
 [![Inside the RGB light source](references/optics/figures/03-source.png)](references/optics/figures/03-source.png)
 
-The coloured lines show where the three colours combine. The dimensions describe the source package alone.  [Source · TDK-2025-CEATEC, page 2](references/optics/TDK-2025-CEATEC.pdf#page=2)
+**フルカラーレーザーモジュール** means “full-colour laser module.” **試作品仕様** means “prototype specifications.” The rainbow arrow represents one combined output. The table lists red (638 nm), green (520 nm) and blue (455 nm), a module weight of 0.38 g and power consumption up to 320 mW.
+
+**Packaging note.** The photo marks 10.5 mm, while the table and feature list give 10.8 × 5.5 × 2.7 mm. Use the longer figure for preliminary layout and confirm the drawing before fixing the enclosure. Allow separate space for the scanner and relay optics.  [Source · TDK-2025-CEATEC, page 2](references/optics/TDK-2025-CEATEC.pdf#page=2)
 
 ### 04 · How TDK shrinks the module
 
 [![How TDK shrinks the module](references/optics/figures/04-combining.png)](references/optics/figures/04-combining.png)
 
-Compare the discrete optical path on the left with the integrated path on the right. This is where the source saves space.  [Source · TDK-2025-CEATEC, page 3](references/optics/TDK-2025-CEATEC.pdf#page=3)
+**小型化の手法** means “how the module is made smaller.” On the left, **空間光学方式** (free-space optics) uses separate lenses and mirrors to combine three beams. Several parts need individual alignment. On the right, **平面光波回路方式** (planar lightwave circuit) routes the colours through tiny guides on a chip. Fewer parts need alignment. The 6.7 × 5.5 mm drawing illustrates this combining stage. Use the packaged dimensions in figure 03 for fit estimates.  [Source · TDK-2025-CEATEC, page 3](references/optics/TDK-2025-CEATEC.pdf#page=3)
 
 ### 05 · From source to scanned image
 
 [![From source to scanned image](references/optics/figures/05-scanner.png)](references/optics/figures/05-scanner.png)
 
-Match the labelled components to the prototype. The moving mirror scans the light. The rest of the optics determine where the image reaches the eye.  [Source · TDK-2025-CEATEC, page 4](references/optics/TDK-2025-CEATEC.pdf#page=4)
+**視野角の拡大** means “widening the field of view.” Follow the light from the lower right to the MEMS scanning mirror, then across the adjustable mirror and optical unit to the curved reflector above the eye. The blue arc marks the angular span of the image.
+
+**解像度** means resolution (1280 × 720). **視野角（対角 約70°）** means approximately 70° diagonally. **アイボックス7mm以上** describes a viewing region at least 7 mm across where the eye can receive the image. These figures describe the complete demonstration glasses. ARIS still needs to measure how far the ear loop can shift before the cue disappears.  [Source · TDK-2025-CEATEC, page 4](references/optics/TDK-2025-CEATEC.pdf#page=4)
 
 ### 06 · What field of view changes
 
 [![What field of view changes](references/optics/figures/06-field.png)](references/optics/figures/06-field.png)
 
-At the same viewing distance a larger angle covers more of the scene. These examples belong to the manufacturer’s glasses demonstration.  [Source · TDK-2025-CEATEC, page 5](references/optics/TDK-2025-CEATEC.pdf#page=5)
+**ディスプレイサイズ換算** means “equivalent screen size.” **約** means “approximately.” Imagine standing 2 m from a wall. The left image spans 70° diagonally, like a 110-inch screen. The right spans 45°, like a 65-inch screen. For ARIS, the useful question is how much of that view a single readable label needs.  [Source · TDK-2025-CEATEC, page 5](references/optics/TDK-2025-CEATEC.pdf#page=5)
 
 ### 07 · Where the electronics go
 
@@ -304,6 +308,10 @@ Compare this 2022 specification table with the later module slide above. Keep th
 
 ## Visual inspiration
 
+[Hardware labels](#augma-hardware-labels) · [Interface translations](#reading-the-interface)
+
+The English notes below cover the readable Japanese callouts. Small or blurred print is left untranslated. The ARIS suggestions are our own design ideas.
+
 The original Augma references from *Sword Art Online: Ordinal Scale* helped define the early brief. These third-party images document inspiration. Dimensions, commercial rights and technical performance cannot be inferred from them.
 
 | First arm profile | Rear sweep |
@@ -313,6 +321,21 @@ The original Augma references from *Sword Art Online: Ordinal Scale* helped defi
 | Inner padding | Prop sheet |
 |---|---|
 | [![Inner padding](references/aris/ref-3.png)](references/aris/ref-3.png) | [![Prop sheet](references/aris/ref-4.png)](references/aris/ref-4.png) |
+
+### Augma hardware labels
+
+**プロップデザイン** means “prop design.” **オーグマー** is the device name, Augma. Read the upper drawing from the rear band toward the tip, then use the lower drawing to see what faces the wearer.
+
+| Where to look | Japanese label | English meaning |
+|---|---|---|
+| Padded rear band | バイタルシェイプドモールドボディ | “Vital-shaped moulded body,” a stylised name for the contoured shell. The label gives no material specification. |
+| Front tip | 視線検出カメラ搭載ダイレクトプロジェクトシステム | Direct projection system with a gaze-detection camera. The drawing groups sensing and projection at the tip but leaves the optical path unspecified. |
+| Lower loop | ここの○部分光ります | The circled area here lights up. The note does not specify what the light signals. |
+| Upper inner loop | 脳内スキャンセンサー | Brain-scanning sensor. This is a fictional feature. Ear EEG is a separate research question. |
+| Ear opening | サウンドインジェクションスピーカー | “Sound injection” speaker. The arrow points toward the ear. The audio technology is unspecified. |
+| Bottom contact | 発汗・脈センサー | Sweat and pulse sensor. The arrow marks a possible skin-contact point. |
+
+**ARIS design idea.** Use the sketch to plan three separate fit checks. Does the tip stay aligned during head movement? Is the ear opening clear? Does the lower pad maintain gentle contact when the wearer speaks?
 
 | Under-eye position | Loop proportions | Rear support |
 |---|---|---|
@@ -326,17 +349,33 @@ The original Augma references from *Sword Art Online: Ordinal Scale* helped defi
 |---|---|
 | [![Handling and fit](references/augma/04-fit-and-wear.jpeg)](references/augma/04-fit-and-wear.jpeg) | [![Side profile](references/augma/06-device-in-use.jpeg)](references/augma/06-device-in-use.jpeg) |
 
+### Reading the interface
+
+Across the scenes, **西東京市** means “Nishitokyo City.” The weather tile shows 23°C. The clock stays at the top while the information tied to the current task changes.
+
 | Food warning | Object information |
 |---|---|
 | [![Food warning](references/augma/05-contextual-food-overlay.jpeg)](references/augma/05-contextual-food-overlay.jpeg) | [![Object information](references/augma/11-food-recognition-overlay.jpeg)](references/augma/11-food-recognition-overlay.jpeg) |
+
+**Read right to left for this pair.** On the right, レアチーズケーキ means “no-bake cheesecake.” The card shows カロリー (calories), 321 kcal, and 価格 (price), ¥298. On the left, あなたの一日のカロリーの目安 means “your estimated daily calorie target.” The large warning shows a change from identification to a personal alert. The exact trigger is unclear.
+
+**ARIS idea.** Show the item name first. Reveal nutrition or price on request and identify the source, such as a menu. A photo alone cannot establish those exact values.
 
 | Messaging | Spatial audio |
 |---|---|
 | [![Messaging](references/augma/07-social-chat-overlay.jpeg)](references/augma/07-social-chat-overlay.jpeg) | [![Spatial audio](references/augma/08-spatial-companion-audio.jpeg)](references/augma/08-spatial-companion-audio.jpeg) |
 
+**Left · Messaging.** キリトへのプレゼント楽しみね！ roughly means “Looking forward to the present for Kirito!” うん、がんばるね！ means “Yeah, I’ll do my best!” The keys あ・か・さ represent groups of Japanese syllables. The split keyboard keeps the middle open.
+
+**Right · Audio.** SonarAudioを設定中です means “Setting up SonarAudio.” The hand is beside a floating device list. For ARIS, a short pairing confirmation could replace the list once the wearer chooses a device.
+
 | Social companion | Navigation |
 |---|---|
 | [![Social companion](references/augma/09-social-companion.jpeg)](references/augma/09-social-companion.jpeg) | [![Navigation](references/augma/10-city-navigation-overlays.jpeg)](references/augma/10-city-navigation-overlays.jpeg) |
+
+**Left · Café.** The upper-right notice includes ダウンロード中, “downloading.” The name and number above the seated person are separate from that status message. The image does not explain the number. ARIS could reserve personal labels for people who choose to share them.
+
+**Right · City.** The blue signs include 地下鉄 (subway), 出口 (exit) and 入口 (entrance). A10 出口 means “Exit A10.” The labels connect to specific places. For a wearer trying to leave the station, ARIS could show just the chosen exit and hide unrelated shop labels.
 
 The interface references explore many simultaneous overlays. The first ARIS task instead keeps one useful cue visible only as long as the wearer needs it. The hardware studies guide independent work on the loop contour, arm and band.
 

@@ -27,6 +27,8 @@ This page puts the user-provided Augma images and the key ARIS research links in
 
 ## Interface and experience references
 
+[Read the Japanese screen labels in English](../README.md#reading-the-interface) · [Explore the translated hardware sketch](../README.md#augma-hardware-labels)
+
 <table>
   <tr>
     <td align="center"><img src="augma/05-contextual-food-overlay.jpeg" width="360" alt="Food information and warning overlay"><br><strong>Contextual warning</strong></td>

@@ -18,25 +18,29 @@ Compare the optical paths. Look for where each design creates an image and what 
 
 [![Inside the RGB light source](03-source.png)](03-source.png)
 
-The coloured lines show where the three colours combine. The dimensions describe the source package alone.  [Source · TDK-2025-CEATEC, page 2](../TDK-2025-CEATEC.pdf#page=2)
+**フルカラーレーザーモジュール** means “full-colour laser module.” **試作品仕様** means “prototype specifications.” The rainbow arrow represents one combined output. The table lists red (638 nm), green (520 nm) and blue (455 nm), a module weight of 0.38 g and power consumption up to 320 mW.
+
+**Packaging note.** The photo marks 10.5 mm, while the table and feature list give 10.8 × 5.5 × 2.7 mm. Use the longer figure for preliminary layout and confirm the drawing before fixing the enclosure. Allow separate space for the scanner and relay optics.  [Source · TDK-2025-CEATEC, page 2](../TDK-2025-CEATEC.pdf#page=2)
 
 ## 04 · How TDK shrinks the module
 
 [![How TDK shrinks the module](04-combining.png)](04-combining.png)
 
-Compare the discrete optical path on the left with the integrated path on the right. This is where the source saves space.  [Source · TDK-2025-CEATEC, page 3](../TDK-2025-CEATEC.pdf#page=3)
+**小型化の手法** means “how the module is made smaller.” On the left, **空間光学方式** (free-space optics) uses separate lenses and mirrors to combine three beams. Several parts need individual alignment. On the right, **平面光波回路方式** (planar lightwave circuit) routes the colours through tiny guides on a chip. Fewer parts need alignment. The 6.7 × 5.5 mm drawing illustrates this combining stage. Use the packaged dimensions in figure 03 for fit estimates.  [Source · TDK-2025-CEATEC, page 3](../TDK-2025-CEATEC.pdf#page=3)
 
 ## 05 · From source to scanned image
 
 [![From source to scanned image](05-scanner.png)](05-scanner.png)
 
-Match the labelled components to the prototype. The moving mirror scans the light. The rest of the optics determine where the image reaches the eye.  [Source · TDK-2025-CEATEC, page 4](../TDK-2025-CEATEC.pdf#page=4)
+**視野角の拡大** means “widening the field of view.” Follow the light from the lower right to the MEMS scanning mirror, then across the adjustable mirror and optical unit to the curved reflector above the eye. The blue arc marks the angular span of the image.
+
+**解像度** means resolution (1280 × 720). **視野角（対角 約70°）** means approximately 70° diagonally. **アイボックス7mm以上** describes a viewing region at least 7 mm across where the eye can receive the image. These figures describe the complete demonstration glasses. ARIS still needs to measure how far the ear loop can shift before the cue disappears.  [Source · TDK-2025-CEATEC, page 4](../TDK-2025-CEATEC.pdf#page=4)
 
 ## 06 · What field of view changes
 
 [![What field of view changes](06-field.png)](06-field.png)
 
-At the same viewing distance a larger angle covers more of the scene. These examples belong to the manufacturer’s glasses demonstration.  [Source · TDK-2025-CEATEC, page 5](../TDK-2025-CEATEC.pdf#page=5)
+**ディスプレイサイズ換算** means “equivalent screen size.” **約** means “approximately.” Imagine standing 2 m from a wall. The left image spans 70° diagonally, like a 110-inch screen. The right spans 45°, like a 65-inch screen. For ARIS, the useful question is how much of that view a single readable label needs.  [Source · TDK-2025-CEATEC, page 5](../TDK-2025-CEATEC.pdf#page=5)
 
 ## 07 · Where the electronics go
 
