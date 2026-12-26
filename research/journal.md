@@ -24,3 +24,7 @@ The earlier render shortened both ends and left the aperture facing the viewer. 
 ## Revision C
 
 The standalone view left arm height unclear. [Side and rear studies](../references/aris/worn-c.md) establish the lower tip and higher rear band. Check moving cheek clearance before placing optics.
+
+## Right-side fit study
+
+The open arc could climb or rotate. Compare two contours at equal mass before increasing grip. [Study and blank trial record](../engineering/prototype-1/comfort.md).

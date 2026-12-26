@@ -15,3 +15,9 @@ The broad rear support leaves the top of the padded triangular loop and follows 
 ## Mechanical handoff
 
 Use a blunt, unpowered mockup. Record the minimum cheek and eyelid clearances while smiling, speaking and blinking. Compare tip motion after nodding and refitting with different dummy masses along the rear band. Check whether the band rides up or rotates the ear loop. The generated views establish visual intent only. Clearances, fit and pupil access require measurements.
+
+## Right side
+
+![Free right ear and tapering rear pad](right-c.png)
+
+[Retention and heat study](../../engineering/prototype-1/comfort.md)

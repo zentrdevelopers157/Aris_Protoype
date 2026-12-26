@@ -8,6 +8,10 @@
 
 ![Top view of the suspended optical tip](references/aris/top.svg)
 
+## [Right-side fit, comfort and heat](engineering/prototype-1/comfort.md)
+
+![Right ear clearance concept](references/aris/right-c.png)
+
 ## How a first demo could work
 
 ```mermaid
