@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Solving the prism clearance](#solving-the-prism-clearance) · [Clearance calculation](#clearance-calculation)
+
 [Why choose ARIS?](#why-choose-aris) · [First choice test](#first-choice-test) · [Choosing a 4.65 mm optic](#choosing-a-465-mm-optic)
 
 [The final optical relay](#the-final-optical-relay) · [Lens comparison](#why-the-smallest-lens-loses-detail)
@@ -25,6 +27,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 All illustrations appear on this page. Select one to enlarge it. Product renders are concepts, dimensions are trial assumptions, and supplier images show other hardware.
 
 ## Why choose ARIS?
+
+**Our ambition is to help people spend more time looking up.** A useful cue should help someone finish a real task, then disappear. Compare time looking away from the task, mistakes and unwanted prompts against a phone. If a silent, empty view serves the person better, leave it empty.
 
 **Build something we are proud to use.** Start with moments when the wearer needs both hands and the answer belongs beside a real object. Keep the scene clear until help is requested. When the answer is uncertain, say so or stay silent. A user should be able to finish the task and forget the interface.
 
@@ -412,6 +416,55 @@ Wafer-level describes how many parts are fabricated together. Both curved lenses
 | Guide | The proposed tab is 0.5 mm thick. Its input geometry is still undefined. | Model the footprint on the coupler, launch angles, multiple reflections and output pupil. A 1.2 mm beam cannot be assumed to enter through a 0.5 mm edge. |
 
 **Bench comparison.** Use a single-colour printed target under diffuse ambient illumination and a camera fixture. First measure centre and edge angles with an adjustable external collimator. Compare a 1.2 mm aperture with a 1 mm stop at fixed exposure. Add the fold, then the guide, one at a time. Record transmission relative to the previous stage, arrow contrast, clipping, ghost images and displacement after refitting. Request the same field plots from each supplier. Reject any layout that obscures the gaze camera, changes the exterior or depends on unverified clearances. No powered wearer trials.
+
+[↑ Contents](#contents)
+
+## Solving the prism clearance
+
+**Keep the exterior. Change the fold inside it.** Retain the 4.65 mm effective focal length and test a 1.5 mm right-angle prism behind the camera with a removable 0.95 mm aperture stop. Compare against a full-aperture reference on the bench. This revises the earlier 1 mm prism concept. A 1.2 mm lens opening is a maximum clear diameter. The actual beam may already be narrower, so measure it before adding a stop.
+
+[![Three equal-scale beam footprints and the tip cross-section with a larger trial prism](engineering/prototype-1/fold-clearance.svg)](engineering/prototype-1/fold-clearance.svg)
+
+### From wafer to tip
+
+A supplier can fabricate many aspherical lens profiles on a fused-silica wafer and separate them into individual dies. The curvature changes across the lens so the designer can correct aberrations. The aperture stop limits the cone collected from each point of the fibre face. Keeping focal length fixed preserves the **nominal** 4° field mapping. Stopping down can still reduce edge brightness or resolution.
+
+| Request for a supplier drawing | Why it matters |
+|---|---|
+| [Custom fused-silica asphere](https://www.axetris.com/en/product/Refractive-Microlenses), 4.65 mm effective focal length at the trial colour, 1.20 mm clear aperture | Specify the actual wavelength and bandwidth before ordering. Request front focal distance, substrate thickness, both principal planes and die edges. |
+| Trial die width ≤1.60 mm in a 2 mm passage | Leaves 0.20 mm per side for retention and alignment if centred. A square die must also clear the cable, flex and adhesive. No die outline has been confirmed. |
+| Image points at centre and ±0.1625 mm on the fibre | Ask for output angle, beam footprint and relative throughput at all three points, for both aperture settings. Request edge contrast and sensitivity to focus and decentring. |
+| [Tower Optical 1.5 mm prism](https://toweroptical.com/micro-prisms/), uncoated 4531-0004 or enhanced-aluminium 4531-0023 | Published size tolerance +0/−0.2 mm, clear aperture >80%, bevel up to 0.1 mm. Ask for a centred clear width on both legs and a usable reflecting footprint. The catalogue does not guarantee our required full path. |
+
+If 80% refers to linear width on the actual part, a 1.30 mm part at the small end gives only a 1.04 mm lower-bound estimate. Confirm how the manufacturer defines aperture. Do not subtract the bevel twice. A 2 mm prism would consume the entire passage before mounting.
+
+### Clearance calculation
+
+Use a **screening model** for a collimated circular bundle, a 0.25 mm air gap from the stop plane to the prism, 1.50 mm unfolded glass path, refractive index 1.517 and ±2° field. Assume ±0.05 mm total lateral misalignment per axis. These are trial assumptions, not measured tolerances.
+
+- Edge shift ≈ 0.25 tan(2°) + 1.50 tan(asin(sin(2°)/1.517)) = **0.043 mm**.
+- Minimum projected clear width ≈ beam diameter + 2 × (0.043 + 0.050). A 0.95 mm beam needs **1.136 mm** and a 1.20 mm beam needs **1.386 mm**.
+- The 1.15 and 1.40 mm openings in the drawing each leave only about **0.007 mm per side** beyond this model. These are test thresholds. Aim for more margin where possible. Check the actual stop location, tilt, projected footprint on the diagonal, field extremes, coating and exit into the guide in a full ray trace.
+
+| Configuration | Geometric result | Ideal admitted area vs 1.20 mm |
+|---|---|---:|
+| Original 1 mm prism with filled 1.20 mm beam | Clips even if the entire face is clear | Measure actual clipping |
+| 1.50 mm body, verified ≥1.15 mm opening, 0.95 mm stop | First trial. If margin is poor, compare a 0.90 mm stop. | 63% at 0.95 mm, 56% at 0.90 mm |
+| Custom fold with ≥1.40 mm projected opening and 1.20 mm beam | Full-aperture target. Confirm outer size and holder. | 100% before losses |
+| Thin 45° front-surface mirror | A 1.20 mm round beam makes a 1.70 mm long footprint on axis before margins. Check mount depth, tilt and contamination. | Depends on coating and clipping |
+
+Area ratios assume a uniformly filled circular opening. Measure actual throughput. Do not compensate for losses by increasing source output.
+
+### Packaging and decision test
+
+The nominal 1.50 mm prism leaves 0.25 mm on each side in the 2 mm passage. Place its centre 2.50 mm below the cavity ceiling, 0.25 mm below the foot at the nearest face. This moves the optical axis down 0.25 mm from the previous sketch. Recheck lens and fibre alignment together. The ear-side allowance becomes 7 − 0.75 − 0.25 − 4.65 = **1.35 mm** in the thin-lens model. The actual ferrule and front focal distance could erase it.
+
+1. On an external fixture use a diffuse, ambient-lit printed arrow, the bundle and a camera. Record centre and edge footprints without the prism. Keep exposure fixed.
+2. Compare the candidates with the same target. Check clipping, contrast, relative brightness and image reversal. Offset the jig by ±0.05 mm in both axes and repeat after refitting.
+3. Insert the real guide when available. Verify that the whole arrow reaches the camera across the intended field, and that the gaze view remains unobstructed. The 0.5 mm guide entrance still needs its own coupling design.
+4. Reject the stopped design if users cannot distinguish arrow direction in the recorded previews. Prefer a larger verified fold if it restores detail within the same shell. Keep optical hardware off the wearer pending independent safety assessment.
+
+**Status** · Calculated layouts only. No part has been purchased, assembled or optically validated.
 
 [↑ Contents](#contents)
 

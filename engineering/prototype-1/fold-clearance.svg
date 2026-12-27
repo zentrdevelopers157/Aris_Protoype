@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="856" viewBox="0 0 1200 856">
+<title>ARIS fold clearance. Three aperture options and a section through the proposed passage</title>
+<desc>At equal scale, a 1.2 beam exceeds the old prism. A 0.95 beam inside a verified 1.15 opening and a full beam inside a custom 1.4 opening have a small nominal margin. Below, a 1.5 prism fits within a 2 by 2.5 space before mounting.</desc>
+<rect width="1200" height="856" rx="20" fill="#0c1927"/>
+<g font-family="Arial,sans-serif" fill="#ecf4ff">
+<text x="45" y="54" font-size="30" font-weight="bold">ARIS   /   Clearance at the 90° fold</text>
+<text x="1150" y="52" text-anchor="end" font-size="19">mm   •   First-order study</text>
+<g font-size="19"><text x="46" y="94" fill="#68e2cd">Cyan = beam</text><text x="225" y="94" fill="#ffc380">Amber = beam plus field and alignment allowance</text><text x="790" y="94">White = required or ideal opening</text></g>
+<g fill="#172f43" stroke="#ecf4ff" stroke-width="2">
+<rect x="125" y="205" width="150" height="150"/>
+<rect x="513.75" y="193.75" width="172.5" height="172.5"/>
+<rect x="895" y="175" width="210" height="210"/>
+</g>
+<g stroke="#68e2cd" stroke-width="2" fill="#2ed6c7" fill-opacity=".26">
+<circle cx="200" cy="280" r="90"/><circle cx="600" cy="280" r="71.25"/><circle cx="1000" cy="280" r="90"/>
+</g>
+<g stroke="#ffc380" fill="none" stroke-width="2" stroke-dasharray="5 4"><circle cx="200" cy="280" r="103.99"/><circle cx="600" cy="280" r="85.24"/><circle cx="1000" cy="280" r="103.99"/></g>
+<g font-size="22" text-anchor="middle">
+<text x="200" y="148">A   /   Original</text><text x="600" y="148">B   /   First trial</text><text x="1000" y="148">C   /   Full beam</text>
+<text x="200" y="288">Ø 1.20</text><text x="600" y="288">Ø 0.95</text><text x="1000" y="288">Ø 1.20</text>
+<text x="200" y="424">1.00 ideal face</text><text x="600" y="424">1.15 target opening</text><text x="1000" y="424">1.40 custom opening</text>
+<text x="200" y="456" fill="#ffc380">Clips even on axis</text><text x="600" y="456" fill="#68e2cd">Measure before use</text><text x="1000" y="456" fill="#68e2cd">Supplier target only</text>
+</g>
+<path d="M44 488H1156" stroke="#486077"/>
+<text x="48" y="534" font-size="23">Section through the fold   /   Looking along the arm</text>
+<rect x="80" y="570" width="300" height="240" stroke="#829bad" fill="#193046"/>
+<rect x="260" y="570" width="120" height="90" fill="#225954" stroke="#68e2cd"/>
+<rect x="275" y="675" width="90" height="90" fill="#473b31" stroke="#ffc380"/>
+<path d="M260 660V810" stroke="#819eb5" stroke-dasharray="5 4"/>
+<g font-size="18" text-anchor="middle">
+<text x="320" y="612">Foot</text><text x="320" y="638">2 × 1.5</text><text x="320" y="716">Prism</text><text x="320" y="739">1.5</text>
+<text x="167" y="643">Eye side</text><text x="167" y="679">Cavity</text><text x="167" y="709">5 × 4</text><text x="320" y="797">2 wide</text>
+</g>
+<g font-size="20">
+<text x="435" y="586" fill="#68e2cd">Keep the 18 × 8 × 7 tip and the existing camera bay.</text>
+<text x="435" y="628">Rear passage: 2.00 wide × 2.50 below the guide foot</text>
+<text x="435" y="670">Nominal 1.50 prism: 0.25 each side before mounting</text>
+<text x="435" y="712">Vertical gaps: 0.25 above, 0.75 below</text>
+<text x="435" y="754">Camera sits farther along the arm, outside this section.</text>
+<text x="435" y="796" fill="#a5bacd">Clear opening and outside glass size are different dimensions.</text>
+</g></g></svg>
