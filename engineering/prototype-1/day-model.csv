@@ -1,0 +1,7 @@
+scenario,capacity_mAh,nominal_V,usable_fraction,health_fraction,day_h,idle_mW,active_mW,active_minutes,available_mWh,required_mWh,margin_mWh,average_mW,active_budget_minutes_at_load
+Brief,170,3.7,0.8,1,16,10,480,11,=B2*C2*D2*E2,=F2*G2+(H2-G2)*I2/60,=J2-K2,=K2/F2,=(J2-F2*G2)*60/(H2-G2)
+Target,170,3.7,0.8,1,16,10,480,25,=B3*C3*D3*E3,=F3*G3+(H3-G3)*I3/60,=J3-K3,=K3/F3,=(J3-F3*G3)*60/(H3-G3)
+Aged,170,3.7,0.8,0.8,16,10,480,25,=B4*C4*D4*E4,=F4*G4+(H4-G4)*I4/60,=J4-K4,=K4/F4,=(J4-F4*G4)*60/(H4-G4)
+Heavy,170,3.7,0.8,1,16,10,480,60,=B5*C5*D5*E5,=F5*G5+(H5-G5)*I5/60,=J5-K5,=K5/F5,=(J5-F5*G5)*60/(H5-G5)
+Higher standby,170,3.7,0.8,1,16,20,480,25,=B6*C6*D6*E6,=F6*G6+(H6-G6)*I6/60,=J6-K6,=K6/F6,=(J6-F6*G6)*60/(H6-G6)
+Aged higher standby,170,3.7,0.8,0.8,16,20,480,25,=B7*C7*D7*E7,=F7*G7+(H7-G7)*I7/60,=J7-K7,=K7/F7,=(J7-F7*G7)*60/(H7-G7)

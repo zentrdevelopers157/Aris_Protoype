@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[ARIS Cove charging pad](#aris-cove) · [Charging architecture](#charging-architecture) · [Battery options](#cell-technologies) · [16-hour model](#how-much-active-use-fits)
+
 [Environmental sensing](#environmental-sensing) · [RGB cameras](#miniature-colour-cameras) · [Depth and ToF](#depth-and-distance) · [Light and motion](#ambient-light-and-motion) · [Sensor tests](#sensor-acceptance-test)
 
 [Memory and storage](#memory-and-storage) · [Board and capacity checks](#board-and-capacity-checks) · [Gesture and voice controls](#gesture-and-voice-controls) · [Input hardware](#internal-input-hardware)
@@ -794,6 +796,96 @@ Reducing the battery share from 29% to 20% releases **0.7936 cm³ in the rear ba
 | Compact | 0.618 Wh | 59 min | 29.7 min | 14.8 min |
 
 The compact option allows about 0.99 W average for a 30-minute demonstration. Confirm actual pack size, peak current and system draw before choosing.
+
+[↑ Contents](#contents)
+
+## ARIS Cove
+
+**A home for ARIS between uses.** Set the band down in one motion. The crescent locates the rigid control bay over the charging seat while the optical tip floats above a recessed well. A short arc of light on the base acknowledges placement, then fades so it can live beside a bed. Cove is a working name and a design direction open to revision.
+
+[![ARIS Cove charging pad with soft band supports and a suspended optical tip](engineering/prototype-1/cove.svg)](engineering/prototype-1/cove.svg)
+
+### A pad shaped around the device
+
+| Moment | Proposed behaviour | Engineering requirement |
+|---|---|---|
+| Set down | A shallow guide at the loop and a soft saddle under the rear band find the correct position. | Locate on rigid sections. Avoid clamping the flex links, loading the cell or touching the HOE. Test the raised C1 and level C2 arcs with replaceable inserts. |
+| Settle | A single moving segment acknowledges correct seating. A double pulse requests reseating. | Disable optical output and capture on docking. Enable power transfer only after receiver detection and checks for obstruction and faults. |
+| Rest | The base briefly displays progress when tapped. An unbroken arc indicates ready. No continuous bedside glow. | Use charger status for charging and done. A percentage requires a validated fuel gauge and a communication path to the pad. Faults must be distinct without relying on colour alone. |
+| Lift | Remove ARIS with one hand. The pad returns to idle. | End transfer on removal. Retain hardware privacy settings. Require a deliberate request before capture or optical output. |
+
+**Commercial concept.** Put the power connection under the base with a recessed cable channel. The wearer never plugs a cable into ARIS. Start with one common electronics base and a replaceable, washable passive seat. Keep the shell serviceable and evaluate a replaceable charging insert before committing to tooling. Compare first-try docking, noise, light at night, cleaning, grip, manufacturing yield and replacement cost. No portable battery is assumed in the pad.
+
+### Charging architecture
+
+```mermaid
+flowchart TD
+    A[External supply under pad] --> B[Pad controller and transmitter]
+    B --> C{Aligned and allowed?}
+    C -->|No| D[Disable transfer and signal fault]
+    C -->|Yes| E[Receiver coil in controls bay]
+    E --> F[Single-cell charger and power path]
+    T[Cell temperature and pack protection] --> F
+    F --> G[Protected cell in adjacent rigid bay]
+    F --> H[Ready or fault status]
+    I[Dock detection] --> J[Disable capture and optical output]
+    I --> B
+```
+
+| Approach | Candidate | Decision |
+|---|---|---|
+| Inductive pad | [Analog Devices LTC4124](https://www.analog.com/en/products/ltc4124.html) combines a wireless receiver and charger with 10, 25, 50 and 100 mA choices and a thermistor input. | Preferred contactless experiment. Try the vendor evaluation pair off-device. The receiver needs a compatible transmitter. No claim of Qi compatibility. |
+| Recessed contact pad | [TI BQ25180](https://www.ti.com/product/BQ25180) single-cell charger with programmable limits, power path and temperature monitoring. | Same one-motion experience if inductive losses or coil depth are excessive. Adds exterior contacts. Test contamination, sweat, corrosion and wet-contact lockout. |
+| Standard wireless ecosystem | [TI wearable wireless-power study](https://www.ti.com/lit/ml/slyt570/slyt570.pdf) | Compare alignment tolerance, receiver stack and interoperability. Do not promise compatibility based on coil diameter alone. |
+
+**Receiver fit.** Reserve a trial Ø14 mm region in the 38 × 16 × 4 mm controls bay, leaving just 1 mm on either side. Check the combined coil, ferrite, PCB, receiver, adhesives, clearances and outer-wall gap in section. Keep it off the pouch and avoid overlap with the compute spreader. The existing privacy and independent optical controls still need space and priority within the 5 g controls allowance. The Ø14 mm mark is a space reservation, not a selected coil.
+
+**Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
+
+[↑ Contents](#contents)
+
+## Battery choice and a 16-hour day
+
+**Keep the original 40 × 16 × 4 mm bay for now.** The 0.896 Wh value above assumes uniform energy density across the full box. A preliminary 170 mAh pack at 3.7 V gives **0.629 Wh** and occupies almost the full length. Similar energy to the 0.618 Wh estimate does not mean it fits the smaller allocation.
+
+[![Rear-band battery bay, proposed inductive receiver and energy required for three 16-hour days](engineering/prototype-1/battery-day.svg)](engineering/prototype-1/battery-day.svg)
+
+### Cell technologies
+
+These names describe different properties. A pouch is a package, silicon-carbon describes an anode and solid-state describes an electrolyte. A silicon-carbon cell could also come in a pouch.
+
+| Route | Evidence | ARIS decision |
+|---|---|---|
+| Protected lithium-polymer pouch | [Preliminary DNK 351435 sheet](https://www.fpbattery.com/wp-content/uploads/2024/07/fpbattery-351435-3.7V-170mAh-Lithium-Polymer-Battery-Specification.pdf) lists 170 mAh, 3.7 V, 37 × 14 × 3 mm and ≤5 g. [Smaller 301230](https://www.fpbattery.com/wp-content/uploads/2023/10/301230-3.7V-75mAh-Specification.pdf) lists 75 mAh, 32 × 12 × 3 mm and only 0.278 Wh. | Use the larger outline for an inert dummy. Its preliminary document links to a differently rated product. Obtain a signed drawing, exact protected pack and test reports before ordering. |
+| Silicon-carbon lithium-ion | [Group14 SCC55](https://group14.technology/our-technology/) is a composite anode material. [HONOR’s phone example](https://www.honor.com/my/blog/silicon-carbon-batteries-in-foldable-phones-how-honor-magic-v6-reaches-6660mah/) shows commercial use at a different scale. | Ask for finished pack energy, maximum swollen dimensions, cycle retention and discharge curves in this bay. Do not extrapolate phone density to a miniature pack. |
+| Solid-state | [TDK CeraCharge](https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/ceracharge-first-rechargeable-solid-state-smd-battery-/2166296) example measures 4.5 × 3.2 × 1.1 mm and stores 100 µAh at 1.4 V, or 0.14 mWh. | This part is far too small in energy for the main supply. Revisit when a supplier provides a suitable complete cell. This example does not characterize every solid-state design. |
+
+**Fit and peak load.** The 351435 drawing gives 37 ± 1 mm pack length. At 38 mm only 2 mm remains lengthwise, 2 mm across and nominally 1 mm through thickness. Confirm lead routing, protection board, insulation and end-of-life expansion without pressure. Keep the pouch flat inside a rigid pocket, away from flex zones. The 12 g fixture allowance includes retention and protection. The ≤5 g figure is a supplier claim.
+
+The same preliminary sheet lists 1C continuous discharge, or 170 mA. At nominal voltage this is roughly 0.629 W, dropping to 0.51 W at 3.0 V. A 1.3 W compute burst alone would draw about 351 mA at 3.7 V. The published 3C pulse rating lasts only 10 ms and cannot justify the earlier 25 ms example. The earlier 1 W and 2 W rows are energy illustrations only. **Do not select this pack for the earlier burst workload.** Measure the complete current waveform and voltage sag first. Reduce demand or require a higher-discharge pack within the same enclosure.
+
+### How much active use fits?
+
+Assume 80% usable energy and an aged scenario at 80% retained capacity. New usable energy is 503.2 mWh and aged usable energy is 402.6 mWh. A 16-hour day therefore allows just **31.5 mW new or 25.2 mW aged** on average. Treat 10 mW idle and 480 mW active as aggressive **whole-device** targets, measured at the battery. The earlier 400 mW compute target alone would leave only 80 mW active for everything else.
+
+| Active time in 16 hours | Energy required | New margin | Aged margin |
+|---|---:|---:|---:|
+| 11 min | 246 mWh | +257 mWh | +156 mWh |
+| 25 min, e.g. 100 requests of 15 seconds | 356 mWh | +147 mWh | +47 mWh |
+| 60 min | 630 mWh | −127 mWh | −227 mWh |
+| 25 min with **20 mW idle** | 512 mWh | −8 mWh | −109 mWh |
+
+The theoretical maximum at 10 mW idle is about 44 active minutes new or 31 aged. Continuous 480 mW operation would last about 63 minutes new. For one active hour plus 15 hours idle, the aged scenario requires roughly 0.984 Wh nominal, about 266 mAh at 3.7 V. No pack of that capacity has been verified here.
+
+[Editable spreadsheet model (CSV)](engineering/prototype-1/day-model.csv) · Open in a spreadsheet that evaluates formulas. Edit columns B–I. Required mWh = idle mW × day hours + (active mW − idle mW) × active minutes / 60. The final column assumes active power exceeds standby. A negative time means standby alone exhausts the battery.
+
+**Operating plan.** Start asleep with cameras, microphone, optical output and radios off. Wake on a deliberate control, capture a short local task, show one cue and return to sleep. Include wake energy, false triggers and background leakage in a 16-hour replay. Preserve privacy and independent shutdown at every state. Evaluate continuous sensing separately.
+
+### Before a commercial release
+
+- **Pack qualification** · Verify the cell lot, approved charger, thermistor placement, protection, aging, drop and enclosure tests with a qualified battery lab. Review [IEC 62133-2](https://webstore.iec.ch/en/publication/70017) and applicable market and transport requirements. No certification is claimed.
+- **Pad qualification** · Charge off-head only. Confirm optical inhibit, thermal cutoff, foreign-object response, misalignment, wet surfaces, lift-off, full-charge termination and sensor faults. Measure wall energy, recovered battery energy, cell and shell temperature with both band shapes. Do not bypass protective limits.
+- **Product promise** · Run the recorded daily script on new and aged packs across intended conditions. Report time awake, active minutes, recharge time and residual charge separately. No all-day, charging-speed or commercial readiness claim until these measurements exist.
 
 [↑ Contents](#contents)
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="880" viewBox="0 0 1320 880">
+<title>ARIS Cove concept. Rest the band. Float the tip.</title>
+<desc>A crescent shaped charging pad cradles the rear band and suspends the single ear loop and optical tip over a recessed well. Inductive receiver sits in the controls bay. A short arc on the base shows charging status.</desc>
+<defs>
+<linearGradient id="body" x2="0.2" y2="1"><stop stop-color="#74899a"/><stop offset=".25" stop-color="#324455"/><stop offset="1" stop-color="#18232f"/></linearGradient>
+<linearGradient id="rim" x2="0.3" y2="1"><stop stop-color="#ffffff"/><stop offset=".54" stop-color="#adc2d2"/><stop offset=".83" stop-color="#f2f9ff"/><stop offset="1" stop-color="#7890a0"/></linearGradient>
+<radialGradient id="bg"><stop stop-color="#263d4c"/><stop offset="1" stop-color="#09131e"/></radialGradient>
+<linearGradient id="fade"><stop stop-color="#67efcf" stop-opacity="0"/><stop offset="1" stop-color="#67efcf"/></linearGradient>
+</defs>
+<rect width="1320" height="880" rx="24" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" fill="#eaf3fa">
+<text x="65" y="75" font-size="22" letter-spacing="7">A R I S</text>
+<text x="65" y="155" font-size="74" letter-spacing="-2">Cove</text>
+<text x="68" y="202" font-size="24" fill="#a5c0d3">Rest the band. Float the tip.</text>
+<text x="1250" y="72" text-anchor="end" font-size="18" letter-spacing="3">PAD STUDY   /   01</text>
+<ellipse cx="659" cy="559" rx="485" ry="100" fill="#02090f" opacity=".65"/>
+<path d="M177 480Q151 561 313 598C590 668 1061 591 1127 409L1127 367L177 446Z" fill="url(#body)" stroke="#627689"/>
+<path d="M177 446C207 333 973 189 1107 329C1220 449 883 582 528 588C293 590 156 535 177 446Z" fill="url(#body)" stroke="#8497a8" stroke-width="2"/>
+<path d="M235 454C272 355 930 243 1041 349C1118 423 794 546 499 549C317 550 215 507 235 454Z" fill="#0f1e2a" stroke="#374f63" stroke-width="5"/>
+<path d="M344 464C423 382 858 291 961 369C1015 414 752 497 494 503C381 505 322 489 344 464Z" fill="#09141e"/>
+<path d="M401 603Q605 633 859 559" fill="none" stroke="url(#fade)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="859" cy="559" r="5" fill="#9cffe9"/>
+<path d="M499 371Q598 261 900 271Q986 274 1048 317L1046 371Q947 309 858 319Q661 320 536 409Z" fill="#273d4b" stroke="#658499" stroke-width="3"/>
+<path d="M493 342C598 208 911 183 1047 291Q1084 332 1035 357Q839 245 541 384Z" fill="url(#rim)" stroke="#dde9f4" stroke-width="2"/>
+<path d="M518 343C663 248 898 229 1040 328Q1060 342 1035 357Q826 265 541 384Z" fill="#253543"/>
+<path d="M532 362Q701 264 914 298" fill="none" stroke="#7793a6" stroke-width="3"/>
+<path d="M514 351C496 309 427 298 390 347C344 411 422 498 468 480C513 463 556 382 514 351Z" fill="none" stroke="#46596b" stroke-width="35"/>
+<path d="M511 338C493 296 424 285 387 334C341 398 419 485 465 467C510 450 553 369 511 338Z" fill="none" stroke="url(#rim)" stroke-width="25"/>
+<path d="M504 346C464 393 681 391 896 429Q918 433 895 439Q686 428 527 394Z" fill="url(#rim)"/>
+<path d="M895 428L894 391Q900 382 909 391L910 433Z" fill="#9af9e2" fill-opacity=".2" stroke="#9debdc"/>
+<g stroke="#8ddfce" fill="none" stroke-width="1.5">
+<path d="M810 244L869 144H1127"/><path d="M384 357L287 288H79"/><path d="M903 433L1084 533H1244"/>
+</g>
+<g fill="#9af6dc"><circle cx="810" cy="244" r="5"/><circle cx="384" cy="357" r="5"/><circle cx="903" cy="433" r="5"/></g>
+<g font-size="20"><text x="870" y="129">Hidden inductive seat</text><text x="79" y="273">Loop locator</text><text x="1084" y="519">No tip contact</text></g>
+<path d="M65 684H1255" stroke="#395061"/>
+<g font-size="21">
+<text x="65" y="730" fill="#79e4cf">01    SET DOWN</text><text x="65" y="768">Two soft supports locate</text><text x="65" y="796">the band without squeezing it.</text>
+<text x="484" y="730" fill="#79e4cf">02    REST</text><text x="484" y="768">Sensing stops. A quiet arc</text><text x="484" y="796">shows the charge state.</text>
+<text x="892" y="730" fill="#79e4cf">03    LIFT</text><text x="892" y="768">Power transfer ends.</text><text x="892" y="796">Privacy settings stay in place.</text>
+</g><text x="65" y="850" font-size="17" fill="#91a9bc">Industrial design sketch   •   Illustrative perspective   •   External power enters under the base</text></g></svg>

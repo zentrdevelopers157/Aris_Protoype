@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="772" viewBox="0 0 1200 772">
+<title>ARIS battery bay, wireless charging location and 16 hour use scenarios</title>
+<rect width="1200" height="772" rx="24" fill="#0c1927"/>
+<g font-family="Arial,sans-serif" fill="#eef5fb">
+<text x="50" y="57" font-size="30">ARIS    /    A day on one charge?</text>
+<text x="1145" y="54" font-size="19" text-anchor="end" fill="#aec5d2">Nominal geometry   •   Unmeasured loads</text>
+<g font-size="20">
+<text x="54" y="111" fill="#75e6cf">01   Battery bay   /   40 × 16 × 4 mm</text>
+<text x="659" y="111" fill="#75e6cf">02   Controls bay   /   38 × 16 × 4 mm</text>
+<rect x="54" y="137" width="480" height="192" fill="#243953" stroke="#8dacc2"/>
+<rect x="72" y="149" width="444" height="168" rx="14" fill="#23564e" stroke="#77e4cc"/>
+<text x="294" y="217" text-anchor="middle">37 × 14 × 3 mm   /   170 mAh</text>
+<text x="294" y="256" text-anchor="middle">0.629 Wh nominal</text>
+<path d="M534 233H659" stroke="#b2a2ea" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="596" y="216" text-anchor="middle">Flex</text>
+<rect x="659" y="137" width="456" height="192" fill="#243953" stroke="#8dacc2"/>
+<circle cx="767" cy="233" r="84" fill="#44375b" stroke="#cbbaff" stroke-dasharray="7 4"/>
+<circle cx="767" cy="233" r="66" fill="none" stroke="#cbbaff"/>
+<text x="767" y="229" text-anchor="middle">Ø 14</text><text x="767" y="254" text-anchor="middle">trial</text>
+<text x="872" y="207">Receiver + controls</text><text x="872" y="239">Check ferrite, PCB</text><text x="872" y="271">and thermal spacing</text>
+<text x="54" y="365" fill="#b8ccdd">Top views to scale within each bay. Flex link schematic. Coil size is a reservation only.</text>
+<path d="M54 393H1146" stroke="#40546b"/>
+<text x="54" y="434" fill="#75e6cf">03   Energy for 16 hours   /   10 mW standby and 480 mW active at the battery</text>
+<g transform="translate(310 0)">
+<rect y="492" width="369" height="36" fill="#277c70"/>
+<rect y="551" width="533.75" height="36" fill="#277c70"/>
+
+<rect y="610" width="755" height="36" fill="#a66f4c"/>
+<path d="M603.84 466V663" stroke="#ffc37d" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M754.8 466V663" stroke="#ecf5fa" stroke-width="2"/>
+<text x="593" y="477" text-anchor="end" fill="#ffc37d">Aged 403</text><text x="765" y="477">New 503</text>
+</g>
+<text x="54" y="518">11 min active</text><text x="54" y="577">25 min active</text><text x="54" y="636">60 min active</text>
+<text x="327" y="518">246 mWh</text><text x="327" y="577">356 mWh</text><text x="327" y="636">630 mWh needed   /   exceeds available energy by 127 mWh</text>
+<text x="54" y="702" fill="#bacbd8">Bars capped at the new-pack budget. Assumes 80% usable energy and 80% retained capacity when aged.</text>
+<text x="54" y="736" fill="#bacbd8">A 16-hour standby window with brief requests is different from continuous visual assistance.</text>
+</g></g></svg>
