@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Gaze and retinal projection](#gaze-and-retinal-projection) · [Open-ear audio](#open-ear-audio) · [First integrated test](#first-integrated-test)
+
 [How ARIS works](#how-aris-works) · [Design gallery](#design-gallery) · [Inside the wearable](#inside-the-wearable) · [Fit and heat](#fit-and-heat) · [Optical geometry](#optical-geometry) · [Battery and power](#battery-and-power)
 
 [Flowchart library](#flowchart-library) · [Roadmap](#roadmap) · [Manufacturer diagrams](#manufacturer-diagrams) · [Visual inspiration](#visual-inspiration) · [Research desk](#research-desk)
@@ -146,6 +148,104 @@ A holographic optical element (HOE) could redirect a prepared image out of the c
 | Wider field | 11.50 mm | 15.75 mm | 10° |
 
 The 4 × 12 mm mockup leaves virtually no spare width after borders. Compare a 7 × 14 mm passive shape for more coverage. Neither establishes a usable eye box. Use an artificial eye and qualified optical safety assessment of normal operation and faults before powered wearer trials.
+
+[↑ Contents](#contents)
+
+## Gaze and retinal projection
+
+**First experiment.** Look at one of three parts on a table. ARIS highlights the likely part on a laptop preview. Press the ear-loop button to hear its name. Look away or blink and the highlight clears. This tests whether gaze helps selection before any display is worn.
+
+[![ARIS side view showing the inward camera, clear optical tab, voice microphone and open-ear speaker](references/aris/gaze-audio.svg)](references/aris/gaze-audio.svg)
+
+**Read the side view.** Orange marks the camera’s view of the eye. Teal traces the proposed display path. Purple marks the sound outlet. The sketch omits the scene camera, optical feed and wiring for clarity. It is a placement study without verified ray paths or scale.
+
+### Three different jobs
+
+| Question | Hardware and mechanism | Failure to watch for |
+|---|---|---|
+| Where is the wearer looking? | An inward camera below the eye images the pupil. Fit an ellipse to its visible edge and use calibrated eye features to estimate direction. | Lashes, reflections and a low viewing angle can hide the pupil. |
+| Which object is there? | An outward camera on the arm sees the table. Map gaze into its image and compare with detected object boundaries. Time-align the cameras and motion sensor. | Nearby objects shift between eye and camera views. A direction alone gives no unique depth. |
+| Can the wearer see a cue? | The proposed guide carries a scanned image to a transparent outcoupler near the line of sight. Its exit pupil must overlap the wearer’s pupil. | A correctly identified target can still fall outside the display or the eye can leave the viewing region. |
+
+**Gaze selects content.** Pupil position helps estimate whether the display is visible. Neither measurement steers a beam by itself. For the [existing geometry](#optical-geometry), a tip 12 mm low and 20 mm forward still needs a forward optical path. Keep the 4 × 12 mm tab removable. Its ability to deliver a central image remains unproven.
+
+```mermaid
+flowchart TD
+    E[Inward camera] --> P[Pupil features and confidence]
+    P --> G[Calibrated gaze in scene coordinates]
+    S[Scene camera and motion timestamps] --> G
+    S --> O[Object boundaries and depth estimate]
+    O --> T{One reliable match?}
+    G --> T
+    T -->|No| X[Clear stale cue and wait]
+    T -->|Yes| C[Preview selection and wait for confirmation]
+    C --> A[Optional spoken label]
+    C --> V[Proposed visual cue]
+    V --> B{Within viewing region and independent hardware permit?}
+    B -->|No| D[Optical output disabled]
+    B -->|Yes| F[Enclosed display test fixture only]
+```
+
+### What fits at the tip
+
+The 14 × 5 × 4 mm cavity holds **280 mm³ gross**. A 10.8 × 5.5 × 2.7 mm TDK module occupies about 160 mm³ by bounding box. The apparent 120 mm³ remainder is misleading. The module exceeds the straight cavity width by 0.5 mm before mounting, cables or scanning optics. [TDK source drawing and dimensions](#03--inside-the-rgb-light-source)
+
+| Candidate | Evidence | Decision |
+|---|---|---|
+| [OMNIVISION OV9281](https://www.ovt.com/products/ov9281/) | Global shutter, near-infrared sensitivity, 1280 × 800 at up to 120 frames/s. At that rate frames start about 8.3 ms apart. | Try an external camera board with a close-focus lens. Sensor specifications exclude board, optics and processing delay. |
+| [OMNIVISION OVM6948](https://www.ovt.com/products/ovm6948/) | 0.65 × 0.65 × 1.158 mm packaged medical camera. | Size reference only. Verify contrast, focus, frame rate and interface before considering it for gaze. |
+| Separate camera window beside the guide | An opaque divider can reduce stray light. Independent mounts let us vary the viewing angle. | Preferred fixture. Check for clipped pupil edges and reflections with an artificial eye. |
+| Shared aperture with a wavelength-selective splitter | Could route the camera view through some of the display optics. | Defer until we can measure ghost images, losses and alignment tolerance. |
+| Camera farther back on the arm | Frees the tip for the guide and its support. | Compare pupil visibility from the side. Reject if the cheek or lashes block the image. |
+
+**Calibration and repeatability.** Start with passive ambient light and a monitor. Collect nine known gaze targets, validate on different points, then repeat at two table depths and after removing and refitting C1 and C2. With one eye, calibration at a single distance can drift at another. See [Pupil Labs’ calibration and gaze mapping guide](https://docs.pupil-labs.com/core/software/pupil-capture/).
+
+Record median and 95th-percentile angular error, missing frames, wrong selections, and camera-to-preview delay. At 500 mm, 1° corresponds to about 8.7 mm on the table. Two screws 10 mm apart leave little margin. If uncertainty overlaps both, ask the wearer to choose. Store aggregate results locally and discard eye images by default.
+
+**Optical boundary.** Keep the wearable unpowered optically. Use a separate enclosed bench and artificial eye for display work. Loss of tracking, stale data or a scan fault must blank output, with hardware shutdown independent of the application. Tracking is no guarantee of eye safety. Require qualified assessment of the complete system and fault modes before human exposure, including any future infrared illumination. See [IEC 60825-1 for laser products](https://webstore.iec.ch/en/publication/3587) and [IEC 62471 for lamps and LEDs](https://webstore.iec.ch/en/publication/7076).
+
+[↑ Contents](#contents)
+
+## Open-ear audio
+
+**Borrow the feel of the AURA player.** Put a small ridged wheel on the rear shoulder of the loop. Turn for volume, press to pause or replay a cue, and use a separate latching switch to cut microphone power. Test a flat rocker against the wheel. Turning a stiff dial could shift the tip and spoil gaze calibration. The player artwork is a control reference, with no assumed battery life or electronics carried over.
+
+### From a digital cue to sound
+
+```mermaid
+flowchart LR
+    A[Local speech or alert] --> M[Mono mix and volume limiter]
+    W[Tactile wheel] --> M
+    M -->|I2S| D[Class D amplifier]
+    D --> S[Speaker diaphragm]
+    S --> P[Short outlet toward ear]
+    M -->|Playback reference| E[Echo cancellation]
+    V[Voice microphone] --> E
+    E --> R[Local command recognition]
+    H[Physical mic switch] --> V
+```
+
+The amplifier drives current through a speaker coil. The diaphragm moves air through a short outlet aimed toward the ear opening. Keep the front outlet separate from the rear air cavity so opposing pressure waves do not cancel around the driver. Start with a gasketed removable pod above and slightly forward of the ear. Leave the canal open. Place the microphone farther forward with vibration isolation and wind mesh.
+
+| Bench part | Role | Integration check |
+|---|---|---|
+| [Analog Devices MAX98357A](https://www.analog.com/en/products/MAX98357A.html) | Receives digital I²S audio and drives one speaker. | Start with a development board and dummy load. Limit output for the speaker and verify acoustic level on a fixture. |
+| [Same Sky CDM-12008](https://www.sameskydevices.com/product/audio/speakers/miniature-%2810-mm~40-mm%29/cdm-12008) | 12 mm diameter, 3 mm deep, 8 Ω, 0.5 W speaker for speech trials. | The nominal loop rail is only (52 − 40) / 2 = 6 mm wide. A flush 12 mm driver needs a wider pod plus a cavity, mesh and gasket. |
+| [Infineon IM72D128](https://www.infineon.com/part/IM72D128) | Digital MEMS microphone for local voice commands. | Verify host input support. Begin with push-to-talk and pause playback during recording. Add echo cancellation for overlapping speech later. |
+
+**Why open-ear first?** [Sony’s open-ring earbuds](https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wfl900-w) illustrate ambient listening. Our off-ear pod has a different acoustic path. Expect leakage and variable bass as the gap changes. Bone conduction is worth comparing if leakage is excessive, but requires stable skin contact and a vibration test at the camera. A single speaker delivers mono. Use spoken directions such as “second screw on the left” and reserve stereo music for paired headphones.
+
+**Privacy and power.** Nearby people may hear prompts. Suppress sensitive content unless the wearer explicitly requests playback. Keep the mic off by default and show capture state from the hardware. Measure idle, short prompts and continuous playback separately. A speaker’s 0.5 W rating cannot predict battery life. Compare average battery power for the same scripted task with audio enabled and disabled.
+
+### First integrated test
+
+| Run | What to do | What decides the next revision |
+|---|---|---|
+| 1 · Fit | Attach inert camera and speaker masses to both band variants. Turn the wheel, speak and refit. | Compare tip drift, pressure, pod mass and the change in gaze error. |
+| 2 · Listen | On an ear fixture, compare two outlet angles at matched ear level. Measure leakage 1 m away and vibration in the eye image. | Choose the quieter external result that preserves speech clarity and tracking. |
+| 3 · Select | Use three known objects, a monitor preview and confirmed spoken labels. Include blinks, ambiguous targets, mute and unplugged cameras. | Count wrong labels, missed selections and stale highlights. Reject any build that speaks unconfirmed labels or captures while muted. |
+
+**Status** · Placement proposal and bench shortlist. No component fit, optical safety, acoustic performance or battery runtime has been demonstrated.
 
 [↑ Contents](#contents)
 
