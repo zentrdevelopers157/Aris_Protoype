@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840">
+<title>ARIS image transport study, millimetres</title>
+<desc>82 millimetre projected shaft and 18 millimetre tip. The image fibre terminates before the guide. The lower left shows a scaled cross section. The lower right describes the unresolved optical relay.</desc>
+<rect width="1200" height="840" rx="20" fill="#0b1926"/>
+<g font-family="Arial,sans-serif" fill="#edf5fa">
+<text x="54" y="55" font-size="29" font-weight="bold">ARIS    /    Image transport</text>
+<text x="1144" y="54" text-anchor="end" font-size="20" fill="#a8bfd2">B  •  Passive layout  /  mm</text>
+<g stroke="#90a8bc" fill="none">
+<path d="M100 158V94M920 158V128M1100 158V94M100 105H1100M100 146H920M920 146H1100"/>
+</g>
+<g font-size="20" text-anchor="middle">
+<text x="600" y="94">100 projected</text><text x="510" y="137">82 shaft</text><text x="1010" y="137">18 tip</text>
+</g>
+<rect x="100" y="180" width="820" height="40" fill="#334a5f" stroke="#9ab5c9"/>
+<rect x="100" y="190" width="820" height="20" fill="#101f2e"/>
+<rect x="920" y="165" width="180" height="70" rx="20" fill="#253d50" stroke="#a8bfd2"/>
+<path d="M100 200H920" stroke="#65e4d3" stroke-width="5"/>
+<circle cx="920" cy="200" r="8" fill="#65e4d3"/>
+<rect x="945" y="179" width="130" height="42" rx="7" fill="#442f28" stroke="#ffb978" stroke-dasharray="6 4"/>
+<g font-size="20">
+<text x="1010" y="207" text-anchor="middle" fill="#ffbe84">Relay ?</text>
+<text x="100" y="259">Ear loop</text><text x="510" y="259" text-anchor="middle" fill="#65e4d3">Ordered image fibre  →</text>
+<text x="1100" y="259" text-anchor="end">Tip envelope only</text>
+</g>
+<path d="M54 295H1146" stroke="#405467"/>
+<g font-size="22" font-weight="bold">
+<text x="65" y="346">01    Shaft section</text>
+<text x="606" y="346">02    Optical handoff</text>
+</g>
+<g font-size="20">
+<rect x="90" y="413" width="420" height="280" fill="#334a5f" stroke="#bbcad7"/>
+<rect x="160" y="483" width="280" height="140" fill="#0b1926" stroke="#acc0cd"/>
+<path d="M90 402V378M510 402V378M90 389H510M77 413H52M77 693H52M64 413V693" stroke="#a8bfd2"/>
+<text x="300" y="382" text-anchor="middle">6</text><text x="38" y="560">4</text>
+<text x="300" y="455" text-anchor="middle">1 wall</text>
+<circle cx="223" cy="553" r="35" fill="#14494d" stroke="#65e4d3" stroke-dasharray="4 3"/>
+<circle cx="223" cy="553" r="16.8" fill="#65e4d3"/>
+<rect x="292" y="539" width="126" height="28" fill="#b1a1eb"/>
+<text x="300" y="668" text-anchor="middle">4 × 2 inside</text>
+<text x="90" y="738" fill="#65e4d3">Ø 0.48 fibre in Ø 1 trial sleeve</text>
+<text x="90" y="773" fill="#cdbfff">1.8 × 0.4 camera flex allowance</text>
+<rect x="606" y="380" width="530" height="80" rx="10" fill="#153943"/>
+<text x="628" y="412" fill="#65e4d3">Fibre face   /   Ø 0.325 image circle</text>
+<text x="628" y="441">A pattern of bright and dark points</text>
+<path d="M871 460V494M863 485L871 494L879 485M871 599V633M863 624L871 633L879 624" stroke="#dbe7f2" stroke-width="2" fill="none"/>
+<rect x="606" y="496" width="530" height="103" rx="10" fill="#392e29" stroke="#ffb978" stroke-dasharray="6 5"/>
+<text x="628" y="528" fill="#ffbe84">Missing relay   /   size unknown</text>
+<text x="628" y="557">Convert position to direction and fold</text>
+<text x="628" y="583">the path into the input coupler.</text>
+<rect x="606" y="635" width="530" height="80" rx="10" fill="#153943"/>
+<text x="628" y="668" fill="#65e4d3">4 × 12 guide   /   3.4 square output</text>
+<text x="628" y="697">Transport and redirect the angular image</text>
+<text x="606" y="764" fill="#a8bfd2">Functional sequence only. No proven tip fit.</text>
+</g></g></svg>

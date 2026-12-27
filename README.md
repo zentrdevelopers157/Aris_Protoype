@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Optical transport through the arm](#optical-transport-through-the-arm) · [Phone light and one-eye projection](#phone-light-and-one-eye-projection)
+
 [Gaze and retinal projection](#gaze-and-retinal-projection) · [Dimensioned tip layout](#dimensioned-tip-layout) · [First integrated test](#first-integrated-test)
 
 [How ARIS works](#how-aris-works) · [Design gallery](#design-gallery) · [Inside the wearable](#inside-the-wearable) · [Fit and heat](#fit-and-heat) · [Optical geometry](#optical-geometry) · [Battery and power](#battery-and-power)
@@ -249,6 +251,61 @@ Record median and 95th-percentile angular error, missing frames, wrong selection
 | D · Repeatability | Remove and refit each C1 and C2 mockup with the selected mount. | Measure tip displacement and repeat the monitor calibration test with passive cameras only. |
 
 If B loses the pupil where A succeeds, test a separate camera opening before changing the exterior. If C improves visibility, verify the lens and flex routing fit inside the arm. A clear blank tests obstruction only. It cannot demonstrate holographic image delivery.
+
+[↑ Contents](#contents)
+
+## Optical transport through the arm
+
+**First choice for a passive test** · Send a small image through an ordered fibre bundle. End the bundle straight at the tip entrance. A separate optical relay would have to turn the path into the guide. The shaft can accommodate a trial sleeve on paper. The relay remains the main obstacle to keeping the existing silhouette.
+
+[![Dimensioned arm and shaft section with image fibre, camera flex and missing relay](engineering/prototype-1/arm-relay.svg)](engineering/prototype-1/arm-relay.svg)
+
+### What travels down the arm?
+
+Imagine a white arrow on a dark background. At the ear end, an external bench lens images the arrow onto the polished bundle face. Thousands of cores preserve the spatial order of the bright and dark samples. The other end shows a tiny arrow. This transports an intensity pattern. It does not preserve the original direction of every ray or automatically recreate a scanned retinal display.
+
+| Candidate | What travels | What must still fit at the tip | Decision |
+|---|---|---|---|
+| Ordered image bundle | A sampled two-dimensional pattern | End mount, collimating relay, optical fold and guide input | First passive comparison for simple symbols |
+| Single conventional single-mode fibre | One spatial mode with brightness varying in time | A scanner or other image-forming element and coupling optics | Consider if the scanner can fit locally. A rear scanner’s angles would be lost. |
+| Straight free-space path | Light carrying different field angles | Relay or folded optics with stable alignment | A bare 82 mm tunnel clips the proposed field. See calculation below. |
+| Custom rigid guide along the arm | Guided light carrying encoded directions | A designed transition into the vertical tab | Research alternative if the fibre relay is too large. Requires a supplier model for both guides and their junction. |
+
+### Shaft and bend budget
+
+The [fixture brief](engineering/prototype-1/dimensions.md) gives 100 mm projected length including the 18 mm tip. **82 mm is the projected run**, not a cable cut length. Measure the curved centreline, both end terminations and assembly slack separately.
+
+| Check | Result |
+|---|---|
+| Straight section | 6 × 4 mm outside with 1 mm walls leaves 4 × 2 mm. Check the narrowest taper and the loop junction separately. |
+| Trial conduit | A 1.0 mm outside diameter sleeve with a proposed 0.7 mm bore leaves 0.22 mm diametral clearance around a 0.48 mm coated bundle. Terminate after threading or provide a split channel. |
+| Camera wiring | A placeholder 1.8 × 0.4 mm flex beside the sleeve leaves 4 − 1 − 1.8 = 1.2 mm across for gaps, bonding and tolerances. Verify the actual camera tail and strain relief. |
+| Bend | The proposed fibre specifies 35 mm minimum storage radius and 20 mm for short use. Use 35 mm as a preliminary routing screen pending installed-life data. A 90° bend of this radius requires 35 mm along each tangent. It cannot turn within the 18 mm tip. |
+
+[Fujikura Table 5, FIGH-10-350S](https://www.optic-product.fujikura.com/wp-content/uploads/2023/12/B-19DA001B-Standard-Spec-SPECIFICATIONS-FOR-IMAGEFIBERS.pdf#page=10) lists 10,000 ± 1,000 picture elements, a 0.325 ± 0.020 mm image circle and a 0.450 ± 0.030 mm coating diameter. These are fibre specifications. The core count is roughly 100 × 100 samples by count alone, with a circular layout. Test an arrow before considering text. Keep the input on the bench until the loop transition, input optics and source fit are measured.
+
+### Why the last few millimetres matter
+
+1. **Check a straight tunnel.** Assume the 4° full field spans the narrow dimension and the extreme chief rays start together. At 82 mm, their separation is 2 × 82 × tan(2°) ≈ **5.73 mm**. Even zero-width rays exceed the 2 mm channel. This rules out that simple geometry only.
+2. **Convert position into angle.** With the fibre face at a thin lens’s focal plane, each point sends light in a different direction. Using the full nominal 0.325 mm image diameter across 4° gives an effective focal length of 0.325 / (2 × tan(2°)) ≈ **4.65 mm**. This is a first-order optical target. It gives neither the physical lens length nor its diameter. Measure output divergence and obtain the relay aperture, aberrations and working distance.
+3. **Turn the light, leave the fibre straight.** Evaluate a folded relay or a custom redirecting input grating. The guide must accept the relay’s angles and wavelengths, transport them internally and redirect the image at the upper HOE. [Published waveguide example](https://www.nature.com/articles/s41377-025-01761-w) shows separate input and output coupling. Its dimensions and performance do not transfer to ARIS.
+4. **Check the collision first.** In the [tip layout](#dimensioned-tip-layout), the camera sits between the incoming arm and the guide foot. The 5 mm cavity depth minus the 3 mm camera bay leaves 2 mm behind it. A 1 mm sleeve may pass there, but the ferrule, lens and fold have no verified space. The 0.5 mm gap beside the foot cannot take the sleeve. Require a section drawing with the actual hardware before accepting the design.
+
+### Phone light and one-eye projection
+
+A drawing can show one ray or a million for the same optical power. A phone spreads light across a display. A scanned image may put energy into a small retinal region for a short time. Using one eye leaves the other eye unexposed to that display but does not halve the exposure of the illuminated eye. Sparse symbols may reduce average energy if the source actually blanks between marks. They do not establish a safe peak or fault exposure.
+
+Compare wavelength, power entering the pupil, angular extent, illuminated area, dwell time and repeated passes. For a scanner, include the possibility of a stationary spot after a fault. No measured ARIS exposure is available for a phone comparison. See [ICNIRP laser exposure guidance](https://www.icnirp.org/cms/upload/publications/ICNIRPLaser180gdl_2013.pdf) and [IEC guidance for eye-directed laser faults](https://webstore.iec.ch/en/publication/67231). The latter excludes nominal emission assessment.
+
+### Passive transport test
+
+| Test | Measurement | Decision |
+|---|---|---|
+| Sleeve and dummy camera | Check a split 82 mm trial shaft, actual taper and both band positions with an inert cable. Record minimum bend radius and tip drift. | Reject any route requiring a kink, visible bulge or camera displacement. |
+| Arrow transfer | Use an ambient-lit printed target, external imaging optics and a microscope camera at the bundle exit. Compare straight and routed images at fixed settings. | Record contrast, orientation, dark cores and edge loss for four arrow directions. Correct rotation before comparing. |
+| Relay and tab | On a separate bench, compare centre and edge symbols at a camera fixture with and without the proposed coupler. | Measure field, throughput, ghosting and viewing range. A clear dummy tab can check fit only. |
+
+Keep powered optics off the wearer. A qualified lab must evaluate the assembled display under normal and fault conditions before any human exposure. **No transport or eye-safety tests have been performed.**
 
 [↑ Contents](#contents)
 
