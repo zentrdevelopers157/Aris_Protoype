@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Rear-band computing](#rear-band-computing) · [Processor comparison](#processor-comparison) · [Thermal budgets](#electrical-and-thermal-budgets) · [Compute benchmark](#first-compute-benchmark)
+
 [Getting light into the 0.5 mm guide](#getting-light-into-the-05-mm-guide) · [Compare entry routes](#compare-the-entry-routes) · [Display decision](#display-decision-and-next-component)
 
 [Solving the prism clearance](#solving-the-prism-clearance) · [Clearance calculation](#clearance-calculation)
@@ -515,6 +517,81 @@ The 0.50 mm dimension is the **thickness** of the plate. It limits a beam enteri
 4. **Safety** · Keep powered optics off the wearer. Independent assessment of normal and fault exposure remains required. No physical test results are available.
 
 **Next component after optical validation** · Compute and storage. Keep the first workload to one object, one arrow, one confidence decision. Measure frame latency, peak memory, power and heat on an external board before choosing hardware for the rear band. Keep the optical interface provisional until field and brightness are measured.
+
+[↑ Contents](#contents)
+
+## Rear-band computing
+
+**First build** · Benchmark the STM32N6570-DK off the head. Run the same task on an Alif Ensemble E7 kit if memory or scheduling limits the ST result. Keep Snapdragon AR1+ on the shortlist for a richer local assistant. The initial task is to identify one known part and place a single arrow with radios disabled. A general-purpose language model is outside this first benchmark.
+
+[![ARIS rear-band dimensions, CPU layout, outward heat path and two battery budgets](engineering/prototype-1/compute-fit.svg)](engineering/prototype-1/compute-fit.svg)
+
+### Processor comparison
+
+| Platform | Published capability | Decision for ARIS |
+|---|---|---|
+| [Snapdragon AR1 Gen 1](https://www.qualcomm.com/xr-vr-ar/products/ar-series/snapdragon-ar1-gen-1-platform) | Dual image processors, on-device AI and display support up to 1280 × 1280 per eye at 60 fps | Integrated option for camera and graphics. Obtain board dimensions with RAM, power and flash. Display support does not imply compatibility with the optical driver. |
+| [Snapdragon AR1+ Gen 1](https://www.qualcomm.com/xr-vr-ar/products/ar-series/snapdragon-ar1-plus-gen-1-platform) | Qualcomm reports a 26% size reduction relative to AR1 and support for local small language models | Preferred Snapdragon inquiry for a standalone assistant. A relative reduction gives no assembled dimensions or sustained power. Request an evaluation path, supported models, memory footprint and simultaneous camera modes. |
+| [Snapdragon AR2 Gen 1](https://www.qualcomm.com/news/releases/2022/11/qualcomm-launches-snapdragon-ar2-designed-to-revolutionize-ar-gl) | Distributed AR processor, co-processor and connectivity platform with host offload | Useful if a companion device becomes acceptable. Extra radios and host dependence conflict with the first offline demo. Verify which functions remain local. |
+| [STM32N657I0H3Q](https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html) | 800 MHz Cortex-M55, up to 600 GOPS Neural-ART, 4.2 MB SRAM, ISP, CSI and parallel camera interfaces. 12 × 12 × 1 mm VFBGA178. | First physical fit study. Run a small quantized detector and simple overlay. Budget external boot storage. Verify pin availability and camera concurrency. |
+| [Alif Ensemble E7](https://alifsemi.com/download/AUGD0010) | Two Cortex-M55 domains with 256- and 128-MAC Ethos-U55 accelerators plus dual Cortex-A32. [AE722F80F55D5LS memory](https://alifsemi.com/download/AUGD0005) includes 13.5 MB SRAM and 5.5 MB MRAM. | Alternative for separating low-duty sensing and recognition. Verify which memory banks each core can access, package drawing, camera routing and actual idle savings. |
+
+**Comparison rule.** Peak operations, accelerator width and product-level size claims are different metrics. No cited vendor result measures the complete ARIS workload. Compare correct cues per joule, 95th-percentile response time and sustained temperatures at equal accuracy. Request module mass, maximum component height, PCB files, board-level traces and development access before selecting a production part.
+
+### Work per frame
+
+| Stage | Proposed input | First implementation |
+|---|---|---|
+| Wake | Physical request and time-stamped motion samples | Keep the scene camera gated until requested. Hardware privacy and optical shutdown stay independent of the application processor. |
+| Scene | 320 × 320 RGB888, 10 frames/s | Run a quantized detector trained for the test parts. Keep the previous result only while fresh. |
+| Eye | 200 × 200 grayscale, 30 frames/s | Fit pupil position and confidence. The earlier OVM6948 has analogue output. Budget a compatible receiver or external bridge before assuming a digital input. |
+| Registration | Camera calibration, IMU and target depth | Start with a fixed tabletop plane. Update pose between detections. Discard uncertain, stale or mismatched inputs. |
+| Output | 128 × 128 one-bit test arrow | Send coordinates and confidence to a monitor preview. An actual display controller, scan timing and optical permit are separate requirements. |
+
+**Memory floor.** Two scene buffers use 614,400 bytes, two eye buffers use 80,000 and one arrow mask uses 2,048. Total **696,448 bytes (about 680 KiB)** before model weights, intermediate tensors, ISP buffers, firmware, stacks and DMA alignment. The two image streams alone move 4.272 MB/s at these sample rates. Full-resolution readout and memory copies can raise traffic substantially. Three ISP processing paths on one ST stream do not prove dual-camera capture. Test timestamped replay first and the real interfaces next.
+
+Use [ST’s object detection example](https://github.com/STMicroelectronics/STM32N6-GettingStarted-ObjectDetection) on the [Discovery kit](https://www.st.com/resource/en/data_brief/stm32n6570-dk.pdf). The kit uses the X0 package, external flash and PSRAM. Track every external allocation and recheck the smaller I0 pinout before layout. If the model fits only with development-board memory, price its area, energy and mass into the wearable.
+
+### Fit and weight
+
+The [fixture dimensions](engineering/prototype-1/dimensions.md) allocate 44 × 20 × 10 mm outside and **40 × 16 × 4 mm usable** after walls, curvature and allowances. The first rigid section starts beside the ear. Preserve the 12 mm flexible link before the battery. C1 raises the rear midpoint 40 mm and C2 keeps it level. Check both at matched weight.
+
+- A 38 × 15 mm PCB leaves 1 mm at each end and 0.5 mm on either side. The 12 mm package leaves 1.5 mm each side on the board. This is a footprint check. BGA escape routing, decoupling, flash, connectors and test pads can still force a redesign.
+- At the chip the trial stack is 0.8 mm board + 1.0 mm package + 0.5 mm thermal interface and spreader = 2.3 mm. The remaining 1.7 mm must absorb tolerances, backing, insulation and other components. Confirm mounted height and the tallest connector. Keep the board rigid.
+- **9 g is a dummy allowance** within a 60 g fixture. Allocate 2 g bare board, 2 g packaged processor and memory, 2 g local support parts, 1 g board connectors and 2 g contingency as purchasing ceilings. Weigh the populated board. The 26 g structure allowance already includes spreader, flex and liners. Count each item once. The complete optical engine still lacks confirmed mass and space.
+
+### Electrical and thermal budgets
+
+The [battery study](#battery-and-power) assumes 80% usable energy. For 30 minutes, average battery power must stay below 0.8 × nominal Wh / 0.5 h. Start with a **0.40 W average compute target** including RAM, storage and attributable conversion losses. It is a trial allocation with no chip-specific measurement behind it.
+
+| Battery | Whole system ceiling | Remaining after 0.40 W compute | What must fit in the remainder |
+|---|---:|---:|---|
+| Original 0.896 Wh | 1.434 W | 1.034 W | Cameras, bridge, sensors, optical engine, control and other losses |
+| Compact 0.618 Wh | 0.989 W | 0.589 W | Same workload. Keep the larger battery as baseline until measured. |
+
+**Duty-cycle example.** If the compute branch draws 0.10 W waiting and 1.30 W active, the 0.40 W average permits (0.40 − 0.10) / (1.30 − 0.10) = **25% active time**. A 25 ms burst every 100 ms uses that entire allowance. Continuous tracking, memory refresh and wake transitions must be included. Peak current and supply droop require separate tests.
+
+**Heat path** · Processor → compliant interface → electrically insulated spreader → air-facing rigid shell. Avoid a heat path into the liner or across the flex toward the battery. The whole 44 × 20 mm outer face is only 8.8 cm². Spreading 0.40 W uniformly across it would average 45 mW/cm². This does not predict the hottest point or a safe contact temperature.
+
+| Illustrative effective thermal resistance from compute heat to liner rise | Liner rise at 0.40 W dissipated locally, other loads fixed |
+|---|---:|
+| 10 K/W | +4 °C |
+| 25 K/W | +10 °C |
+| 40 K/W | +16 °C |
+
+These are sensitivity examples using ΔT = P × R, **not measured properties or allowable temperatures**. Electrical input and local dissipation differ when losses occur elsewhere. Measure the change in liner temperature between two steady compute loads at matched ambient temperature and airflow. Divide by the change in local heat to estimate the effective slope. Repeat with the cell and optical electronics active. No validated wearer limit exists yet.
+
+### First compute benchmark
+
+[Download the C1 and C2 measurement sheet](engineering/prototype-1/compute-trials.csv) · [Component mass ledger](engineering/prototype-1/mass-budget.csv)
+
+1. Replay the same labelled tray sequences, including blinks, motion and ambiguous parts. Disable radios. Run ST first. Match detector accuracy and frame cadence on E7 or Snapdragon before comparing energy. Keep test images out of routine logs.
+2. Timestamp capture, processing and preview. Record missed frames, correct and false cues, peak RAM and p95 delay. At 10 scene frames/s a new event can wait almost 100 ms for capture. Report event-to-cue delay separately. Measure battery energy divided by correct cues across the same scripted session.
+3. On an unoccupied headform compare C1 and C2 under open and partly obstructed airflow. Log idle, scene-only, combined sensing, sustained processing and camera loss. Measure both the compute rails and system input. Run a 30-minute duty cycle and check whether temperatures have stabilized. Track the processor, shell, contact liner and cell separately.
+4. If heat rises, shed optional workloads and lower detection cadence. Clear stale cues and inhibit optical output when timing is unreliable. Verify independent shutdown on sensor faults. Require a qualified thermal review before wear testing.
+5. Move to a custom board only after verifying memory, simultaneous inputs, timing, power and the 9 g allocation. Reject any fit that intrudes into a flex zone. The next design decision is external RAM and flash capacity based on the measured high-water mark.
+
+**Status** · No assembled board has been weighed, powered or thermally tested for ARIS. The drawing and spreadsheet are planning tools.
 
 [↑ Contents](#contents)
 
