@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="910" viewBox="0 0 1200 910">
+<title>ARIS memory options and local inputs</title>
+<desc>Two identically scaled 38 by 15 millimetre board options in a 40 by 16 cavity. The first uses NOR and optional PSRAM. The second uses eMMC. A separate ear junction has an inertial sensor and microphone.</desc>
+<rect width="1200" height="910" rx="22" fill="#0b1927"/>
+<g font-family="Arial,sans-serif" fill="#eef6fc">
+<text x="50" y="58" font-size="32" font-weight="bold">ARIS    /    Memory and inputs</text>
+<text x="1150" y="55" text-anchor="end" font-size="19">Top views   •   mm   •   Package outlines only</text>
+<g font-size="21">
+<text x="50" y="114" fill="#79e5d2">A    /    First trial</text>
+<text x="50" y="154">40 × 16 cavity</text>
+<text x="50" y="188">38 × 15 board</text>
+<text x="50" y="244" fill="#b9aaff">Fit PSRAM only</text>
+<text x="50" y="273" fill="#b9aaff">if profiling calls for it.</text>
+<text x="50" y="410" fill="#ffc17c">B    /    More storage</text>
+<text x="50" y="455">Same board size</text>
+<text x="50" y="513">Replaces both</text>
+<text x="50" y="543">memory footprints.</text>
+<text x="50" y="587">No extra RAM.</text>
+</g>
+<g transform="translate(382 95)">
+<g fill="#132839" stroke="#b1c3d3" stroke-dasharray="6 6"><rect width="760" height="304"/><rect y="321" width="760" height="304"/></g>
+<g fill="#17423f" stroke="#79e5d2"><rect x="19" y="9.5" width="722" height="285" rx="8"/><rect x="19" y="330.5" width="722" height="285" rx="8"/></g>
+<g fill="#0d2430" stroke="#96ced4"><rect x="57" y="38" width="228" height="228"/><rect x="57" y="359" width="228" height="228"/></g>
+<rect x="304" y="104.5" width="114" height="95" fill="#295b68" stroke="#90e2f0"/>
+<rect x="437" y="76" width="114" height="152" fill="#3d395a" stroke="#c8bbff" stroke-dasharray="5 4"/>
+<rect x="304" y="363.75" width="247" height="218.5" fill="#58422f" stroke="#ffc17c"/>
+<g fill="#274654" stroke="#90aabb" stroke-dasharray="4 5"><rect x="570" y="38" width="152" height="228"/><rect x="570" y="359" width="152" height="228"/></g>
+<g font-size="19" text-anchor="middle">
+<text x="171" y="128">STM32N657I0</text><text x="171" y="159">12 × 12</text><text x="171" y="191" fill="#79e5d2">4.2 MB SRAM</text>
+<text x="171" y="449">STM32N657I0</text><text x="171" y="480">12 × 12</text><text x="171" y="512" fill="#79e5d2">4.2 MB SRAM</text>
+<text x="361" y="145">NOR</text><text x="361" y="175">6 × 5</text>
+<text x="494" y="145">PSRAM</text><text x="494" y="175">6 × 8</text>
+<text x="427" y="456">32 GB eMMC</text><text x="427" y="489">13 × 11.5</text>
+<text x="646" y="127">Power</text><text x="646" y="157">+ routing</text><text x="646" y="187">+ flex</text>
+<text x="646" y="448">Power</text><text x="646" y="478">+ routing</text><text x="646" y="508">+ flex</text>
+</g></g>
+<path d="M50 750H1150" stroke="#466076"/>
+<text x="50" y="794" font-size="21">Ear junction</text><text x="50" y="830" font-size="19" fill="#b3cadb">20 × 10   /   schematic</text>
+<rect x="290" y="773" width="200" height="100" fill="#17423f" stroke="#79e5d2"/>
+<rect x="310" y="808" width="25" height="30" fill="#79e5d2"/><rect x="433" y="808" width="40" height="30" fill="#ffc17c"/>
+<g font-size="19"><text x="525" y="801" fill="#79e5d2">IMU   2.5 × 3     /     Deliberate tap or head motion</text>
+<text x="525" y="837" fill="#ffc17c">Mic   4 × 3     /     Press to speak, release to stop</text>
+<text x="525" y="874" fill="#b3cadb">Shared space. Camera wiring and acoustic port still need layout.</text></g>
+</g></svg>

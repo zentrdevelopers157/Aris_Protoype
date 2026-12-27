@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Memory and storage](#memory-and-storage) · [Board and capacity checks](#board-and-capacity-checks) · [Gesture and voice controls](#gesture-and-voice-controls) · [Input hardware](#internal-input-hardware)
+
 [Rear-band computing](#rear-band-computing) · [Processor comparison](#processor-comparison) · [Thermal budgets](#electrical-and-thermal-budgets) · [Compute benchmark](#first-compute-benchmark)
 
 [Getting light into the 0.5 mm guide](#getting-light-into-the-05-mm-guide) · [Compare entry routes](#compare-the-entry-routes) · [Display decision](#display-decision-and-next-component)
@@ -592,6 +594,87 @@ These are sensitivity examples using ΔT = P × R, **not measured properties or 
 5. Move to a custom board only after verifying memory, simultaneous inputs, timing, power and the 9 g allocation. Reject any fit that intrudes into a flex zone. The next design decision is external RAM and flash capacity based on the measured high-water mark.
 
 **Status** · No assembled board has been weighed, powered or thermally tested for ARIS. The drawing and spreadsheet are planning tools.
+
+[↑ Contents](#contents)
+
+## Memory and storage
+
+**Start offline with the STM32N657I0’s 4.2 MB SRAM and 16 MiB serial NOR flash.** Reserve a footprint for 8 MiB of octal PSRAM. Populate it only if profiling shows that internal RAM cannot hold the detector, gaze tracking and local commands together. Try eMMC if stored content outgrows NOR. These are alternative board studies, not a released schematic.
+
+[![Scaled board options with the processor, NOR, PSRAM and eMMC, plus ear-junction motion and voice sensors](engineering/prototype-1/memory-input.svg)](engineering/prototype-1/memory-input.svg)
+
+### What belongs in each memory
+
+RAM holds live camera buffers, temporary model calculations and command features. Storage retains firmware, model weights and approved preferences after shutdown. More storage cannot fix a shortage of live working memory.
+
+| Technology and reference | Package example in mm | ARIS decision |
+|---|---|---|
+| [STM32N657I0 internal SRAM](https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html) | Inside the 12 × 12 × 1 processor | First choice for latency-sensitive buffers. Verify usable banks, DMA access and peak concurrent allocations. |
+| [AP Memory APS6408L-OBM-BA](https://www.apmemory.com/wp-content/uploads/APS6408L-OBM-BA.pdf), 64 Mbit octal PSRAM | 6 × 8 × 1.2 | Optional 8 MiB working space. Test XSPI timing, bus contention and standby draw. External memory is not as fast as internal SRAM for every access pattern. |
+| [Winbond W25Q128JW](https://winbond.com/export/sites/winbond/product-selection-guide/file/2026-Product-Selection-Guide-Winbond-Code-Storage-Flash-Memory.pdf#page=57), 128 Mbit serial NOR | 6 × 5 WSON option | 16 MiB boot and model candidate. Confirm the exact ordering suffix, 1.8 V rail, boot commands and flash mode. |
+| [Micron 32 GB eMMC](https://www.micron.com/products/storage/managed-nand/emmc/part-catalog/part-detail/mtfc32gazaqhd-aat) | 11.5 × 13 × 0.9 | Managed NAND for larger local assets. [ST boot guidance](https://www.st.com/resource/en/user_manual/um3451-stm32n6xx-security-guidance-for-sesip-level-3-certification-stmicroelectronics.pdf#page=18) lists eMMC and NOR boot paths. Verify SDMMC pins, boot partitions and recovery on I0. |
+| [Micron 16 Gbit LPDDR4X example](https://my.micron.com/products/memory/lpddr-components/lpddr4/part-catalog/part-detail/mt53e512m32d1zw-046-aat-b) | 10 × 14.5 × 1.05 | High-bandwidth volatile RAM for a different processor. No native LPDDR interface listed on N657. A 14.5 mm transverse fit leaves only 0.25 mm each side on the proposed PCB. |
+| [Micron 128 GB UFS 3.1](https://www.micron.com/products/storage/managed-nand/universal-flash-storage/part-catalog/part-detail/mtfc128gbcavtc-aat) | 11.5 × 13 × 1.3 | Managed storage for a compatible application processor. No native UFS host listed on N657. Similar package size to eMMC does not make it interchangeable. |
+| [Samsung LPDDR5 + UFS 3.1 uMCP](https://semiconductor.samsung.com/news-events/tech-blog/samsungs-new-multi-chip-package-brings-5g-experiences-to-a-wider-range-of-mobile-devices/) | 11.5 × 13 footprint | Both memories in one package, still requiring both host interfaces. Request the approved memory list for any future Snapdragon board. Do not assume AR1+ compatibility. |
+
+### Board and capacity checks
+
+- **A · Compact board.** Processor, flash and optional PSRAM occupy 144 + 30 + 48 = **222 mm²** of the 570 mm² PCB. With PSRAM omitted its pads remain reserved. With a 0.8 mm board and 1.2 mm PSRAM the nominal local stack is 2 mm before mounting and insulation.
+- **B · Storage board.** Processor and eMMC occupy **293.5 mm²**. This study replaces both external memory footprints. If RAM and storage both grow, route a new board or reconsider the processor. Bare outlines omit copper escape, keep-outs and power integrity.
+- **Shared constraints.** Stay inside the 40 × 16 × 4 mm cavity, 9 g compute target and 0.40 W average compute allocation. Measure boot, model reads, inference, sleep and updates. Weigh the populated assembly. Check the [I0 datasheet](https://www.st.com/resource/en/datasheet/stm32n657i0.pdf) for simultaneous camera, storage, microphone and sensor pins. The [Discovery kit](https://www.st.com/resource/en/data_brief/stm32n6570-dk.pdf) has a different package and more memory.
+- **Example storage map.** Reserve 1 MiB for boot and recovery, 6 MiB each for active and fallback application/model images, 1 MiB for settings and 2 MiB spare. Total 16 MiB. Measure the signed image, erase geometry and update metadata before adopting the layout. Test interrupted updates on the bench.
+
+| Live data | Assumption | Bytes |
+|---|---|---:|
+| Two cameras and cue | [Existing frame calculation](#work-per-frame) | 696,448 |
+| Voice sample buffer | 1 s × 16,000 samples/s × 2 bytes, mono after PDM conversion | 32,000 |
+| Motion history | 2 s × 100 Hz × 6 axes × 2 bytes, without timestamps | 2,400 |
+| **Raw buffer floor** | Excludes classifier features, timestamps, DMA buffers, model tensors, firmware and stacks | **730,848** |
+
+Profile the worst overlap of vision, gesture and speech. Start with a proposed 20% internal SRAM reserve after all live allocations. Fit the model on the actual accessible banks. Move cold buffers to PSRAM only if timing holds. For a future assistant, even a hypothetical one-billion-parameter model at four bits per weight needs 500 MB for weights alone. The first local voice interface is a small command classifier.
+
+[↑ Contents](#contents)
+
+## Gesture and voice controls
+
+**Interaction goal** · Look at a part, deliberately request help, see one cue, then dismiss it. Keep audio output deferred. A microphone for commands does not require a speaker or an external pod.
+
+```mermaid
+flowchart TD
+    A[Idle • mic power off] --> B{Deliberate input}
+    B -->|Short press or trained tap| C[Request one visual cue]
+    B -->|Hold with privacy switch enabled| D[Mic on and visible capture indicator]
+    D --> E[Local command recognition]
+    E --> F[Release or timeout • mic off and clear samples]
+    F --> G{Confident and permitted?}
+    G -->|Yes| H[Show preview or dismiss]
+    G -->|No| I[No action]
+    C --> H
+    H --> J[Cancel, timeout or tracking loss]
+    J --> A
+    I --> A
+```
+
+| Input | Proposed behaviour | Main failure and fallback |
+|---|---|---|
+| Physical control | Short press requests a cue. Hold to speak. A separate latching privacy control cuts sensor power. | Test whether pressing shifts the tip. Provide an accessible wired button on the bench. |
+| Tap or head gesture | Use the IMU for a double tap to repeat a cue. Offer a deliberate nod only while a harmless preview is visible. | Walking, chewing and adjusting the band can look like gestures. Reject ambiguous motion and allow disabling gestures. |
+| Hand gesture | In an explicitly enabled session, reuse the scene camera for a pinch to advance or an open palm to dismiss. | Hands may leave the camera field or obscure the part. Require a stable pose and release before repeating. Benchmark added compute before enabling. |
+| Gaze | Highlight the likely object when confidence is high. | Looking is not consent. Never send, pay, record or delete based on gaze or gesture alone. |
+| Voice | Hold for “show”, “next”, “repeat”, “back” or “cancel”. Recognize locally. Keep wake-word mode disabled initially. | Reject unknown speech. Let the wearer cancel by button. Confirm consequential actions separately on a trusted interface. |
+
+### Internal input hardware
+
+- **Motion.** [ST LSM6DSV16X](https://www.st.com/en/mems-and-sensors/lsm6dsv16x.html), 2.5 × 3 × 0.86 mm, combines accelerometer and gyroscope. Mount on a rigid ear-junction island and calibrate axes after refitting. Use one IMU for gesture and pose where timestamps allow. Its presence does not establish gesture accuracy.
+- **Voice.** [Infineon IM72D128](https://www.infineon.com/part/IM72D128), 4 × 3 × 1.2 mm, supplies digital PDM. Route a protected acoustic opening toward the mouth. Verify wind noise, skin and hair obstruction, clock routing and PDM-to-PCM conversion. Test the Discovery kit mic first. A hidden port still needs a physical sound path.
+- **Fit.** Both packages occupy 19.5 mm² of the 20 × 10 mm junction footprint. This is shared with existing electronics. Include flex, port gasket, isolation, wiring, switch and indicator in the 5 g junction trial. Keep the loop silhouette unchanged. No full assembly fit is proven.
+- **Privacy.** Tie visible capture indication to hardware enable. Mute or loss of permission must stop capture even if software stalls. Never retain raw voice, eye frames or gesture clips by default. Do not interpret a privacy cut as a command. Keep optical shutdown independent.
+
+### Combined acceptance test
+
+Use a monitor preview with optical output disabled. Compare button, gesture and voice for the same task. Include both band positions, background speech, walking, wind, hair contact, gloves, low light, camera loss and a hardware mute mid-command. Measure missed commands, unintended actions per idle hour, response time, tip drift, peak RAM and battery-side energy. Reject any capture after hardware mute or stale action after cancellation. Keep the button available if recognition fails. Log only aggregate results in the [memory and input worksheet](engineering/prototype-1/input-memory-trials.csv).
+
+**Status** · Component shortlist, nominal layout and test plan only. Boot, simultaneous interfaces, local inference, input reliability, battery draw and heat remain unmeasured.
 
 [↑ Contents](#contents)
 
