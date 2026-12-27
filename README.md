@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[The final optical relay](#the-final-optical-relay) · [Lens comparison](#why-the-smallest-lens-loses-detail)
+
 [Optical transport through the arm](#optical-transport-through-the-arm) · [Phone light and one-eye projection](#phone-light-and-one-eye-projection)
 
 [Gaze and retinal projection](#gaze-and-retinal-projection) · [Dimensioned tip layout](#dimensioned-tip-layout) · [First integrated test](#first-integrated-test)
@@ -306,6 +308,48 @@ Compare wavelength, power entering the pupil, angular extent, illuminated area, 
 | Relay and tab | On a separate bench, compare centre and edge symbols at a camera fixture with and without the proposed coupler. | Measure field, throughput, ghosting and viewing range. A clear dummy tab can check fit only. |
 
 Keep powered optics off the wearer. A qualified lab must evaluate the assembled display under normal and fault conditions before any human exposure. **No transport or eye-safety tests have been performed.**
+
+[↑ Contents](#contents)
+
+## The final optical relay
+
+**Test a separate lens and fold on the bench first.** The 1 mm parts below provide a mechanical reference. They cannot deliver the full 0.325 mm image circle within the proposed 4° field on their own. Keep the exterior unchanged until a full-image comparison justifies a different approach.
+
+[![Top cutaway showing the prism behind the camera and a scaled view of the usable fibre area](engineering/prototype-1/relay-plan.svg)](engineering/prototype-1/relay-plan.svg)
+
+Read right to left. The fibre ends at the rod lens. Its refractive index varies across the glass, bending the light so that each point on the fibre face can leave as a different direction. The prism turns the path upward, out of this drawing. The input coupler must then launch those directions into the transparent guide. A prism alone cannot perform all three jobs.
+
+### Catalogue parts and fit
+
+| Part | Published data | Consequence for ARIS |
+|---|---|---|
+| [GRINTECH GT-LFRL-100-025-50-NC, 670 nm](https://www.grintech.de/wp-content/uploads/2025/01/GRIN_Rod_Lenses_Numerical_Aperture_05.pdf) | 1 mm diameter, 2.25 mm long, 0.88 mm focal length, nominal zero working distance, NA 0.5 | The fibre face must be very close to the rod. Check the real end finish and bond layer. These values apply at the design wavelength. |
+| [GRINTECH GT-LFRL-200-025-50-NC, 670 nm](https://www.grintech.de/wp-content/uploads/2025/01/GRIN_Rod_Lenses_Numerical_Aperture_05.pdf) | 2 mm diameter, 4.85 mm long, 1.89 mm focal length | Fills the entire 2 mm passage before any holder. The 4.85 mm physical length is easy to mistake for the desired focal length. |
+| [Edmund Optics N-BK7 right-angle prism](https://www.edmundoptics.com/p/1mm-uncoated-n-bk7-right-angle-prism/6448/) | 1 mm legs, 1.40 mm hypotenuse, ±0.1 mm dimensional tolerance, uncoated | Candidate for a 90° fold. Check edge clipping, reflection across the field and image reversal. The leg length is no guarantee of a 1 mm clear aperture. |
+
+**Registration.** Use the eye-facing inside wall as depth zero. The camera occupies 0–3 mm. Centre the nominal 1 mm rod at depth 4 mm, leaving 0.5 mm on either side before mounts. The dashed foot is a proposed move to depths 3–5 mm. Recheck the guide plane against the pupil if the tab cannot remain at its original depth. The drawing assumes all parts share a straight optical axis up to the fold.
+
+**Vertical check.** The cavity is 4 mm high. The foot projects 1.5 mm down from the ceiling, leaving 2.5 mm underneath. A nominal 1 mm prism centred 2.25 mm down leaves 0.25 mm above and 1.25 mm below. These are trial positions. No adhesive, retaining clip, cable relief or adjustment mechanism has been fitted. A 1 mm sleeve touching a 1 mm lens also needs a termination design.
+
+### Why the smallest lens loses detail
+
+For a first-order screen, full angle ≈ 2 atan(image diameter / (2 × focal length)). Conversely the image diameter for a 4° field is 2 × focal length × tan(2°). Assume the guide preserves angles and the bundle cores are uniformly distributed. Actual lens aberrations and guide acceptance can change the result.
+
+| Effective focal length | Full circle angle | Diameter across 4° | Approximate fraction of core area |
+|---|---:|---:|---:|
+| 0.88 mm | 20.9° | 0.0615 mm | 3.6% |
+| 1.89 mm | 9.8° | 0.132 mm | 16.5% |
+| 4.65 mm target | 4.0° | 0.325 mm | ≈100% |
+
+The first row leaves about 360 of 10,000 cores **in total**, roughly 19 samples per side by square-equivalent count. This is a crop imposed by the assumed 4° acceptance. The rod itself does not remove those cores. A wider guide or angular magnification change would alter the comparison.
+
+### Three ways to finish the turn
+
+1. **Short GRIN and prism** · Use a large simple arrow to measure the loss of detail and identify clipping. This is the compact reference.
+2. **Longer effective focal length and separate fold** · Preferred full-image experiment. Start with an adjustable external collimator near 4.65 mm effective focal length. Measure the real aperture, back focal distance and mechanical track before choosing a miniature lens. For the same collected light cone, increasing focal length calls for a larger aperture.
+3. **Custom input coupler** · Ask whether a grating in the foot can redirect the incoming field and supply optical power. An ordinary input grating cannot be assumed to collimate a fibre image. Request wavelength and angle acceptance, input pupil location, efficiency, polarization dependence, stray orders and tolerances. [Published waveguide design](https://sdl.sjtu.edu.cn/uploadfiles/2021/03/20210311154205425.pdf) illustrates why collimator pupil placement matters. It does not establish a combined ARIS coupler.
+
+**Decision experiment.** With a printed arrow, ambient illumination and a camera on an enclosed bench, compare the bare bundle, lens alone, lens plus fold, then the actual guide if available. Hold target and camera settings fixed. Record the smallest distinguishable arrow feature, edge brightness relative to centre, field angle, orientation and ghost images at each step. If the arrow is already lost before the fold, address the lens first. If the guide alone loses the edges, check its input pupil and angular acceptance. Keep this off the wearer. These are calculations and planned measurements only.
 
 [↑ Contents](#contents)
 

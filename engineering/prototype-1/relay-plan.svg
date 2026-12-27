@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790">
+<title>ARIS B relay study. Top cutaway and field comparison</title>
+<desc>Camera takes the first three millimetres of cavity depth. Fibre, GRIN lens and prism sit behind it. The guide foot above the prism is a proposed placement.</desc>
+<rect width="1200" height="790" fill="#0b1926" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#eef5fc">
+<text x="50" y="55" font-size="28" font-weight="bold">ARIS   /   The last turn</text>
+<text x="1150" y="53" text-anchor="end" font-size="20" fill="#acbfce">Top cutaway   •   Cavity only   •   mm</text>
+<g transform="translate(100 138) scale(70)" stroke-width=".025">
+<rect width="14" height="5" fill="#172d40" stroke="#9bb2c5"/>
+<rect x="9.75" width="2.5" height="3" fill="#493429" stroke="#ffbc76"/>
+<path d="M0 3H14" stroke="#90acc3" stroke-dasharray=".1 .1"/>
+<rect x="4.75" y="3" width="4.5" height="2" fill="#183f43" stroke="#69e5ce" stroke-dasharray=".1 .1"/>
+<rect x="6.5" y="3.5" width="1" height="1" fill="#458379" stroke="#69e5ce"/>
+<rect x="7.75" y="3.5" width="2.25" height="1" fill="#43416b" stroke="#c1afff"/>
+<rect x="10" y="3.5" width="4" height="1" fill="#293f53" stroke="#96aec3"/>
+<path d="M14 4H7" stroke="#73ecd6" stroke-width=".06"/>
+<circle cx="7" cy="4" r=".16" fill="#73ecd6"/>
+<circle cx="7" cy="4" r=".07" fill="#0b1926"/>
+<path d="M0 -.2V-.6M14 -.2V-.6M0 -.4H14M-.2 0H-.6M-.2 5H-.6M-.4 0V5" fill="none" stroke="#90acc3"/>
+</g>
+<g font-size="20" text-anchor="middle">
+<text x="590" y="99">14</text><text x="46" y="319">5</text>
+<text x="870" y="221" fill="#ffbc76">Camera</text><text x="870" y="252">2.5 × 3</text>
+<text x="305" y="190">Eye-facing wall</text>
+<text x="305" y="233" fill="#abbed0">Height into page   4</text>
+<text x="305" y="298" fill="#abbed0">Dashed outline = foot above</text>
+<text x="253" y="424" fill="#73ecd6">2 deep passage</text>
+<text x="590" y="379" fill="#73ecd6">Up to guide</text>
+<text x="721" y="426">GRIN</text>
+<text x="942" y="402">Fibre from ear</text>
+</g>
+<g font-size="19" fill="#c1d4df">
+<text x="100" y="523">Nominal bare parts: 1 prism  +  0.25 trial gap  +  2.25 rod. Mounts and ferrule excluded.</text>
+</g>
+<path d="M50 551H1150" stroke="#45586a"/>
+<text x="70" y="598" font-size="22">Fibre face   /   same scale</text>
+<circle cx="157" cy="686" r="61" fill="#24554f" stroke="#73ecd6" stroke-width="2"/>
+<circle cx="157" cy="686" r="11.53" fill="#ffbc76"/>
+<g font-size="21">
+<text x="260" y="657" fill="#73ecd6">Ø 0.325 full image</text>
+<text x="260" y="697" fill="#ffbc76">Ø 0.0615 for 4° with this rod</text>
+<text x="260" y="737">Only 3.6% of face area</text>
+<text x="715" y="603" fill="#c1afff">Alternative   /   full image</text>
+<text x="715" y="650">Target effective focal length 4.65</text>
+<text x="715" y="690">Requires a different optical design.</text>
+<text x="715" y="730" fill="#acbfce">No verified assembly fit.</text>
+</g></g></svg>
