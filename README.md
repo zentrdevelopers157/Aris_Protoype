@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Gaze and retinal projection](#gaze-and-retinal-projection) · [First integrated test](#first-integrated-test)
+[Gaze and retinal projection](#gaze-and-retinal-projection) · [Dimensioned tip layout](#dimensioned-tip-layout) · [First integrated test](#first-integrated-test)
 
 [How ARIS works](#how-aris-works) · [Design gallery](#design-gallery) · [Inside the wearable](#inside-the-wearable) · [Fit and heat](#fit-and-heat) · [Optical geometry](#optical-geometry) · [Battery and power](#battery-and-power)
 
@@ -186,6 +186,36 @@ flowchart TD
     B -->|No| D[Optical output disabled]
     B -->|Yes| F[Enclosed display test fixture only]
 ```
+
+### Dimensioned tip layout
+
+**Keep the guide centred and move the camera 4 mm toward the ear.** This study uses the existing clear-tab variant B. The loop, band, arm and tip outline stay fixed. The camera needs a flush eye-facing window. The bare variant A cannot provide this same exposed guide invisibly.
+
+[![Scaled eye-facing layout of guide, camera bay and tip cavity, in millimetres](engineering/prototype-1/tip-fit.svg)](engineering/prototype-1/tip-fit.svg)
+
+**How to read the drawing.** The eye sees the long face of an idealised box. Assume the 18 mm axis runs toward the ear, 8 mm runs away from the eye and 7 mm is vertical. The centred cavity is 14 × 5 × 4 mm in that order. The leaf-shaped shell may lose space at its edges. Verify the local section and orientation before cutting anything.
+
+| Element | Proposed dimensions in mm | Reason |
+|---|---|---|
+| Clear guide | 4 wide × 12 exposed × 0.5 thick | Preserve the [existing tab study](engineering/prototype-1/hoe.md). A 3.4 square output leaves 0.3 at each side and at the top. |
+| Guide foot | 4.5 wide × 3 high × 2 deep | Trial socket through the top wall. With a 1.5 top wall, 1.5 projects into the cavity. The optical input and retention details remain open. |
+| Camera bay | 2.5 wide × 2.5 high × 3 deep | Trial space for an angled carrier behind the eye-facing wall. The dot marks the axis, not a specified hole diameter. |
+| Separation | 4 − 2.25 − 1.25 = **0.50** | Nominal space between the foot and bay. If each facing edge moves inward 0.15, only 0.20 remains for separation. This is a sensitivity check, not a manufacturing tolerance. |
+| Cable exit | 7 − 4 − 1.25 = **1.75** toward the ear | Route a camera tail toward the arm, away from the guide. The 5 mm cavity depth leaves 2 behind the bay. Check the actual bend radius, connector and strain relief. |
+
+**Check the vertical reference first.** The earlier −12 mm point describes a hypothetical emitter. For this layout the [tab calculation](engineering/prototype-1/hoe.md) starts at a shell edge 10 mm below pupil centre. The top reaches +2 mm and the active square centres at zero. The 7 mm shell puts the camera centre at −13.5 mm. If the actual shell edge sits at −12 mm, the active centre lands 2 mm low. Measure the edge on C1 and C2 before accepting this layout.
+
+#### Can the camera see past the shell?
+
+Assume the camera entrance pupil is 20 mm forward of the eye, 4 mm toward the ear and 13.5 mm below it. These are fixture coordinates. Measure the actual lens position after assembly.
+
+- **Working distance** = √(20² + 4² + 13.5²) ≈ **24.5 mm**. Aim the camera inward about 11.3° and upward about 33.5° relative to the horizontal plane.
+- **Window clearance** matters even if the body fits. Across a 1.5 mm wall, the centre sightline shifts 1.01 mm upward and 0.30 mm toward the nose. A straight, centred recess could clip the view. Test a sloped inner recess with a flush outer surface. Trace the entire pupil and expected eye motion before sizing the opening.
+- **Camera screening.** [OMNIVISION specifies the OVM6948](https://www.ovt.com/products/ovm6948/) at 0.65 × 0.65 × 1.158 mm, 3–30 mm focus, 120° field, 200 × 200 pixels and up to 30 fps. Its body diagonal is about 1.48 mm, so the bare module can rotate within the proposed bay. The analogue cable, mount and window are additional. Focus covers the nominal distance, but a 4 mm pupil spans only about 9.4° before foreshortening. Verify pupil pixels and tracking error against the external camera. The quoted field alone does not establish gaze accuracy.
+
+**What stays outside this fit claim.** Reserve the tip for the guide interface and camera. Keep the display engine on the bench until a supplier can demonstrate a compatible optical feed through the arm. The 5.5 mm TDK source still exceeds the 5 mm cavity depth in the assumed orientation. No relay, input coupler, thermal path or completed optical assembly has been proven to fit.
+
+**Decision test.** Run the [passive comparison](#first-integrated-test) with a dummy foot and cable installed. Photograph the artificial pupil with the tab removed and installed, then shift the fixture ±1 mm horizontally and vertically. Record clipping, reflections, valid-frame fraction and cable interference at each position. If the centre view clips, correct the recess first. If the cable forces the shell outward, move the camera mount back along the arm and repeat. Keep the display off throughout.
 
 ### What fits at the tip
 

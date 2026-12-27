@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="910" viewBox="0 0 1200 910">
+<title>ARIS B · Tip packaging, viewed from the eye</title>
+<desc>Four millimetre guide centred at zero, camera bay offset four millimetres toward the ear. Dimensions are in millimetres.</desc>
+<rect width="1200" height="910" fill="#0c1926" rx="20"/>
+<g font-family="Arial,sans-serif" fill="#eaf4fa">
+<text x="44" y="49" font-size="26" font-weight="bold">ARIS   /   B     •     Eye-facing elevation</text>
+<text x="1156" y="49" font-size="20" text-anchor="end">mm    /    Passive fit study</text>
+<g stroke="#5ce2d4" stroke-width="2">
+<rect x="308" y="100" width="144" height="432" fill="#123a46"/>
+<rect x="318.8" y="110.8" width="122.4" height="122.4" fill="#206465" stroke-dasharray="6 4"/>
+<path d="M60 172H689" stroke-dasharray="8 6"/>
+<path d="M308 94V75M452 94V75M308 83H452M286 100H256M286 532H256M267 100V532"/>
+</g>
+<g font-size="21">
+<text x="380" y="74" text-anchor="middle">4</text>
+<text x="253" y="322" text-anchor="end">12 exposed</text>
+<text x="60" y="156">Pupil axis</text>
+<text x="380" y="158" text-anchor="middle">3.4 × 3.4</text>
+<text x="380" y="203" text-anchor="middle">HOE</text>
+<text x="476" y="147" fill="#61e7d5">0.30 edge</text>
+<text x="476" y="282">Clear guide</text>
+<text x="476" y="311" fill="#a7bfd0">0.5 thick</text>
+<text x="476" y="510">Top edge   −10</text>
+</g>
+<rect x="56" y="532" width="648" height="252" rx="44" stroke="#c9d9e7" stroke-width="2" fill="#26394a"/>
+<rect x="128" y="586" width="504" height="144" stroke="#a2b5c3" stroke-dasharray="8 5" fill="#101f2e"/>
+<rect x="299" y="532" width="162" height="108" fill="#206465" stroke="#5ce2d4" stroke-width="2"/>
+<rect x="479" y="613" width="90" height="90" rx="6" stroke="#ffba73" fill="#533a2d" stroke-width="2"/>
+<circle cx="524" cy="658" r="12" fill="#ffba73"/>
+<path d="M380 245V770 M524 550V770" stroke="#dbeafa" stroke-dasharray="5 6" opacity=".5"/>
+<path d="M380 751H524M380 743V759M524 743V759M56 797V826M704 797V826M56 814H704 M39 532H51M39 784H51M45 532V784" stroke="#dbeafa" fill="none"/>
+<g font-size="20" text-anchor="middle">
+<text x="380" y="578">Foot</text><text x="380" y="609">4.5 × 3</text>
+<text x="211" y="657">Cavity</text><text x="211" y="686">14 × 4</text>
+<text x="452" y="776">4 offset</text><text x="380" y="841">18 overall</text>
+<text x="25" y="665">7</text><text x="380" y="880" fill="#adc3d5">Nose  ←     projected envelope     →  Ear</text>
+</g>
+<rect x="744" y="96" width="420" height="744" rx="18" fill="#152a3c"/>
+<g font-size="21">
+<text x="774" y="142" fill="#61e7d5">01    GUIDE</text>
+<text x="774" y="182">Centre on the pupil axis.</text>
+<text x="774" y="214">Keep the camera off the guide.</text>
+<text x="774" y="246">Foot depth allowance    2.0</text>
+<text x="774" y="313" fill="#ffba73">02    CAMERA</text>
+<text x="774" y="352">Trial bay    2.5 × 2.5 × 3.0</text>
+<text x="774" y="384">Centre    +4 lateral, −13.5 vertical</text>
+<text x="774" y="416">Dot marks the viewing axis.</text>
+<text x="774" y="485" fill="#a6caff">03    CLEARANCE</text>
+<text x="774" y="525">Foot to bay    0.50</text>
+<text x="774" y="557">Bay to cavity end    1.75</text>
+<text x="774" y="589">Above and below bay    0.75</text>
+<path d="M774 626H1134" stroke="#466177"/>
+<text x="774" y="671">Depth into page</text>
+<text x="774" y="706">Shell    8    /    Cavity    5</text>
+<text x="774" y="764" fill="#adc3d5">Rectangular bounds only.</text>
+<text x="774" y="795" fill="#adc3d5">Taper and openings need CAD.</text>
+</g></g></svg>
