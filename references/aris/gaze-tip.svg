@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<title>ARIS eye camera and open-ear audio placement study</title>
+<title>ARIS eye camera and optical guide placement study</title>
 <rect width="1200" height="630" rx="24" fill="#0b1925"/>
 <g font-family="Arial,sans-serif" fill="#eef7ff">
-<text x="42" y="52" font-size="23" letter-spacing="4">A R I S    /    01     ·     PLACEMENT STUDY</text>
+<text x="42" y="52" font-size="23" letter-spacing="4">A R I S    /    01     Â·     PLACEMENT STUDY</text>
 <text x="1150" y="50" text-anchor="end" font-size="18" fill="#aec2cf">SIDE VIEW   /   CONCEPT ONLY</text>
 <path d="M42 78H1158" stroke="#405365"/>
 <g fill="none" stroke-linecap="round">
@@ -21,16 +21,11 @@
 <path d="M293 235L304 242L293 249" stroke="#65e5da" stroke-width="4"/>
 <path d="M229 329L308 245" stroke="#ffbd74" stroke-width="4" stroke-dasharray="5 6"/>
 <circle cx="229" cy="329" r="10" fill="#ffbd74"/>
-<rect x="699" y="240" width="90" height="70" rx="19" fill="#20374c" stroke="#ac98ff" stroke-width="4"/>
-<path d="M755 258V291 M766 258V291 M777 258V291 M801 262Q812 275 801 288 M813 252 Q834 274 813 298" stroke="#ac98ff" stroke-width="4"/>
-<circle cx="561" cy="322" r="8" fill="#0b1925"/>
-<path d="M48 165H135L176 211 M229 368V410H48 M561 337V394 M734 232V171H539 M1080 229V310H980" stroke="#8199aa" stroke-width="2"/>
+<path d="M48 165H135L176 211 M229 368V410H48 M1080 229V310H980" stroke="#8199aa" stroke-width="2"/>
 </g>
 <g font-size="21">
 <text x="48" y="149" fill="#65e5da">Clear tab</text>
 <text x="48" y="439" fill="#ffbd74">Eye camera</text>
-<text x="539" y="155" fill="#ac98ff">Speaker pod</text>
-<text x="490" y="420">Voice mic</text>
 <text x="997" y="339">Rear band</text>
 <text x="998" y="368" fill="#aec2cf">Compute</text>
 <text x="998" y="395" fill="#aec2cf">+ power</text>
@@ -39,5 +34,5 @@
 <g font-size="20">
 <text x="58" y="542" fill="#ffbd74">01   SENSE</text><text x="58" y="578">Camera observes the pupil</text>
 <text x="411" y="542" fill="#65e5da">02   DISPLAY</text><text x="411" y="578">Proposed path via clear tab</text>
-<text x="796" y="542" fill="#ac98ff">03   LISTEN</text><text x="796" y="578">Port faces the open ear</text>
+<text x="796" y="542" fill="#aec2cf">03   FIT</text><text x="796" y="578">Check clearance on refit</text>
 </g></g></svg>
