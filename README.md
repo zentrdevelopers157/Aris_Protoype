@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Why choose ARIS?](#why-choose-aris) · [First choice test](#first-choice-test) · [Choosing a 4.65 mm optic](#choosing-a-465-mm-optic)
+
 [The final optical relay](#the-final-optical-relay) · [Lens comparison](#why-the-smallest-lens-loses-detail)
 
 [Optical transport through the arm](#optical-transport-through-the-arm) · [Phone light and one-eye projection](#phone-light-and-one-eye-projection)
@@ -21,6 +23,34 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Flowchart library](#flowchart-library) · [Roadmap](#roadmap) · [Manufacturer diagrams](#manufacturer-diagrams) · [Visual inspiration](#visual-inspiration) · [Research desk](#research-desk)
 
 All illustrations appear on this page. Select one to enlarge it. Product renders are concepts, dimensions are trial assumptions, and supplier images show other hardware.
+
+## Why choose ARIS?
+
+**Build something we are proud to use.** Start with moments when the wearer needs both hands and the answer belongs beside a real object. Keep the scene clear until help is requested. When the answer is uncertain, say so or stay silent. A user should be able to finish the task and forget the interface.
+
+People use phones for communication, information, navigation, capture, entertainment and transactions. [Ofcom’s Online Nation 2024, p. 46](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/online-nation/2024/online-nation-2024-report.pdf#page=46) reports that WhatsApp reached 87% of UK online adults in May 2024. Reach measures how many people used a service. It does not rank time spent on phones or establish what our intended users want. The priorities below are hypotheses.
+
+| Everyday task | What the phone does well | Where ARIS could help | Measure the difference |
+|---|---|---|---|
+| Find a part or follow instructions | Search, diagrams and video | **First trial.** Point to the next part with one short cue while both hands stay busy. | Wrong picks, time looking away, completion time |
+| Navigate a building | Route overview and alternate routes | Show the next turn at a decision point, then clear it. | Wrong turns and stops to check a map |
+| Translate a sign | Full translation and context | On request, flag the relevant exit or platform. Show uncertainty. | Correct choices and missed warnings |
+| Messages and calls | Compose, review, share and manage conversations | Allow a chosen contact to trigger a discreet symbol. Leave private text and replies on the phone. | Missed priority messages and unwanted interruptions |
+| Capture and reminders | Photos, notes and calendar | Save a requested task marker with confirmation and visible capture status. | Forgotten tasks and accidental captures |
+| Payments and accounts | Review totals, recipients and authentication | Keep approval on the phone. Gaze alone never authorizes a transaction. | Incorrect approvals and trust |
+| Video, social feeds, writing and games | Large, detailed, interactive content | Keep these on the phone. A 4° arrow display offers little benefit for long sessions. | Ask whether a wearable adds value before building anything |
+
+### First choice test
+
+**Phone** · Read the next step → look back at the tray → match the part → pick it up.
+
+**ARIS concept** · Request the next step → see one marker beside the likely part → confirm the pick → marker clears.
+
+Run a paired study with equivalent trays and instructions. Let each participant use their preferred phone setup, including a stand or voice control. Alternate which condition comes first. Use a camera-fed monitor simulation for ARIS and label it clearly. Include an ambiguous pair and a tracking dropout. Measure incorrect picks first, then completion time, glances away, interruptions and which system people voluntarily choose for a second task. Keep only consented aggregate data.
+
+**Decision rule.** Continue if errors do not increase, attention shifts decrease and participants choose the cue again. If people prefer the phone, ask why before adding features. A monitor test can screen the interaction. It cannot establish wearable comfort, optical alignment or real-world preference.
+
+[↑ Contents](#contents)
 
 ## How ARIS works
 
@@ -350,6 +380,38 @@ The first row leaves about 360 of 10,000 cores **in total**, roughly 19 samples 
 3. **Custom input coupler** · Ask whether a grating in the foot can redirect the incoming field and supply optical power. An ordinary input grating cannot be assumed to collimate a fibre image. Request wavelength and angle acceptance, input pupil location, efficiency, polarization dependence, stray orders and tolerances. [Published waveguide design](https://sdl.sjtu.edu.cn/uploadfiles/2021/03/20210311154205425.pdf) illustrates why collimator pupil placement matters. It does not establish a combined ARIS coupler.
 
 **Decision experiment.** With a printed arrow, ambient illumination and a camera on an enclosed bench, compare the bare bundle, lens alone, lens plus fold, then the actual guide if available. Hold target and camera settings fixed. Record the smallest distinguishable arrow feature, edge brightness relative to centre, field angle, orientation and ghost images at each step. If the arrow is already lost before the fold, address the lens first. If the guide alone loses the edges, check its input pupil and angular acceptance. Keep this off the wearer. These are calculations and planned measurements only.
+
+[↑ Contents](#contents)
+
+## Choosing a 4.65 mm optic
+
+**Prototype decision** · Test a custom wafer-fabricated fused-silica asphere with a separate fold first. Keep the exterior, the inward camera and the clear tab fixed. No supplier has confirmed the assembled fit. If the fold cannot clear the beam, investigate a powered input hologram before enlarging the tip.
+
+[![Three relay concepts with the same nominal focal distance and the mismatch between a 1.2 mm beam and a 1 mm prism](engineering/prototype-1/optic-options.svg)](engineering/prototype-1/optic-options.svg)
+
+**What the number means.** A 0.325 mm fibre image spanning 4° requires 0.325 / (2 tan 2°) ≈ **4.65 mm effective focal length** for a simple collimator with unity angular magnification downstream. The two edges should emerge at roughly −2° and +2°. The [bundle specification](https://www.optic-product.fujikura.com/wp-content/uploads/2023/12/B-19DA001B-Standard-Spec-SPECIFICATIONS-FOR-IMAGEFIBERS.pdf#page=10) allows ±0.020 mm in image diameter. At fixed focal length that gives about 3.76–4.25°. Measure the actual fibre before freezing the field. A custom coupler can achieve a different mapping, so specify the edge angles as well as the focal length.
+
+### Three approaches to the same field
+
+Wafer-level describes how many parts are fabricated together. Both curved lenses and flat metalenses can be made on wafers. Here the first option means a conventional refractive lens. “Powered” means the hologram changes wavefront curvature. It needs no electrical power for that function.
+
+| Option | How it would work | Evidence and open question |
+|---|---|---|
+| **1 · Wafer asphere** | A shaped glass surface turns light from each fibre point into a bundle travelling in one direction. A separate fold redirects it toward the guide. | [Axetris](https://www.axetris.com/en/product/Refractive-Microlenses) offers custom visible-range fused-silica optics with 0.01–2 mm clear apertures. Our 1.2 mm trial aperture is in range. Ask for a 4.65 mm prescription, front focal distance, die size and performance at both edges. No stock match established. |
+| **2 · Metalens** | Nanoscale patterns impose a spatial phase delay. A flat substrate may save thickness. A simple metalens still needs working distance and a fold. | A [visible metalens experiment](https://www.nature.com/articles/s41467-026-74547-2) reports a 5 mm diameter, 12.25 mm focal length example at 532 nm. It demonstrates the mechanism at a different scale. Compare efficiency, unwanted orders, focus shift with colour and performance for both polarizations. |
+| **3 · Powered holographic input** | Record or design a phase profile to redirect the diverging field into guided modes while collimating it. This could replace two separate parts. | The [HOE review](https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adpr.202000049) describes holographic lenses and waveguide couplers. Combining those functions at the ARIS foot is a research proposal. Demand a model for all field points, angular selectivity and leakage. A successful central ray is insufficient. |
+
+### Does it fit behind the gaze camera?
+
+| Constraint | First-order result | What to check |
+|---|---|---|
+| Depth | 5 mm cavity − 3 mm camera = **2 mm**. A 1.2 mm aperture leaves 0.4 mm per side when centred. | That allowance includes inactive glass, mount, adhesive and alignment error. Ask for the complete die outline. |
+| Length | From the centred fold to the ear-side cavity edge is 7 mm. An illustrative 0.5 mm half-prism + 0.25 mm gap + 4.65 mm air-equivalent distance leaves **1.60 mm**. | This thin-lens sketch excludes principal-plane offsets, termination and lens thickness. Measure the mounted front focal distance and available ferrule length. |
+| Collection | Half-angle ≈ atan(0.6 / 4.65) = 7.35°, or **NA ≈ 0.128** in air on axis. | Measure the fibre emission cone. A larger cone loses light here. Image coverage does not guarantee brightness. |
+| Fold | A filled 1.2 mm beam exceeds even a nominal 1 mm prism face. At 1 mm aperture the on-axis NA falls to about 0.107. | Compare a stopped aperture against a larger fold on the bench. Check actual clear aperture and edge-ray displacement. |
+| Guide | The proposed tab is 0.5 mm thick. Its input geometry is still undefined. | Model the footprint on the coupler, launch angles, multiple reflections and output pupil. A 1.2 mm beam cannot be assumed to enter through a 0.5 mm edge. |
+
+**Bench comparison.** Use a single-colour printed target under diffuse ambient illumination and a camera fixture. First measure centre and edge angles with an adjustable external collimator. Compare a 1.2 mm aperture with a 1 mm stop at fixed exposure. Add the fold, then the guide, one at a time. Record transmission relative to the previous stage, arrow contrast, clipping, ghost images and displacement after refitting. Request the same field plots from each supplier. Reject any layout that obscures the gaze camera, changes the exterior or depends on unverified clearances. No powered wearer trials.
 
 [↑ Contents](#contents)
 
