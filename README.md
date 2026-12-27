@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Environmental sensing](#environmental-sensing) · [RGB cameras](#miniature-colour-cameras) · [Depth and ToF](#depth-and-distance) · [Light and motion](#ambient-light-and-motion) · [Sensor tests](#sensor-acceptance-test)
+
 [Memory and storage](#memory-and-storage) · [Board and capacity checks](#board-and-capacity-checks) · [Gesture and voice controls](#gesture-and-voice-controls) · [Input hardware](#internal-input-hardware)
 
 [Rear-band computing](#rear-band-computing) · [Processor comparison](#processor-comparison) · [Thermal budgets](#electrical-and-thermal-budgets) · [Compute benchmark](#first-compute-benchmark)
@@ -675,6 +677,98 @@ flowchart TD
 Use a monitor preview with optical output disabled. Compare button, gesture and voice for the same task. Include both band positions, background speech, walking, wind, hair contact, gloves, low light, camera loss and a hardware mute mid-command. Measure missed commands, unintended actions per idle hour, response time, tip drift, peak RAM and battery-side energy. Reject any capture after hardware mute or stale action after cancellation. Keep the button available if recognition fails. Log only aggregate results in the [memory and input worksheet](engineering/prototype-1/input-memory-trials.csv).
 
 **Status** · Component shortlist, nominal layout and test plan only. Boot, simultaneous interfaces, local inference, input reliability, battery draw and heat remain unmeasured.
+
+[↑ Contents](#contents)
+
+## Environmental sensing
+
+**Prototype 1 decision** · Start with one outward colour camera, the existing six-axis motion sensor and an ambient light sensor. Use a known tabletop plane for depth. Reserve room for an optional time-of-flight (ToF) sensor only if the plane fails on raised objects. The eye camera stays at the tip. No new pod, second arm or protruding lens is proposed.
+
+[![Scaled junction sensor layout and side view of the arm obstructing the camera](engineering/prototype-1/environment.svg)](engineering/prototype-1/environment.svg)
+
+### Fit without changing the silhouette
+
+Use the [existing junction](engineering/prototype-1/dimensions.md) of 24 × 14 × 9 mm outside, 20 × 10 × 5 mm usable and 5 g dummy mass. **Assumption to verify** · Orient the 20 mm dimension vertically and the 5 mm axis forward. A 20 mm side wall cannot substitute for a forward-facing window. Confirm the real normal, taper and head clearance on C1 and C2.
+
+| Front projection | Area |
+|---|---:|
+| Camera + light sensor + shared IMU and mic | 34.80 mm² |
+| Optional multizone ToF | 19.20 mm² |
+| Reserved 6 × 4 arm exit including the fibre and gaze wiring | 24.00 mm² |
+| Remaining gross area with ToF | 122 of 200 mm² |
+
+The remaining area is fragmented. It must also house the hardware capture indicator, controls, interconnects, baffles and optical keep-outs. A 2.4 mm camera on a proposed 0.8 mm board leaves 1.8 mm of depth before the window, solder, backing and tolerance. Keep the central passage clear with a cutout or separate rigid-flex sections. Use flush, optically suitable windows and preserve the mic port. The outside outline can stay fixed, but the surface needs openings. The rear processor board cannot donate space to this junction.
+
+**First failure to test** · In the drawing the camera centre is 5.95 mm above the top of the arm. A ray looking 10° down reaches arm height after 5.95 / tan(10°) ≈ **34 mm**. If it still overlaps the arm laterally, the camera sees the arm instead of the table. The depth sensor is lower and faces the same problem. Test the full field with a physical arm and tab. Try moving the lens toward the outer edge within the existing shell. Tilting a camera changes the view direction but cannot remove an obstruction along the same ray. If the task area stays hidden, reject this mount and keep the camera off-board for the demonstration.
+
+### Miniature colour cameras
+
+| Camera | Published specifications | Use in ARIS |
+|---|---|---|
+| [OMNIVISION OVM9724](https://www.ovt.com/products/ovm9724/) | 3.9 × 2.9 × 2.4 mm, 1280 × 720 at 30 fps, cropped VGA at 60 fps, one MIPI data lane | First packaging reference. Check whether extra detail helps distinguish nearby parts. Compare full-frame downscaling with cropping because cropping can remove hand gestures. |
+| [OMNIVISION OVM7692](https://www.ovt.com/products/ovm7692/) · [module dimensions](https://www.ovt.com/press-releases/omnivision-launches-new-vga-cameracube-device-for-mobile-and-notebook-markets) | 2.8 × 3.2 × 2.5 mm, 640 × 480 colour, parallel DVP or MIPI | Smaller face, slightly taller. Compare when space is tight. This is a legacy reference. Verify sourcing, supported output formats and drivers before board layout. |
+
+Neither module is a confirmed purchase. Ask for the actual lens field, focus at 0.3–1 m, chief-ray limits through a flush window, exposure timing and module orientation. The OVM9724 is marketed for medical imaging. Verify real task distances before adopting it. A 720p frame holds three times as many pixels as VGA. Start with a 320 × 320 inference buffer, preserving aspect ratio and tracking the crop transform for gaze mapping.
+
+### Depth and distance
+
+Depth is the result we need. ToF is one way to obtain it. A range measurement cannot identify the object by itself.
+
+| Approach | What it provides | Decision |
+|---|---|---|
+| One RGB camera + known plane | Intersect a calibrated viewing ray with the table. A printed reference of known size establishes scale. | First test. No emitter. Fails for unknown heights and moving surfaces. |
+| Monocular learned depth | Estimate relative order from the existing image. | Compare only if the detector leaves compute and RAM headroom. Validate metric scale separately. |
+| Stereo or motion parallax | Triangulate from two calibrated viewpoints. | A second outward camera needs a clear baseline and synchronized exposures. Motion needs translation and a stable scene. The inward gaze camera cannot serve as the second scene camera. |
+| [ST VL53L4CD](https://www.st.com/resource/en/datasheet/vl53l4cd.pdf) | 4.4 × 2.4 × 1 mm, one range, 18° diagonal, up to 1.2 m | Trial for one isolated target. At 0.5 m the nominal cone spans about 158 mm diagonally. Several small parts can share that reading. |
+| [ST VL53L5CX](https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html) · [test conditions](https://www.st.com/resource/en/datasheet/vl53l5cx.pdf) | 6.4 × 3 × 1.5 mm, up to 8 × 8 zones, 65° diagonal, up to 4 m under specified conditions | First active-depth comparison for multiple heights. Test 8 × 8 at 15 Hz. At 0.5 m a square 65° diagonal view spans about 450 mm per side, roughly 56 mm per zone on average. Use RGB for fine boundaries. |
+| Structured light | Estimate shape from a projected pattern and camera. | Defer because of projector volume, optical alignment and additional emitter assessment. |
+
+The cone and zone sizes are geometric illustrations, not resolution claims. Check dark, reflective and transparent surfaces, daylight, multiple returns and invalid flags. On a fixture compare a bare module with its final cover and isolation gasket. Follow the manufacturer’s cover-glass and emitter instructions. Test interference with the inward camera and display optics. Keep active optics off the wearer pending system review.
+
+### Ambient light and motion
+
+| Candidate | Package in mm | Integration decision |
+|---|---|---|
+| [TI OPT4001 SOT-5X3](https://www.ti.com/lit/ds/symlink/opt4001.pdf) | 2.1 × 1.9 × 0.6, up to 117 klux | First board. Shield from the indicator and display. Compare against a reference lux meter through the finished window. |
+| [TI OPT4001 PicoStar](https://www.ti.com/lit/ds/symlink/opt4001.pdf) | 0.84 × 1.05 × 0.226, up to 83 klux | Smaller backup if the window and assembly tolerances permit. Camera exposure metadata is a fallback for scene changes, not calibrated lux. |
+| [ST LSM6DSV16X](https://www.st.com/en/mems-and-sensors/lsm6dsv16x.html) | 2.5 × 3, reserve 0.86 height per ordering table | Reuse the gesture IMU. ST lists 0.65 mA in combined high-performance mode. Calibrate the rigid relationship to the camera. |
+| [Bosch BMI270](https://www.bosch-sensortec.com/en/products/motion-sensors/imus/bmi270) | 2.5 × 3 × 0.8 | Alternative, not a second IMU. Bosch lists 685 µA at full output rate. Compare at matched bandwidth and noise before ranking power. |
+
+Smooth ambient readings and use hysteresis to prevent flickering. In glare, suppress a low-contrast cue instead of raising output beyond validated limits. The light sensor is not an eye-safety monitor. The IMU estimates short-term rotation. Correct drift against scene landmarks. It cannot maintain absolute position by itself.
+
+### From scene to one cue
+
+```mermaid
+flowchart TD
+    R[User request and hardware permission] --> C[Outward camera and capture indicator]
+    C --> O[Detect part and image boundary]
+    I[Time-stamped IMU] --> P[Estimate camera pose]
+    C --> P
+    O --> D[Table plane or validated depth zone]
+    P --> D
+    D --> G{Gaze and object agree?}
+    E[Eye camera calibration] --> G
+    G -->|No| X[Clear or request confirmation]
+    G -->|Yes| L{Fresh, visible and permitted?}
+    A[Ambient light and occlusion checks] --> L
+    L -->|No| X
+    L -->|Yes| V[One arrow on the monitor preview]
+```
+
+**Interfaces.** Route scene MIPI to the rear ISP. Verify the STM32N657I0 pin map, lane timing and simultaneous analogue eye-camera bridge before committing. Use I²C for light and optional ToF, SPI for motion and PDM for the existing mic. Check bus voltages, switching noise and flex integrity. Timestamp at exposure and data-ready, calibrate the RGB-to-depth and camera-to-eye transforms, and invalidate a depth sample after motion if it no longer aligns.
+
+**Power and privacy.** Measure idle, camera-only and added-depth battery power over the same script. For a single 2.8 V ToF trial supply, every 10 mA average adds 28 mW at that rail before conversion losses. The original battery leaves about 1.03 W after the compute target for **all** remaining loads. Weigh the complete junction against 5 g. Gate scene capture and active ranging with hardware permissions. Discard raw images after processing and log aggregate outcomes only.
+
+### Sensor acceptance test
+
+[Download the C1 and C2 sensor worksheet](engineering/prototype-1/environment-trials.csv)
+
+1. Mount a real arm, dummy guide and test camera on a headform. Measure blocked target area at 0.3, 0.5 and 1 m before and after refitting. Keep the display disabled.
+2. Run the same tray with the known plane, single-zone and multizone depth. Compare correct selections, false cues and abstentions with flat parts, raised objects, glare, shadows and moving hands. Record median absolute range error only where ground truth exists.
+3. Repeat a head turn with and without motion correction. Measure preview drift, timestamp skew, stale cues and latency. Cover the camera, disconnect the depth stream and operate the privacy switch. Reject continued capture after disable or a cue anchored to lost data.
+4. Add depth only if it reduces errors on objects of different heights without unacceptable cost in power, heat, placement or latency. If the plane wins for the first task, leave the footprint unpopulated.
+
+**Status** · Nominal geometry and proposed trials. No assembled fit, sensor accuracy or thermal performance has been demonstrated.
 
 [↑ Contents](#contents)
 
