@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="948" viewBox="0 0 1200 948">
+<title>ARIS B. Broad-face entry through the hidden foot</title>
+<desc>Top view of an incoming beam turned sideways by a mirror into a guide face. An elevation compares edge clipping with a 1.2 millimetre clear input patch. A side section shows the return to the same surface.</desc>
+<rect width="1200" height="948" rx="22" fill="#0c1927"/>
+<g font-family="Arial,sans-serif" fill="#ebf5fb">
+<text x="46" y="54" font-size="30" font-weight="bold">ARIS   /   Enter through the face</text>
+<text x="1155" y="52" text-anchor="end" font-size="20">B   •   Passive geometry   /   mm</text>
+<text x="48" y="105" font-size="23" fill="#78e3d0">01    Top view   /   2.00 deep pocket</text>
+<g transform="translate(55 145) scale(140)">
+<rect width="4.5" height="2" fill="#152c40" stroke="#9bb3c6" stroke-width=".012"/>
+<rect x=".25" width="4" height=".5" fill="#205558" stroke="#64dccc" stroke-width=".012"/>
+<path d="M1.65 .5H2.85" stroke="#ffc079" stroke-width=".045"/>
+<path d="M4.5 .725H2.725V.5H1.775V.725L2.725 1.675H4.5Z" fill="#77e4ce" opacity=".18"/>
+<path d="M4.5 1.2H2.25V.5M2.18 .62L2.25 .5L2.32 .62" stroke="#7be9d2" stroke-width=".021" fill="none"/>
+<path d="M1.65 .6L2.85 1.8" stroke="#bbafff" stroke-width=".042"/>
+</g>
+<g font-size="20">
+<text x="370" y="188" text-anchor="middle">0.50 guide   /   4.00 wide</text>
+<text x="80" y="262" fill="#ffbf7c">Input patch</text>
+<path d="M199 254L298 221" stroke="#ffbf7c"/>
+<text x="564" y="294" text-anchor="middle">From lens</text>
+<text x="86" y="380" fill="#c3b8ff">45° mirror</text>
+<path d="M201 374L405 337" stroke="#c3b8ff"/>
+<text x="731" y="169" fill="#c3b8ff">Depth allocation</text>
+<text x="731" y="209">0.50   guide substrate</text>
+<text x="731" y="245">0.10   nominal gap</text>
+<text x="731" y="281">1.20   projected mirror span</text>
+<text x="731" y="317">0.20   left for everything else</text>
+<text x="731" y="369" fill="#ffc079">No holder or adhesive shown.</text>
+<text x="731" y="403">Guide turns light up out of page.</text>
+</g>
+<path d="M45 464H1155" stroke="#41566c"/>
+<g font-size="23" fill="#78e3d0">
+<text x="48" y="510">02    Same beam, different openings</text>
+<text x="703" y="510">03    Side view inside guide</text></g>
+<g stroke="#bbd1e2" stroke-width="2" fill="#1c354a">
+<rect x="130" y="565" width="90" height="216"/>
+<rect x="350" y="565" width="216" height="216"/>
+</g>
+<g stroke="#75e7cd" stroke-width="2" fill="#65dbbf" fill-opacity=".22">
+<circle cx="175" cy="673" r="85.5"/><circle cx="458" cy="673" r="85.5"/>
+</g>
+<rect x="353.78" y="568.78" width="208.44" height="208.44" stroke="#ffbf7c" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<g font-size="20" text-anchor="middle">
+<text x="175" y="681">Ø 0.95</text><text x="458" y="681">Ø 0.95</text>
+<text x="175" y="818">0.50 edge</text><text x="458" y="818">1.20 square face patch</text>
+<text x="175" y="854" fill="#ffbf7c">0.225 over each side</text><text x="458" y="854" fill="#ffbf7c">1.159 with allowances</text>
+</g>
+<rect x="760" y="548" width="90" height="310" fill="#205558" stroke="#6de5ce"/>
+<path d="M694 828H760L850 699.47L760 570.94" stroke="#85f3d7" stroke-width="3" fill="none"/>
+<path d="M744 571H710V828H744" stroke="#bacbdf" fill="none"/>
+<g font-size="20">
+<text x="874" y="590">Same-face return</text>
+<text x="874" y="629">1.43 at 55°</text>
+<text x="874" y="688">0.50 thickness</text>
+<text x="874" y="766">Angle measured</text>
+<text x="874" y="795">from the normal</text>
+<text x="874" y="836" fill="#ffbf7c">Example ray only</text>
+<text x="48" y="911" fill="#acbfd1">Separate drawing scales   •   Hidden input below the unchanged 4 × 12 tab   •   Optical performance unverified</text>
+</g></g></svg>

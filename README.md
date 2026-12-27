@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Getting light into the 0.5 mm guide](#getting-light-into-the-05-mm-guide) · [Compare entry routes](#compare-the-entry-routes) · [Display decision](#display-decision-and-next-component)
+
 [Solving the prism clearance](#solving-the-prism-clearance) · [Clearance calculation](#clearance-calculation)
 
 [Why choose ARIS?](#why-choose-aris) · [First choice test](#first-choice-test) · [Choosing a 4.65 mm optic](#choosing-a-465-mm-optic)
@@ -465,6 +467,54 @@ The nominal 1.50 mm prism leaves 0.25 mm on each side in the 2 mm passage. Place
 4. Reject the stopped design if users cannot distinguish arrow direction in the recorded previews. Prefer a larger verified fold if it restores detail within the same shell. Keep optical hardware off the wearer pending independent safety assessment.
 
 **Status** · Calculated layouts only. No part has been purchased, assembled or optically validated.
+
+[↑ Contents](#contents)
+
+## Getting light into the 0.5 mm guide
+
+**Decision for the first fixture** · Keep the 4 × 12 × 0.5 mm exposed guide and 18 × 8 × 7 mm tip. Try a surface-relief input grating on the **broad face inside the foot**, with a separate thin mirror turning light sideways. The grating redirects light upward inside the plate. Keep the upper output HOE as a separate design problem. This replaces the upward edge-entry fold for this test only.
+
+[![Top and side views of a sideways fold into a hidden face grating, with edge clipping and return distance](engineering/prototype-1/guide-entry.svg)](engineering/prototype-1/guide-entry.svg)
+
+### Why the beam can be wider than the plate
+
+The 0.50 mm dimension is the **thickness** of the plate. It limits a beam entering through the narrow end. On the broad face, the entrance is a patch with its own width and height. A grating changes propagation direction so light can travel along the plate by total internal reflection. Thickness still determines how soon light meets that patch again. A transparent plate alone cannot do this job.
+
+| Geometry check | Result for this trial |
+|---|---|
+| Direct centred edge entry | (0.95 − 0.50) / 2 = **0.225 mm** outside each side. This is a length, not a power loss percentage. |
+| Hidden input region | Reserve **1.20 × 1.20 mm** within the 4 mm wide guide. Extend the substrate into the existing foot. In a 1.50 mm usable height this leaves 0.15 mm above and below if centred. Retention must stay clear. |
+| New optical axis | A patch centred 0.75 mm below the cavity ceiling is 1.75 mm higher than the previous 2.50 mm axis. A 1.60 mm die would protrude 0.05 mm above that ceiling. Test an axis at **0.85 mm** instead, leaving 0.05 mm below the patch and 0.05 mm above the die. Check the fibre exit and housing before accepting either. |
+| Field footprint | For a 0.95 mm collimated beam, 1.55 mm assumed air path from stop to patch, ±2° field and ±0.05 mm shift, width ≈ 0.95 / cos(2°) + 2 × (1.55 tan(2°) + 0.05) = **1.159 mm**. A 1.20 mm patch leaves about **0.021 mm per side**. Recalculate for oblique incidence, the actual stop and full tolerances. |
+| Sideways fold | A 1.50 mm prism plus 0.50 mm substrate consumes the full 2 mm depth. Instead reserve 0.50 glass + 0.10 air + 1.20 projected mirror span = **1.80 mm**. Only 0.20 remains for backing, bonding and clearance. A 45° mirror needs about 1.70 mm along its slope for this span. |
+| Camera conflict | The proposed mirror centre is 1.20 mm into the rear passage, or 4.20 mm from the eye-side cavity wall. A centred 1.60 mm die reaches the 5 mm wall with zero margin. For the next CAD trial request a 1.40 mm square die at depth 4.20 mm and 0.80 mm below the ceiling. That leaves 0.10 mm at the back wall and ceiling, plus 0.10 mm below the patch. The die would have just 0.10 mm of glass around a 1.20 mm clear aperture. Confirm edge quality and mounting with the supplier. **The entire assembly has not cleared the camera yet.** |
+
+### Compare the entry routes
+
+| Route | How it works | Decision for ARIS |
+|---|---|---|
+| Plain edge or smaller circular stop | Clip the beam to fit the edge. A 0.50 mm circular stop admits about 28% of the area of a filled 0.95 mm circle before tolerances. | Control experiment only. Severe collection penalty. |
+| Cylindrical lenses or anamorphic prisms | Shrink only the thickness axis. A 0.40 mm target needs 2.38× compression. Angular spread in that axis can grow correspondingly. | Backup edge test if the guide accepts the wider angular range. Extra alignment and length required. |
+| Thick entrance taper | Start with a wider guide inside the foot and narrow gradually to 0.50 mm. | Compare on a separate sample. Check field distortion, angular acceptance and transition length. A taper cannot preserve arbitrary area and angular spread simultaneously. |
+| Bonded prism, bevel or embedded reflector | Redirect through a face or a shaped facet using geometric optics. | Useful non-grating reference. Check bonding, leakage and whether the facet fits without occupying the camera space. |
+| **Surface-relief grating** | A patterned face redirects the incoming field into the plate. | First single-colour coupon. Measure stray orders, angular response and polarization dependence. |
+| Volume holographic grating | A recorded index pattern selects wavelengths and directions. | Second coupon. Check both field edges and spectral bandwidth before comparing peak efficiency. |
+| Polarization volume grating | Use polarization selectivity to reduce unwanted second interactions. | Test if the return beam leaks back through the input. Measure the polarization state after the fibre and fold. |
+| Metasurface or powered holographic coupler | Custom phase control could combine beam shaping and redirection. | Long-term option. Demand a full-field model including how the beam physically reaches the face. |
+| Direct fibre attachment or evanescent transfer | A custom interface transfers guided modes between structures. | Defer. A simple butt joint does not map thousands of fibre samples to the intended viewing angles. |
+
+**Check the second encounter.** For thickness t and an internal angle θ from the surface normal, the same-face return distance is 2t tan θ. For t = 0.50 mm it is **1.00 mm at 45°**, **1.43 mm at 55°** and **1.73 mm at 60°**. At 45° a 1.20 mm patch can interact with the returning footprint. At 55° the geometric separation improves, but the actual internal angles depend on grating, wavelength and index. These are illustrative angles. Verify total internal reflection at both interfaces with the actual adhesive and cladding. Keep bonding material out of the active region until modelled.
+
+**Research basis.** [Waveguide combiner review](https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2020-0410) compares geometric and diffractive coupling. [Polarization volume grating experiment](https://www.nature.com/articles/s41377-024-01537-8) examines repeated input interactions. [Edmund Optics](https://www.edmundoptics.eu/knowledge-center/application-notes/optics/anamorphic-prism-pairs/) explains one-axis beam shaping. [Metasurface demonstrator](https://www.nature.com/articles/s41377-025-01761-w) illustrates a separate input and output design. None validates this package.
+
+### Display decision and next component
+
+1. **Mechanical fit** · Model the entire path from fibre to patch, including mirror substrate, lens die, adhesive, flex and the camera sightline. Reject wall contact or a change to the visible shell. Retain an external bench relay if it fails.
+2. **Transport** · Use a printed arrow under diffuse light and a camera fixture. Compare the no-guide reference with actual grating samples at centre and both field edges. Record relative throughput, contrast, ghost directions and return leakage. A blank tab tests fit only.
+3. **Viewing region** · Map the output with an artificial eye after the output HOE is added. Repeat after refitting both bands. Confirm whether this produces a usable monocular cue. Fibre image transport alone does not demonstrate retinal scanning or focus independence.
+4. **Safety** · Keep powered optics off the wearer. Independent assessment of normal and fault exposure remains required. No physical test results are available.
+
+**Next component after optical validation** · Compute and storage. Keep the first workload to one object, one arrow, one confidence decision. Measure frame latency, peak memory, power and heat on an external board before choosing hardware for the rear band. Keep the optical interface provisional until field and brightness are measured.
 
 [↑ Contents](#contents)
 
