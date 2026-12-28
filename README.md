@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[ARIS OS Glass navigation](#aris-os-glass-navigation) · [Choose a destination](#01--choose-a-destination) · [Indoor route](#02--indoors-follow-the-curve) · [Daylight route](#03--broad-daylight-find-the-entrance)
+
 [Intelligent power management](#intelligent-power-management) · [ARIS OS glass and daylight](#aris-os-glass-and-daylight) · [Performance acceptance test](#performance-acceptance-test)
 
 [Can the main loads run together?](#can-the-main-loads-run-together) · [First power experiment](#first-power-experiment)
@@ -923,6 +925,51 @@ flowchart LR
 Use an external bench supply and simulated display load off-head. Compare simultaneous operation with capture → inference → brief cue on identical scenes. Keep tracking and independent shutdown active whenever a cue depends on them. If pose confidence drops, clear the cue. Measure the actual primary camera separately from the VGA reference.
 
 Record battery-equivalent peak current and duration, energy per correct cue, standby draw, response time, wrong cues and cell-side, liner and outer-shell temperatures on the fixture. At 100 requests over 16 hours, 10 mW baseline and 403 mWh aged usable energy, the incremental budget is **8.75 J per request** before reserve. Count retries and false wakes. Reject a schedule that saves energy by showing stale cues. Keep pack selection and thermal limits open until measured.
+
+[↑ Contents](#contents)
+
+## ARIS OS Glass navigation
+
+**Connect the dots.** Choose a destination while standing still. Once the route starts, the controls disappear. A short trail appears on the ground ahead, visible only to the wearer. Its shape shows where the path goes. A ring marks the next turn. The last dot clears when arrival is confirmed.
+
+These three AI-generated first-person concept images show the intended experience at a wider field than the current optics. The distances, clock and battery indicators are illustrative. No functioning device, live map or outdoor visibility test is shown.
+
+### 01 · Choose a destination
+
+[![ARIS OS Glass library view with Where to, Reading Room selected, Start route and a four-icon dock](engineering/prototype-1/glass-start.png)](engineering/prototype-1/glass-start.png)
+
+Open Maps, Luna, Messages or Settings from the dock. Here, say “Reading Room” or look at the destination and confirm with a deliberate input. A mint outline previews the choice. Looking alone never starts navigation. Start route dismisses the panel and dock. Keep messages private while moving.
+
+### 02 · Indoors, follow the curve
+
+[![Mint dots on the library floor curve right around the planter. A ring marks the turn to the Reading Room in six metres.](engineering/prototype-1/glass-library.png)](engineering/prototype-1/glass-library.png)
+
+The short trail bends before the turn, so the wearer can read its shape at a glance. Each dot stays anchored to one place on the floor and clears as the wearer passes. The upper-left card repeats the next direction and distance. Test hiding time and battery after a glance. Avoid chasing lights or step-by-step targets that encourage looking down.
+
+### 03 · Broad daylight, find the entrance
+
+[![Warm yellow dots on a sunlit pedestrian plaza bend left toward the Metro Station. The turn card reads Left in 8 m.](engineering/prototype-1/glass-metro.png)](engineering/prototype-1/glass-metro.png)
+
+Warm white centres, an amber rim and a ring distinguish the turn. Test against both shade and bright pavement. Colour by itself cannot provide opacity. Do not shift a route onto a different surface just to improve contrast. If the path washes out, hide the trail and offer a high-level turn cue only if the direction remains reliable. The [daylight study](#aris-os-glass-and-daylight) explains why the full shaded panel needs different optics or an opaque preview screen.
+
+### How the dots behave
+
+| State | What the wearer sees |
+|---|---|
+| Straight path | A few stationary dots ahead. In the first simulation, compare three dots with seven and measure how often people look down. |
+| Turn | A ring around the decision point and a matching arrow. Only show the portion of the path verified on the visible surface. |
+| Person or obstruction | Hide covered points. Never draw dots over a pedestrian or infer that the path behind them is clear. |
+| Stairs, kerb or crossing | End the trail before the boundary. Never imply permission to cross. |
+| Route deviation or tracking loss | Clear outdated markers immediately. Resume only after the route and ground agree again. If uncertain, ask the wearer to stop and check the map. |
+| Arrival | Confirm the entrance, show one brief arrival ring, then return to a clear view. Allow cancellation at any point. |
+
+### What Prototype 1 can test
+
+A map supplies the route. Camera and motion estimates align it with a local floor reference. Sample the next segment in metres, project each point from the calibrated eye position and reject points outside the visible field or behind objects. Refresh the projection as the head moves. A floor plane alone cannot identify the correct corridor or prove that a route is walkable. Begin with a surveyed, flat indoor test course and recorded scenes. Outdoor positioning, venue maps and reliable occlusion remain open work.
+
+**Field check.** With an illustrative 1.60 m eye height, dots 3 m and 8 m ahead on level ground lie about 28.1° and 11.3° below horizontal. Their vertical separation is about **16.8°**, before allowing for the bend. Even if all of the proposed 4° field were vertical, the full trail would not fit. Test a single turn symbol in the small display window. Only show a ground ring when its real location falls inside that window. A centred direction arrow must look distinct from a ground anchor.
+
+**Acceptance test.** Compare a phone map, a single arrow and the dot trail in matched monitor previews. Counterbalance order and use different equivalent routes. Record wrong turns, time looking down, missed obstacles, cue visibility in sun and shade, and preference. Inject a tracking dropout. Reject lingering dots, false arrival or extra downward attention. Measure sustained navigation power separately from the short-request battery model.
 
 [↑ Contents](#contents)
 
