@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Meet Luna](#luna-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
 [Can the whole trail fit?](#can-the-whole-trail-fit) · [Optical changes](#optical-changes-inside-the-existing-silhouette) · [Proof plan](#what-would-count-as-proof)
@@ -1021,6 +1023,68 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 2. Sweep pitch, lateral displacement, eye height and relief. Record every missing dot and offset. Repeat with the 5 m point moved 0.5 m sideways. A failed straight or turn case rules out a universal full-trail claim.
 3. Only after the aperture test, ask for measured input-to-output angular maps and test a real guide on an enclosed bench. Check all dots in one frame, edge contrast, ghosts, registration error, viewing region and battery power. Require independent safety assessment before wearer exposure.
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
+
+[↑ Contents](#contents)
+
+## Luna in ARIS OS Glass
+
+**“Luna, what am I looking at?”** A small winged guide floats in from the side. She points to the object, answers aloud if requested, and leaves one short explanation below it. The wearer decides whether to follow the suggestion or return to an unobstructed view.
+
+[![First-person concept of Luna hovering beside a sundial with a glass answer card, waveform and an optional Show me how button](engineering/prototype-1/luna-guide.png)](engineering/prototype-1/luna-guide.png)
+
+*AI-generated experience concept using the supplied fairy and glass references. The scene is illustrative. This wide, full-colour composite exceeds Prototype 1’s field. The shaded glass panel simulates contrast that an additive display cannot guarantee.*
+
+### Reading the Augma references
+
+| Supplied scene | What the interface does | ARIS design choice |
+|---|---|---|
+| [Café](references/augma/09-social-companion.jpeg) | Keeps the people visible between a curved status line and a small lower dock. | Reveal Maps, Luna, Messages and Settings only when summoned. Keep the centre available for the conversation. |
+| [Dessert](references/augma/11-food-recognition-overlay.jpeg) and [warning](references/augma/05-contextual-food-overlay.jpeg) | A ring identifies the subject and a nearby card explains it. The warning covers the subject. | Show a ring only when registration is reliable. Place text below the subject. If two items overlap, ask which one. |
+| [Messaging](references/augma/07-social-chat-overlay.jpeg) and [audio controls](references/augma/08-spatial-companion-audio.jpeg) | Separate controls from the main subject and allow a short interaction. | While stationary, offer one suggested action and a dismiss control. Keep long replies and editing on a companion screen. |
+| [City](references/augma/10-city-navigation-overlays.jpeg) | Labels are tied to places. | Show one requested landmark. Switch to the [dot trail](#aris-os-glass-navigation) only after the wearer accepts navigation. |
+
+### A conversation with Luna
+
+| Moment | What appears | What the wearer hears if speech is enabled |
+|---|---|---|
+| Summon | Hold to talk. A wing emblem and capture indicator appear. In the wider concept Luna flies in once and settles beside the subject. | A brief acknowledgement or silence, by preference. |
+| Answer | **SUNDIAL** in the small display. The wide preview adds “Its shadow tells local solar time.” | “That’s a sundial. Its shadow tells local solar time.” |
+| Suggest | **Show me how** appears only after the answer. | “Would you like me to point out the scale?” |
+| Follow up | After confirmation, highlight the scale if identified confidently. | “Look where the shadow meets the markings.” |
+| Finish | Cancel, timeout or movement clears the panel. Reduced-motion mode uses a static wing. | Speech stops on cancellation. |
+
+**Assistant architecture.** Route ordinary questions without opening the camera. For “this” or “here”, request only the relevant scene or location permission. Use a short-lived context for follow-ups. Distinguish observed information, retrieved facts and suggestions. Offer sources with detailed answers. Never start navigation, send messages, save a personal memory or share a frame on the strength of a suggestion alone.
+
+Prototype 1 can test a small set of local commands and scripted answers on a monitor. Open-ended conversation needs a separately evaluated model on a companion device or an explicitly enabled network service. Default to local operation, explain when offline answers are limited, and keep speech optional through a paired device until private audio is validated. No always-on recording or background location history is required. This is a design specification, not a working conversational service.
+
+## Choosing the lower display
+
+**First experiment** · Borrow or request a monochrome MicroLED evaluation setup for a short cue. Use a colour Micro-OLED setup as the reference for Luna’s appearance. Keep both outside the wearable during comparison. None of the four complete engines has a verified home inside the unchanged ARIS enclosure.
+
+[![Four image-generation methods, the proposed fibre relay and a single lower virtual cue with dimensions](engineering/prototype-1/display-paths.svg)](engineering/prototype-1/display-paths.svg)
+
+### Four image sources
+
+| Technology and evidence | What creates the image | Fit and decision |
+|---|---|---|
+| [JBD Hummingbird 0.13 inch MicroLED](https://www.jb-display.com/product_des/1.html) | Tiny inorganic emitters. 640 × 480, 4 µm pitch. JBD lists **2.64 × 2.02 mm active area**, 60 mW typical display power and a 0.15 cm³ projector example. | First monochrome test. The active area excludes packaging. Even 150 mm³ versus the 280 mm³ tip is insufficient evidence of fit with the gaze camera and relay. Get drawings, drive format, colour option and power at the required output. |
+| [Kopin 0.26 inch VGA Micro-OLED](https://www.kopin.com/technologies-products/commercially-available-products/microdisplays/oled-vga-26/) | Self-emitting colour pixels on silicon. At 640 × 480 and 8.37 µm per RGB pixel, the calculated grid is **5.36 × 4.02 mm** excluding borders. | Colour reference for the answer card. The grid alone exceeds one dimension of a 5 × 4 mm end face in straight orientation. Test daylight contrast through the actual guide before considering a remote mount. |
+| [OMNIVISION OP03050 LCoS](https://www.ovt.com/products/op03050/) | Liquid crystal on silicon modulates reflected illumination. 1560 × 1200, 3 µm pitch, roughly 4.68 × 3.60 mm pixel grid. Listed panel dimensions **35.62 × 8.30 × 1.99 mm**. | Request the rigid versus flexible outline. The listed assembly cannot lie straight in the tip. A rear mount competes with compute and also needs illumination, polarization optics and a return path. |
+| [ams OSRAM / ST / Dispelix laser scanning](https://ams-osram.com/news/press-releases/ams-osram-vegalas%E2%84%A2-rgb-laser-module-prototype-demonstrates-a-0.7cm%C2%B3-light-engine-for-smart-glasses-that-fits-in-standard-consumer-fashion-frames) | A MEMS mirror sweeps modulated light. Published reference engine **10 × 11 × 6 mm**, 660 mm³. | About 2.36 times the tip volume. The 6 mm minimum side exceeds the 5 mm junction depth. Maintain as a separate research branch with scan-fault protection and independent safety review. |
+
+### What reaches the lower window?
+
+1. **Create the pattern.** Render one monochrome word, a wing or an arrow. A bare display at the temple would not establish virtual focus. Use a bench image source and reduction optics to form a real image at the bundle input. Keep the source and the [camera clearance](#dimensioned-tip-layout) separate.
+2. **Match the image to the fibre.** A 2.6° square at 4.65 mm focal length needs a side of 2 × 4.65 × tan(1.3°) ≈ **0.211 mm**, diagonal 0.298 mm. A 480-pixel MicroLED square spans 1.92 mm at 4 µm pitch, requiring about **9.1× linear reduction**. The OLED square spans 4.02 mm, requiring about **19×**. Check numerical aperture, focus, field corners and throughput. These ratios are not lens prescriptions.
+3. **Account for lost detail.** With [10,000 nominal picture elements](#shaft-and-bend-budget) uniformly distributed across a 0.325 mm circle, that square samples roughly 5,360 cores by area, equivalent by count to **73 × 73**. This is not measured resolving power. A seven-letter label gets roughly ten samples per letter before spacing and optical losses. Test the word and wing separately before showing both. A higher-resolution panel cannot recover detail lost in the bundle.
+4. **Form the virtual image.** The distal lens converts position to angle, a fold feeds the guide and the output HOE redirects the field toward the eye. The [lower display study](#a-virtual-screen-below-the-sightline) targets a **2.91 × 2.94 mm** output footprint on the **4 × 12 × 0.5 mm** tab, centred about 10° down at 20 mm relief. A microdisplay creates a virtual image through optics. This does not establish direct retinal scanning. A scanned engine would require separate coupling analysis.
+5. **Check the complete branch.** At an illustrative 85% conversion efficiency, a 60 mW display alone draws about 71 mW at the battery. That leaves only 29 mW within a 100 mW battery-side source allocation for anything charged to that branch. Rebuild the [power ledger](#intelligent-power-management) with the measured driver and relay losses, avoiding double counting. Panel brightness is not eye brightness.
+
+### What would change our decision?
+
+Use a camera fixture to compare the same wing, arrow and word at the same apparent size and contrast. Measure first without the bundle, then through it, then through the guide. Record readable characters, colour fringing, edge clipping, daylight washout, energy per correct cue and temperature. If detail collapses at the bundle, compare direct relay on the bench before buying a higher-resolution panel. If daylight performance fails, keep the rich interface on the companion screen. Reject a wearable layout that displaces the gaze camera, enters a flex zone or exceeds the mass and thermal budget.
+
+**Status** · No engine has been purchased, integrated or approved for wearer exposure. Use an enclosed bench and artificial eye pending independent assessment. The earlier OS artwork remains unchanged.
 
 [↑ Contents](#contents)
 
