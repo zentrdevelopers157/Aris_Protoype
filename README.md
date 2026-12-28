@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Meet Luna](#luna-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+[Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
@@ -944,7 +944,7 @@ These three AI-generated first-person concept images show the intended experienc
 
 [![ARIS OS Glass library view with Where to, Reading Room selected, Start route and a four-icon dock](engineering/prototype-1/glass-start.png)](engineering/prototype-1/glass-start.png)
 
-Open Maps, Luna, Messages or Settings from the dock. Here, say “Reading Room” or look at the destination and confirm with a deliberate input. A mint outline previews the choice. Looking alone never starts navigation. Start route dismisses the panel and dock. Keep messages private while moving.
+This early mockup predates the [single launcher](#one-launcher-for-every-app). Open Maps from the launcher. Here, say “Reading Room” or look at the destination and confirm with a deliberate input. A mint outline previews the choice. Looking alone never starts navigation. Start route dismisses the panel and dock. Keep messages private while moving.
 
 ### 02 · Indoors, follow the curve
 
@@ -1026,11 +1026,34 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 
 [↑ Contents](#contents)
 
-## Luna in ARIS OS Glass
+## One launcher for every app
 
-**“Luna, what am I looking at?”** A small winged guide floats in from the side. She points to the object, answers aloud if requested, and leaves one short explanation below it. The wearer decides whether to follow the suggestion or return to an unobstructed view.
+**ARIS is the device. Aris is the fairy who travels with you.** Keep the view clear until you ask for a tool or invite her along.
 
-[![First-person concept of Luna hovering beside a sundial with a glass answer card, waveform and an optional Show me how button](engineering/prototype-1/luna-guide.png)](engineering/prototype-1/luna-guide.png)
+[![Aris hovering above an alpine lake with one translucent launcher below the sightline](engineering/prototype-1/aris-glass.png)](engineering/prototype-1/aris-glass.html)
+
+**[Download the interactive preview](https://raw.githubusercontent.com/zentrdevelopers157/Aris_Protoype/main/engineering/prototype-1/aris-glass.html)** · Save the HTML file and open it locally. The bottom strip controls the simulation. Only the scene above it represents the wearer’s view. The preview opens with the widget visible for inspection.
+
+| Goal | Proposed interaction |
+|---|---|
+| Reach a favourite | Summon **Apps**. Tap a shortcut once. Start with Maps, Notes and Camera. Let wearers pin their own three and keep those positions stable. |
+| Find anything else | **All apps** searches every compatible installed app, including tools on a paired device. In the demo, type “cal” and press Enter for Calendar. A missing match leaves the search open. |
+| Skip browsing | “Aris, open Notes” should go straight to Notes. Ask which one only if names collide. Opening Camera never implies permission to take a photo. |
+| Return to the world | Launching replaces the widget. **Clear view** or Escape dismisses both the interface and Aris immediately. |
+
+### Explore together
+
+Choose **Explore** once and let Aris decide where to fly next. She might hover near the trees, pause above the lake and drift back without being asked. Give her quiet moments too. **Call Aris** brings her back for one answer and one optional action. She can choose her own movement. The wearer decides when to listen, start a route or share context.
+
+For a future wearable, keep flight away from faces, the path ahead and active cues. Pause flight during crossings or uncertain tracking. If no clear spot remains, let her fade. With reduced motion, use a stationary companion. Exploring requires no background recording. Identifying a real landmark requires separate permission and reliable scene information.
+
+**What works here** · The offline demo has eight sample app previews, typed search, four randomly selected perches, a scripted reply and dismissal. It requests no device access. Voice launch, installed app discovery, pin editing, live scene awareness and open-ended AI remain design goals. The wide scene illustrates the intended experience. In the [small optical window](#what-reaches-the-lower-window), test one app symbol at a time and a stationary wing when summoned.
+
+## Aris in ARIS OS Glass
+
+**“Aris, what am I looking at?”** A small winged guide floats in from the side. She points to the object, answers aloud if requested, and leaves one short explanation below it. The wearer decides whether to follow the suggestion or return to an unobstructed view.
+
+[![First-person concept of Aris hovering beside a sundial with a glass answer card, waveform and an optional Show me how button](engineering/prototype-1/aris-guide.png)](engineering/prototype-1/aris-guide.png)
 
 *AI-generated experience concept using the supplied fairy and glass references. The scene is illustrative. This wide, full-colour composite exceeds Prototype 1’s field. The shaded glass panel simulates contrast that an additive display cannot guarantee.*
 
@@ -1038,16 +1061,16 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 
 | Supplied scene | What the interface does | ARIS design choice |
 |---|---|---|
-| [Café](references/augma/09-social-companion.jpeg) | Keeps the people visible between a curved status line and a small lower dock. | Reveal Maps, Luna, Messages and Settings only when summoned. Keep the centre available for the conversation. |
+| [Café](references/augma/09-social-companion.jpeg) | Keeps the people visible between a curved status line and a small lower dock. | Reveal one launcher on request. Keep the centre available for the conversation. |
 | [Dessert](references/augma/11-food-recognition-overlay.jpeg) and [warning](references/augma/05-contextual-food-overlay.jpeg) | A ring identifies the subject and a nearby card explains it. The warning covers the subject. | Show a ring only when registration is reliable. Place text below the subject. If two items overlap, ask which one. |
 | [Messaging](references/augma/07-social-chat-overlay.jpeg) and [audio controls](references/augma/08-spatial-companion-audio.jpeg) | Separate controls from the main subject and allow a short interaction. | While stationary, offer one suggested action and a dismiss control. Keep long replies and editing on a companion screen. |
 | [City](references/augma/10-city-navigation-overlays.jpeg) | Labels are tied to places. | Show one requested landmark. Switch to the [dot trail](#aris-os-glass-navigation) only after the wearer accepts navigation. |
 
-### A conversation with Luna
+### A conversation with Aris
 
 | Moment | What appears | What the wearer hears if speech is enabled |
 |---|---|---|
-| Summon | Hold to talk. A wing emblem and capture indicator appear. In the wider concept Luna flies in once and settles beside the subject. | A brief acknowledgement or silence, by preference. |
+| Summon | Hold to talk. A wing emblem and capture indicator appear. In the wider concept Aris flies in once and settles beside the subject. | A brief acknowledgement or silence, by preference. |
 | Answer | **SUNDIAL** in the small display. The wide preview adds “Its shadow tells local solar time.” | “That’s a sundial. Its shadow tells local solar time.” |
 | Suggest | **Show me how** appears only after the answer. | “Would you like me to point out the scale?” |
 | Follow up | After confirmation, highlight the scale if identified confidently. | “Look where the shadow meets the markings.” |
@@ -1059,7 +1082,7 @@ Prototype 1 can test a small set of local commands and scripted answers on a mon
 
 ## Choosing the lower display
 
-**First experiment** · Borrow or request a monochrome MicroLED evaluation setup for a short cue. Use a colour Micro-OLED setup as the reference for Luna’s appearance. Keep both outside the wearable during comparison. None of the four complete engines has a verified home inside the unchanged ARIS enclosure.
+**First experiment** · Borrow or request a monochrome MicroLED evaluation setup for a short cue. Use a colour Micro-OLED setup as the reference for Aris’s appearance. Keep both outside the wearable during comparison. None of the four complete engines has a verified home inside the unchanged ARIS enclosure.
 
 [![Four image-generation methods, the proposed fibre relay and a single lower virtual cue with dimensions](engineering/prototype-1/display-paths.svg)](engineering/prototype-1/display-paths.svg)
 
