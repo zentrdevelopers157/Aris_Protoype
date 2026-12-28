@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Launch film](#look-up-launch-film) · [Projector setup](#projecting-a-private-experience) · [Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+[Look up campaign](#look-up-campaign) · [Launch film](#look-up-launch-film) · [Projector setup](#projecting-a-private-experience) · [Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
@@ -1025,6 +1025,22 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
 
 [↑ Contents](#contents)
+
+## Look up campaign
+
+<p align="center">
+<a href="campaign/look-up/01-wave.png"><img src="campaign/look-up/01-wave.png" width="68%" alt="A woman in blue waves up to a friend above the street"></a>
+</p>
+<p align="center">
+<a href="campaign/look-up/02-stars.png"><img src="campaign/look-up/02-stars.png" width="48%" alt="A child looks up at the stars over the mountains"></a>
+<a href="campaign/look-up/03-jaipur.png"><img src="campaign/look-up/03-jaipur.png" width="48%" alt="A traveller discovers Jaipur through a shaded archway"></a>
+</p>
+<p align="center">
+<a href="campaign/look-up/04-reunion.png"><img src="campaign/look-up/04-reunion.png" width="48%" alt="Two friends embrace on a railway platform"></a>
+<a href="campaign/look-up/05-monsoon.png"><img src="campaign/look-up/05-monsoon.png" width="48%" alt="A couple dance in the monsoon rain"></a>
+</p>
+
+*Five AI-generated campaign images. Select any poster to open the full-resolution PNG.*
 
 ## Look up launch film
 
