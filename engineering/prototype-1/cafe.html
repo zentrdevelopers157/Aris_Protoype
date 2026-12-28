@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS Glass | Meeting Mira</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1024px;background:#121b1d;color:#fff;font:17px/1.4 system-ui}header,footer{padding:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small,b{color:#acffdf;letter-spacing:2px;font-size:13px}main{aspect-ratio:2;position:relative;background:url(cafe.png) center top/100% 300%;overflow:hidden}aside{overflow-wrap:anywhere;overflow:auto;max-height:90%;position:absolute;left:5%;top:29%;max-height:69%;border:1px solid #ffffff66;background:linear-gradient(130deg,#14312fe6,#231f21cb);box-shadow:0 5px 30px #0002;backdrop-filter:blur(14px);border-radius:22px;padding:16px 20px;max-width:36%}p{margin:5px 0 10px}button,input{font:inherit;color:white;border:1px solid #ffffff55;background:#ffffff12;border-radius:20px;padding:8px 14px;cursor:pointer}input{width:100%;margin-bottom:7px;cursor:text}button:hover,button[aria-pressed=true],aside button:first-of-type{background:#adffe2;color:#103834}aside button{font-size:15px;margin:3px 5px 2px 0}footer{justify-content:center}#caption{top:auto;bottom:6%;left:50%;transform:translateX(-50%);max-width:94%;width:max-content}#caption p{margin:0}i{position:absolute;left:52%;bottom:9%;width:28px;height:10px;box-shadow:0 0 12px #95ffdc;border:3px solid #ceffe9;border-radius:50%}section{padding:0 18px 20px;color:#c4d4d4;font-size:14px}main+main{border-top:5px solid #121b1d}
+@media(max-width:760px){main{aspect-ratio:1;background-size:auto 300%}aside{top:auto;max-height:90%;bottom:5%;max-width:90%;padding:10px 14px}#caption{width:90%}i{bottom:6%}aside:has(+i){top:5%;bottom:auto}header,footer{padding:10px;gap:5px}button{font-size:14px}}
+</style>
+<header><b>ARIS &nbsp; / &nbsp; GLASS</b>Meeting Mira · Offline preview</header>
+<main aria-live="polite"></main>
+<footer><button>1 · Chat</button><button>2 · Find café</button><button>3 · At the table</button><button>Clear view</button><button>Large text</button></footer>
+<section>Try each scene. The controls below the picture belong to the demo. Escape clears the view. All dialogue is scripted and nothing is sent or recorded.</section>
+<script>
+const view=document.querySelector('main'), keys=[...document.querySelectorAll('footer button')]
+function clear(){view.replaceChildren()}
+function card(label,line,actions={},caption=false){
+ clear()
+ const a=document.createElement('aside')
+ if(caption)a.id='caption'
+ if(label){const b=document.createElement('small');b.textContent=label;a.append(b)}
+ if(line){const p=document.createElement('p');p.textContent=line;a.append(p)}
+ for(const [title,fn] of Object.entries(actions)){const btn=document.createElement('button');btn.textContent=title;btn.onclick=fn;a.append(btn)}
+ view.append(a)
+ return a
+}
+function chat(){card('MIRA','I’m at the café with the green door. Coffee? ☕',{'Reply':draft,'Later':clear})}
+function draft(){
+ const field=document.createElement('input')
+ field.value='On my way!';field.setAttribute('aria-label','Reply to Mira');field.maxLength=64
+ const a=card('TO MIRA','',{'Send in demo':()=>{if(field.value.trim())card('DEMO REPLY',field.value,{'Find café':()=>scene(1),'Close':clear})},'Cancel':chat})
+ a.insertBefore(field,a.querySelector('button'));field.focus()
+}
+function place(){
+ card('COURTYARD CAFÉ','Green door under the striped awning.',{'I’m here':()=>scene(2),'Hide':clear})
+ view.append(document.createElement('i'))
+}
+function scene(n){
+ clear();view.style.backgroundPosition='center '+n*50+'%'
+ keys.slice(0,3).forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
+ keys[5].hidden=n!==2;keys[5].setAttribute('aria-pressed','false')
+ if(n===0)card('','',{'New message':chat})
+ if(n===1)place()
+}
+const cap=document.createElement('button');cap.textContent='Captions';keys.push(cap);document.querySelector('footer').append(cap)
+keys.slice(0,3).forEach((b,k)=>b.onclick=()=>scene(k))
+keys[3].onclick=()=>{clear();cap.setAttribute('aria-pressed','false')}
+keys[4].onclick=()=>{const on=keys[4].getAttribute('aria-pressed')!=='true';keys[4].setAttribute('aria-pressed',on);view.style.fontSize=on?'1.25em':''}
+cap.onclick=()=>{if(view.firstChild)return keys[3].click();cap.setAttribute('aria-pressed','true');card('','“I saved you the seat by the window.”',{},true)}
+document.onkeydown=e=>{if(e.key==='Escape')keys[3].click()}
+scene(0)
+</script></html>

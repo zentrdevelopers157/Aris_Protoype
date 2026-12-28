@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+[Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
@@ -1025,6 +1025,23 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
 
 [↑ Contents](#contents)
+
+## Meeting a friend in a new city
+
+**What would a local friend tell you at this moment?** Mira mentions a green door. Aris helps you recognise that door. When you sit down together, the guide steps aside.
+
+[![Three views of a walk to meet Mira. A private reply, a single entrance marker and a clear view across the café table.](engineering/prototype-1/meeting-mira.jpg)](engineering/prototype-1/meeting-mira.jpg)
+
+**Try it offline** · Open [cafe.html](engineering/prototype-1/cafe.html) with [cafe.png](engineering/prototype-1/cafe.png) in the same folder. Select New message → Reply → Send in demo → Find café → I’m here. Try Captions, Large text and Escape. This scripted browser study uses generated scenes. It sends nothing and uses no microphone, location or camera. The wide field and dark backing are illustrative. The current small optical concept could test a single cue, with longer replies on a paired screen.
+
+| Moment | Show first | Leave available on request |
+|---|---|---|
+| A friend writes | A discreet message indicator. Reveal the sender and message when opened. | Edit a reply before confirming. In the future, offer voice input or a reaction while stopped. |
+| Exploring the neighbourhood | One recognisable detail such as the striped awning. Mark the entrance only when its position is reliable. | Ask Aris about the building, nearby food or the next turn. If unsure, say so and withdraw the marker. |
+| Talking face to face | Leave faces clear. Pause Aris’s flight and queue routine alerts. | Keep requested captions or translation visible. Let the wearer control size and timing. |
+| Asking about a dish | Identify the selected item beside the plate. | Offer a menu source or ask for clarification. A photo alone cannot verify ingredients. |
+
+**How to evaluate comfort.** Compare this version with several simultaneous labels in a seated simulation. Alternate which version people see first. Invite people with different reading speeds, languages, hearing, vision and familiarity with AR. Ask them to find the entrance, defer a message and recall what a friend said. Record wrong choices, missed conversation details, how quickly they can clear the view and what felt distracting. Try larger text, captions and quiet mode separately. One cue is a starting hypothesis. Keep individual results visible before choosing defaults.
 
 ## One launcher for every app
 
