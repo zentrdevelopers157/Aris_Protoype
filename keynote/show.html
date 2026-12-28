@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS — Look up</title>
+<style>
+*{box-sizing:border-box}body{background:#050607;color:white;font:18px Arial,sans-serif;margin:0}main{display:grid;place-items:center;height:92svh;text-align:center}h1{font-size:10vw;letter-spacing:-.055em;font-weight:500;margin:0}p{font-size:2.5vw;color:#acffe2;margin:1em}img{max-width:100%;max-height:83svh;display:block;margin:auto}iframe{display:block;border:none;width:1024px;height:512px;transform-origin:top left}small{display:block;color:#b2c2cc;font-size:clamp(12px,1.4vw,28px);margin-top:1vh}footer{display:flex;justify-content:center;align-items:center;gap:1vw;height:8svh;font-size:clamp(12px,1.1vw,19px);color:#afbfca}button{color:inherit;background:none;border:0;cursor:pointer;padding:.6em;font:inherit}button:hover{color:white}aside{background:#101820;position:fixed;right:0;top:0;width:min(540px,100%);height:90svh;padding:2em;line-height:1.5;overflow:auto;white-space:pre-wrap;box-shadow:-10px 0 32px #0008}em{color:#a7fadb}body:fullscreen footer{opacity:0}body:fullscreen footer:hover{opacity:1}body:fullscreen main{height:100svh}body:fullscreen footer{position:fixed;bottom:0;width:100%}
+</style>
+<body>
+<main></main>
+<footer><button id="prev">← Back</button><span></span><button id="next">Next →</button><button id="notes">Notes</button><button id="full">Full screen</button></footer>
+<aside hidden></aside>
+<script>
+const data=/*DATA*/
+const $=s=>document.querySelector(s),screenArea=$('main'),notes=$('aside')
+const frame=document.createElement('iframe')
+frame.title='Live Glass OS browser simulation'
+const box=document.createElement('div')
+box.style.overflow='hidden';box.append(frame)
+function size(){
+ const scale=Math.min(innerWidth/1024,innerHeight*.83/512)
+ box.style.width=1024*scale+'px';box.style.height=512*scale+'px'
+ frame.style.transform='scale('+scale+')'
+}
+window.onresize=size
+let pos=0
+function title(h,t){screenArea.innerHTML='<div><h1>'+h+'</h1><p>'+t+'</p></div>'}
+function picture(src,label){screenArea.innerHTML='<div><img alt="'+label+'"><small>'+label+'</small></div>';$('img').src=src}
+function go(n){
+ pos=Math.max(0,Math.min(10,n))
+ screenArea.replaceChildren()
+ notes.innerHTML=data.script[pos].replace(/\*([^*]+)\*/g,'<em>$1</em>');notes.scrollTop=0
+ $('footer span').textContent=(pos+1)+' / 11'
+ if(pos===0)title('Look up','ARIS &nbsp; / &nbsp; Glass OS concept preview')
+ if(pos===2)picture(data.wear,'ARIS wearable concept')
+ if(pos===7)picture(data.guide,'Aris at the sundial / AI companion concept')
+ if(pos===8)title('Door','The first optical bench test')
+ if(pos===9)title('Does it work<br>for aliens?','')
+ if(pos===10)title('A R I S','Look up')
+ if([1,3,4,5,6].includes(pos)){
+  const wrap=document.createElement('div'),label=document.createElement('small')
+  label.textContent=pos===1?'A first visit to the city':'Glass OS browser demo / Simulated scene and data'
+  wrap.append(box,label);size()
+  const init=['','clear();glass(false)','','clear()','chat()','scene(1)','scene(2)'][pos]
+  frame.srcdoc=data.demo.replace('</style>','header,footer,section{display:none!important}</style>')+'<script>'+init+';document.addEventListener("keydown",parent.key)</scr'+'ipt>'
+  screenArea.append(wrap)
+ }
+}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.body.requestFullscreen()}
+function key(e){
+ if(e.target.tagName==='INPUT')return
+ const k=e.key.toLowerCase()
+ if(k==='arrowright'||k==='pagedown')go(pos+1)
+ if(k==='arrowleft'||k==='pageup')go(pos-1)
+ if(k==='home')go(0)
+ if(k==='n')notes.hidden=!notes.hidden
+ if(k==='f')full()
+ if(frame.isConnected&&['c','x'].includes(k))frame.contentDocument.querySelector(k==='x'?'footer button:nth-child(4)':'footer button:nth-child(6):not([hidden])')?.click()
+}
+document.onkeydown=key
+$('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1)
+$('#notes').onclick=()=>notes.hidden=!notes.hidden;$('#full').onclick=full
+go(0)
+</script></body></html>

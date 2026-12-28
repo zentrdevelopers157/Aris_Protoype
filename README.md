@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+[Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
@@ -1025,6 +1025,138 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
 
 [↑ Contents](#contents)
+
+## ARIS launch keynote
+
+**Look up** is a six-minute concept reveal for ARIS and Glass OS. The presenter runs the browser prototype live. The wearable remains a research design.
+
+![Stage concept with the single-ear ARIS design behind the presenter](keynote/stage.png)
+
+*AI-generated staging study with a fictional presenter. The screen shows the Revision C design concept.*
+
+[Download the offline show](https://raw.githubusercontent.com/zentrdevelopers157/Aris_Protoype/main/keynote/ARIS.html) and open the saved HTML file in a browser. Use the arrow keys to move through the show, F for full screen and N for rehearsal notes. Notes appear on the same screen, so close them before projecting. Press Home to restart. The café controls work during the show. Each advance restores the next planned scene.
+
+### The live demonstration
+
+![The audience sees a message, a café entrance and a conversation through Glass OS](engineering/prototype-1/glass-everyday.jpg)
+
+**Stage setup.** Start with a phone in your pocket and one coffee cup on a small table. Use a dark backdrop and a single warm light. Keep a copy of the [three demo views](engineering/prototype-1/glass-everyday.jpg) open in a second tab. If the controls fail, show that image and describe the remaining steps as a walkthrough. The timings allow for audience replies and pauses.
+
+### Full performance script
+
+#### 00:00 / Look up
+
+*Begin in silence. Take out the phone, glance at it and put it away.*
+
+Good morning. Could somebody tell me what time it is? Thank you. I just checked mine too. I saw a message from my brother, a photograph of his lunch and a reminder to pay my electricity bill.
+
+I have absolutely no idea what time it is.
+
+*Look at the phone again. Wait for the laugh.*
+
+We built a remarkable machine. I can hold it in one hand and talk to somebody on the other side of the planet. Sometimes I wish it were a little easier to talk to the person sitting across the table.
+
+#### 00:45 / The green door
+
+*Show the street. Ask the room to imagine arriving here for the first time.*
+
+A friend has invited you for coffee. You’ve never been down this street. You can see the arch, the flowers, somebody’s scooter. Your friend knows this place. When you call her, what does she say?
+
+She says, “See the striped awning? Green door. I’m inside.”
+
+That’s a wonderful interface. Six seconds, in words you understand, using things you can already see. Could we build a computer with that kind of judgment?
+
+#### 01:20 / Meet ARIS
+
+*Reveal the side and rear views. Let the audience study the silhouette.*
+
+This is ARIS. We’re designing a computer that sits around one ear. A band curves around the back of your head. A slender arm reaches forward, just below one eye. Our goal is to put a small piece of information where it helps while leaving your face open.
+
+This is a design rendering. We haven’t built the wearable yet. What I can run for you today is the interface. We call it Glass OS.
+
+#### 01:55 / Glass OS
+
+*Point to the clock. Open Weather, close it, then open Apps. Advance to restore the street.*
+
+There’s the time. This time I’m going to remember it.
+
+That clock is running on this computer. We’ve given ourselves lovely weather and eighty-six percent battery for the demo. If you’re wondering how we achieved that battery life, I typed eighty-six.
+
+*Pause. Point to the four shortcuts.*
+
+Maps. Chat. Aris. And one place for the rest of your apps. Watch the middle of the picture. You can still see where you’re going.
+
+#### 02:35 / Coffee with Mira
+
+*Read the message. Select Reply, edit the draft to “Save me a seat!” and choose Send in demo.*
+
+Mira’s at the café. There’s her invitation. I’ll answer while I’m standing here. I can change the words, cancel or confirm. This is a local rehearsal. Nobody gets a message.
+
+I was going to say “I’m five minutes away.” My friends have requested that we remove that feature.
+
+*Choose Find café. Give the audience a moment to spot the door.*
+
+#### 03:05 / Which door?
+
+*Ask the audience to point to the entrance. After describing the ring, select Aris to replace it with the scripted hint.*
+
+There it is. Aris gives me the same clue a friend would. Look at the ring on the green door. We placed it by hand in this scene. A wearable would have to work out exactly where that door is and keep the ring there as I move.
+
+If it loses track, I want that ring to disappear. I’d much rather ask for directions than confidently walk into somebody’s kitchen.
+
+#### 03:40 / The best seat
+
+*Show Mira. Press C to toggle the sample caption on and off. Press X to clear the view, then leave the room quiet for four seconds.*
+
+Mira saved me the seat by the window. If I want captions, I can keep them. And when I want everything out of the way, I can do this.
+
+*Pick up the cup and look at the audience.*
+
+We’ve spent this whole morning getting here. I’d hate to miss the conversation.
+
+#### 04:10 / Meet the guide
+
+*Show the sundial illustration. Read the two voices yourself.*
+
+Now imagine you’ve finished coffee and you’re exploring. You see this beautiful object and ask, “Aris, what is that?”
+
+“That’s a sundial. Its shadow tells local solar time. Want me to show you how to read it?”
+
+That little winged guide is Aris. We want her to explore with you when invited. You decide when she can look at a scene or use your location. The conversation you just heard was scripted. The question we’re working on is how to give her enough context to help without collecting your whole day.
+
+#### 04:50 / The first test
+
+*Return to the word “Door”. Hold one finger up.*
+
+You’ve seen a wide view on a very large screen. Our first hardware test is much smaller. Can we make one cue readable and keep it in place as the viewing position changes? We’ll start with a camera on an optical bench. Before anyone wears a powered display, we need an independent safety review.
+
+We also need to ask people what they missed while reading that cue. If they found the door and missed their friend waving, we have more work to do.
+
+#### 05:25 / A question from space
+
+*Glance towards the back row as though taking a question.*
+
+Does it work for aliens?
+
+*Consider this seriously.*
+
+We’ve heard from a gentleman with three eyes and no ears. He loves the software. He has some strong opinions about the industrial design.
+
+*Pause for laughter. Put the clicker down after advancing.*
+
+#### 05:45 / Look up
+
+*Bring the room lights up slowly.*
+
+When you leave here, try giving somebody directions the way a friend would. Notice how little you need to say. That’s the standard we’re setting for ARIS.
+
+And if you’re looking for coffee, it’s the green door.
+
+Thank you.
+
+### Rehearsal and evidence
+
+The [Glass OS simulation](engineering/prototype-1/cafe.html) supplies the clickable scenes. The [wearable rendering](references/aris/worn-c.png) and [guide illustration](engineering/prototype-1/aris-guide.png) show design intent. The [optical study](#what-reaches-the-lower-window) explains why the wide view remains aspirational. The show runs without a network connection and includes no live messaging, location tracking or AI service. Rebuild the standalone file with `node keynote/build.cjs` from the repository root after editing the script or preview.
 
 ## Meeting a friend in a new city
 
