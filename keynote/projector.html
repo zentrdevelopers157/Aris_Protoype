@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>ARIS projector • F fullscreen / Space play / B black</title>
+<style>html,body{background:black;margin:0;overflow:hidden}video{width:100vw;height:100vh;object-fit:contain;visibility:hidden}body:fullscreen{cursor:none}</style>
+<body><video src="Look-Up.mp4" preload="auto" playsinline disablepictureinpicture></video>
+<script>
+const film=document.querySelector('video')
+function black(){
+ film.style.visibility='hidden'
+ film.pause()
+}
+film.onended=film.onerror=black
+document.onvisibilitychange=()=>{if(document.hidden)black()}
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)black()}
+document.onkeydown=async e=>{
+ if(e.repeat)return
+ switch(e.key.toLowerCase()){
+ case 'b':case 'escape':black();break
+ case 'f':if(!document.fullscreenElement)await document.body.requestFullscreen();break
+ case ' ':
+ e.preventDefault()
+ if(!film.paused){black();return}
+ try{
+ film.currentTime=0
+ await film.play()
+ if(!film.paused)film.style.visibility='visible'
+ }catch{black()}
+ }
+}
+</script></body></html>

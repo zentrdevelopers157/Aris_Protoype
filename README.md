@@ -10,7 +10,7 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
-[Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
+[Launch film](#look-up-launch-film) · [Projector setup](#projecting-a-private-experience) · [Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
 
@@ -1025,6 +1025,44 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
 
 [↑ Contents](#contents)
+
+## Look up launch film
+
+[![Aris flies toward the café entrance in the Glass OS concept film](keynote/flight.jpg)](keynote/Look-Up.mp4)
+
+**[Watch or download the film](https://raw.githubusercontent.com/zentrdevelopers157/Aris_Protoype/main/keynote/Look-Up.mp4)** · 28 seconds, 1920 × 1080, 24 fps, H.264 with stereo AAC. Play it before the opening line of the [keynote](#aris-launch-keynote). Allow a moment of darkness before taking out the phone.
+
+| Film time | Audience view |
+|---|---|
+| 00–07 s | Light moves across the ear loop and reveals the slender arm and curved band. |
+| 07–14 s | Glass OS appears over the street. Mira’s fictional invitation gives the viewer a landmark. |
+| 14–20 s | Aris flies across the entrance. The ring marks the green door. |
+| 20–24 s | The overlays fade away as the wearer meets Mira. |
+| 24–28 s | The wordmark and “Look up” close the film. |
+
+The film combines the [Revision C rendering](references/aris/worn-c.png), [illustrated wearer scenes](engineering/prototype-1/cafe.png), an animated fairy based on the supplied character art and an original instrumental score. It simulates a wider view than the optical design has demonstrated. The room, messages and navigation are fictional. No image comes from a functioning headset.
+
+### Projecting a private experience
+
+**Use a separate audience feed.** The audience sees a prepared reconstruction of the experience. The wearer’s optical output stays private. This show needs no device pairing, capture camera, personal account or live screen sharing.
+
+```mermaid
+flowchart LR
+  A[Show laptop with approved media] --> B[HDMI or compatible video adapter]
+  B --> C[Venue switcher or projector]
+  C --> D[Audience screen]
+  E[Future personal ARIS] --> F[Wearer only]
+```
+
+1. Download [projector.html](keynote/projector.html) and [Look-Up.mp4](keynote/Look-Up.mp4) into the same folder. Keep those names. Use a clean show computer with notifications off and a black desktop. Close personal apps.
+2. Ask the venue to keep the output black. Connect the laptop to the projector. On Windows press **Win + P** and select **Extend**. Move the player window to the projector screen. Keep your script on the laptop. [Microsoft projection controls](https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-explore-and-navigate-the-windows-desktop)
+3. Open the local player in Chrome, click inside the black page and press **F**. Check sound routing with the venue. Rehearse the full film before admitting guests. Release the venue blackout and press **Space** to play from the beginning. **B** hides and pauses the film. Space restarts it. Playback ends on black.
+4. Black out the venue feed before switching windows or disconnecting. The player controls its own window only. Keep the switcher blackout available if a window closes, focus changes or the cable drops.
+5. For the interactive segment use the [offline keynote](keynote/ARIS.html) with sample data. Keep N off because it displays speaker notes in the projected window. Introduce the demo as a simulation. A useful line is “You’re seeing our demo copy. My private messages stay with me.”
+
+**Future live hardware proposal.** Use a separate demo app with a synthetic scene. Transfer only approved actions such as opening the sample map or clearing the overlay. The stage computer draws the corresponding view. Exclude raw camera images, audio, gaze, real locations and personal notifications. Require deliberate pairing and a visible sharing indicator. Stop sharing and blank the output on cancellation or loss of connection. This protocol remains a design proposal.
+
+**Production files.** The [renderer](keynote/film/render.cjs), [fairy layer](keynote/film/aris.png) and [original score](keynote/film/score.wav) accompany the film. To reproduce the cut, use Node.js with `@napi-rs/canvas`, Segoe UI and FFmpeg with libx264 on PATH. Run `node keynote/film/render.cjs` from the repository root. This overwrites the MP4. The film uses the first 28 seconds of the 36-second score.
 
 ## ARIS launch keynote
 
