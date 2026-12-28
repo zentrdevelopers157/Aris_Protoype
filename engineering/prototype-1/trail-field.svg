@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="950" viewBox="0 0 1260 950">
+<title>ARIS B. Can the 4 by 12 mm tab show the 3 to 8 metre dot trail?</title>
+<desc>Side view of the sight lines and three scaled output windows. With head level, the near dot misses the tab. A downward field fits only at a limited head pitch and the curve falls outside the horizontal view.</desc>
+<rect width="1260" height="950" rx="24" fill="#0b1927"/>
+<g font-family="Arial,sans-serif" fill="#eaf6ff">
+<text x="50" y="58" font-size="31" font-weight="bold">ARIS   /   How much of the trail fits?</text>
+<text x="1208" y="56" text-anchor="end" font-size="18">Geometric limits   •   Flat ground</text>
+<path d="M116 126H1156M116 126V326H1166" fill="none" stroke="#7294aa" stroke-width="2"/>
+<path d="M116 126L491 326H1116Z" fill="#185056" opacity=".75"/>
+<path d="M491 326L116 126L1116 326" stroke="#78e4d2" stroke-width="2" fill="none"/>
+<path d="M116 126L1116 296" stroke="#ffc082" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="116" cy="126" r="9" fill="#fff"/>
+<g font-size="20">
+<text x="116" y="109">Eye</text><text x="37" y="235">1.6 m</text>
+<text x="938" y="112">Head level</text>
+<text x="626" y="173" fill="#ffc082">9.69° downward head pitch</text>
+<text x="281" y="279">28.07°</text><text x="934" y="242">11.31°</text>
+<text x="487" y="294" fill="#93fff0" font-size="25">16.76° between centres</text>
+<circle cx="491" cy="326" r="7" fill="#91f9e2"/><text x="491" y="359" text-anchor="middle">3 m</text><circle cx="616" cy="326" r="7" fill="#91f9e2"/><text x="616" y="359" text-anchor="middle">4 m</text><circle cx="741" cy="326" r="7" fill="#91f9e2"/><text x="741" y="359" text-anchor="middle">5 m</text><circle cx="866" cy="326" r="7" fill="#91f9e2"/><text x="866" y="359" text-anchor="middle">6 m</text><circle cx="991" cy="326" r="7" fill="#91f9e2"/><text x="991" y="359" text-anchor="middle">7 m</text><circle cx="1116" cy="326" r="7" fill="#91f9e2"/><text x="1116" y="359" text-anchor="middle">8 m</text>
+</g>
+<path d="M48 390H1212" stroke="#3f5c73"/>
+<text x="50" y="436" font-size="23">01    Same 4 × 12 mm tab   /   Eye-facing view</text>
+<g transform="translate(76 509)">
+<text x="56" y="-26" font-size="19" text-anchor="middle">Original 4°</text>
+<rect width="112" height="336" rx="4" fill="#183448" stroke="#a7c9dd" stroke-width="2"/>
+<rect x="8.4" y="8.4" width="95.2" height="319.2" fill="none" stroke="#abc1d8" stroke-dasharray="4 4"/>
+<rect x="8.4" y="8.4" width="95.2" height="95.2" fill="#63decd" fill-opacity=".33" stroke="#63decd" stroke-width="2"/>
+<path d="M-11 56H123" stroke="#fff" stroke-dasharray="5 4"/>
+<text x="56" y="84" font-size="18" text-anchor="middle">3.4 sq</text>
+</g><g transform="translate(304 509)">
+<text x="56" y="-26" font-size="19" text-anchor="middle">Head level</text>
+<rect width="112" height="336" rx="4" fill="#183448" stroke="#a7c9dd" stroke-width="2"/>
+<rect x="8.4" y="8.4" width="95.2" height="319.2" fill="none" stroke="#abc1d8" stroke-dasharray="4 4"/>
+<rect x="10.89" y="140" width="90.22" height="242.67" fill="#ff9970" fill-opacity=".33" stroke="#ffad82" stroke-width="2"/>
+<path d="M-11 56H123" stroke="#fff" stroke-dasharray="5 4"/>
+<text x="56" y="232" font-size="18" text-anchor="middle">Clipped</text>
+</g><g transform="translate(532 509)">
+<text x="56" y="-26" font-size="19" text-anchor="middle">Tilted 9.69°</text>
+<rect width="112" height="336" rx="4" fill="#183448" stroke="#a7c9dd" stroke-width="2"/>
+<rect x="8.4" y="8.4" width="95.2" height="319.2" fill="none" stroke="#abc1d8" stroke-dasharray="4 4"/>
+<rect x="10.89" y="35.33" width="90.22" height="244.23" fill="#63decd" fill-opacity=".33" stroke="#63decd" stroke-width="2"/>
+<path d="M-11 56H123" stroke="#fff" stroke-dasharray="5 4"/>
+<text x="56" y="163" font-size="18" text-anchor="middle">8.72 tall</text>
+</g>
+<g font-size="18"><text x="54" y="923">Dashed border = 0.30 mm edge allowance. White line = forward axis.</text></g>
+<text x="746" y="436" font-size="23">02    What about a turn?</text>
+<rect x="742" y="469" width="467" height="403" rx="17" fill="#132939"/>
+<g font-size="20">
+<text x="768" y="512" fill="#7ce5ce">At 5 m along the forward axis</text>
+<path d="M882 570H965V648H882Z" fill="#22605f" stroke="#7ce5ce"/>
+<path d="M923 546V660" stroke="#b9ffec" stroke-dasharray="5 4"/>
+<circle cx="1058" cy="609" r="10" fill="#ffb780"/>
+<path d="M923 560H1058V590" stroke="#ffb780" fill="none"/>
+<text x="989" y="550" text-anchor="middle" fill="#ffb780">0.50 m</text>
+<text x="923" y="688" text-anchor="middle">±0.153 m</text>
+<text x="768" y="737">3.5° wide field   /   ±1.75°</text>
+<text x="768" y="777" fill="#ffb780">Turn dot at 5.71° falls outside.</text>
+<text x="768" y="819">Clip the trail at the edge.</text>
+<text x="768" y="846">Use a distinct direction arrow.</text>
+</g></g></svg>

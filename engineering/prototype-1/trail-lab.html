@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARIS • Trail geometry lab</title>
+<style>*{box-sizing:border-box}body{margin:4vw auto;padding:0 20px;max-width:940px;background:#0b1927;color:#eef7ff;font:17px/1.5 system-ui}h1{line-height:1.1}small,output{color:#79e4d0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}article{padding:20px;background:#142c3d;border-radius:18px}input{width:100%;accent-color:#79e4d0}label{display:block;margin:12px 0}button{background:#79e4d0;padding:10px 16px;border:0;border-radius:25px;font:inherit;margin:4px;cursor:pointer}svg{width:100%;height:380px}output{float:right}strong{font-size:21px}</style>
+<small>ARIS   /   PASSIVE GEOMETRY LAB</small><h1>Which dots clear the tab?</h1>
+<p>Fixed 4 × 12 mm tab. Six point targets on flat ground, 3–8 m forward. Only the 5 m dot moves sideways. Positive pitch means head down.</p>
+<section><article><button id="level">Level</button><button id="tilt">Trail fit</button><button id="bend">Turn</button><div id="inputs"></div></article>
+<article><svg viewBox="-6 -4 12 18" aria-label="Projected dots relative to usable tab" role="img"><rect x="-2" y="-2" width="4" height="12" fill="#204355" stroke="white" stroke-width=".04"/><rect x="-1.7" y="-1.7" width="3.4" height="11.4" fill="none" stroke="white" stroke-width=".03" stroke-dasharray=".12 .1"/><g id="marks"></g></svg>
+<strong id="report" aria-live="polite"></strong><p>Mint clears both tests. Orange fails the usable tab or the proposed angular field. Off-chart points are clipped.</p></article></section>
+<p>Dashed border reserves 0.30 mm. The shaded rectangle also subtracts the pupil sample and fit margin. Field limits are ±1.75° horizontal and 0.75°–19.25° down relative to the head. This ideal pinhole projection ignores eye rotation, diffraction, brightness and distortion. No physical validation.</p>
+<script>
+const el=id=>document.getElementById(id),rad=Math.PI/180
+const spec=[['pitch','Head pitch °',0,25,.01,9.69],['height','Eye height m',1.2,2,.01,1.6],['eye','Eye relief mm',15,25,.5,20],['slip','Fit allowance ±mm',0,2,.1,.5],['pupil','Sample width mm',1,4,.5,1],['turn','5 m dot offset m',0,1,.01,0]]
+for(const [id,title,min,max,step,v] of spec)el('inputs').insertAdjacentHTML('beforeend','<label>'+title+'<output id="'+id+'Val"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>')
+function update(){
+const [p,h,e,s,w,t]=spec.map(([id])=>{el(id+'Val').value=el(id).value;return Number(el(id).value)})
+let ok=0,g=w/2+s,c=Math.cos(p*rad),b=Math.sin(p*rad)
+let svg='<rect x="'+(-1.7+g)+'" y="'+(-1.7+g)+'" width="'+Math.max(0,3.4-2*g)+'" height="'+(11.4-2*g)+'" fill="#62cdb7" opacity=".25"/>'
+for(let d=3;d<=8;d++){
+const z=d*c+h*b,x=e*(d===5?t:0)/z,y=e*(h*c-d*b)/z
+const fits=Math.abs(x)+g<=1.7&&y-g>=-1.7&&y+g<=9.7&&Math.abs(x)<=e*Math.tan(1.75*rad)&&y>=e*Math.tan(.75*rad)&&y<=e*Math.tan(19.25*rad)
+ok+=Number(fits)
+svg+='<circle cx="'+x+'" cy="'+y+'" r=".13" fill="'+(fits?'#78ffe1':'#ffab77')+'"/><text x="'+(d%2?-3.5:2.4)+'" y="'+(y+.13)+'" font-size=".47" fill="white">'+d+'m</text>'
+}
+el('marks').innerHTML=svg;el('report').textContent=ok+' / 6 dot centres fit'
+}
+function preset(p,t){for(const [id,,,,,v] of spec)el(id).value=v;el('pitch').value=p;el('turn').value=t;update()}
+el('level').onclick=()=>preset(0,0);el('tilt').onclick=()=>preset(9.69,0);el('bend').onclick=()=>preset(9.69,.5)
+el('inputs').oninput=update;update()
+</script></html>

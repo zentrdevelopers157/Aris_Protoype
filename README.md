@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Can the whole trail fit?](#can-the-whole-trail-fit) · [Optical changes](#optical-changes-inside-the-existing-silhouette) · [Proof plan](#what-would-count-as-proof)
+
 [ARIS OS Glass navigation](#aris-os-glass-navigation) · [Choose a destination](#01--choose-a-destination) · [Indoor route](#02--indoors-follow-the-curve) · [Daylight route](#03--broad-daylight-find-the-entrance)
 
 [Intelligent power management](#intelligent-power-management) · [ARIS OS glass and daylight](#aris-os-glass-and-daylight) · [Performance acceptance test](#performance-acceptance-test)
@@ -970,6 +972,53 @@ A map supplies the route. Camera and motion estimates align it with a local floo
 **Field check.** With an illustrative 1.60 m eye height, dots 3 m and 8 m ahead on level ground lie about 28.1° and 11.3° below horizontal. Their vertical separation is about **16.8°**, before allowing for the bend. Even if all of the proposed 4° field were vertical, the full trail would not fit. Test a single turn symbol in the small display window. Only show a ground ring when its real location falls inside that window. A centred direction arrow must look distinct from a ground anchor.
 
 **Acceptance test.** Compare a phone map, a single arrow and the dot trail in matched monitor previews. Counterbalance order and use different equivalent routes. Record wrong turns, time looking down, missed obstacles, cue visibility in sun and shade, and preference. Inject a tracking dropout. Reject lingering dots, false arrival or extra downward attention. Measure sustained navigation power separately from the short-request battery model.
+
+[↑ Contents](#contents)
+
+## Can the whole trail fit?
+
+**Partial result.** The unchanged 4 × 12 × 0.5 mm tab has room in a simplified projection for a tall, narrow field under favourable alignment. The original 3.4 mm square output does not. Even the taller option misses an ordinary bend and does not cover the entire 3–8 m segment with the head level. The OS illustrations remain unchanged as experience goals.
+
+[![ARIS ground angles, three scaled tab footprints and a turn outside the horizontal field](engineering/prototype-1/trail-field.svg)](engineering/prototype-1/trail-field.svg)
+
+[Download the interactive geometry lab](engineering/prototype-1/trail-lab.html) using the raw download button and open locally. Try **Level**, **Trail fit** and **Turn**. [Reproduce the numerical checks](engineering/prototype-1/trail-field.cjs) with `node engineering/prototype-1/trail-field.cjs`. These tools test ideal geometric clearance only.
+
+### Which field are we widening?
+
+At eye height 1.60 m, the angle down to a point d metres forward is atan(1.60 / d). The 3 m and 8 m dots lie 28.07° and 11.31° below horizontal. Their separation is **16.76° vertically**. That excludes dot radius, head motion and all side-to-side travel. A 16.8° diagonal specification would not establish this coverage.
+
+Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count downward as positive. The physical tab runs from −2 to +10 mm relative to the straight-ahead axis. Leaving a 0.30 mm border gives −1.70 to +9.70 mm. At angle a the projected centre sits at 20 tan(a) mm. Reserve 1 mm on either side for sample and shift.
+
+| Trial | Projected vertical region | Result |
+|---|---|---|
+| Original 4° centred | −1.70 to +1.70 mm, rounded | Single symbol reference |
+| Exact straight trail, head level | +3.00 to +11.67 mm | Misses the lower usable edge by **1.97 mm**. With these assumptions the nearest centre is about 3.68 m away. |
+| Proposed 18.5° vertical × 3.5° horizontal, field centre 10° down | −0.74 to +7.98 mm | Requires about **3.22 × 8.72 mm** of active output within the same tab. Only 0.089 mm horizontal margin per side after borders and allowances. |
+| Same field with ±1 mm slip | Needs 4.22 mm active width | Fails even before edge finishing |
+| Same field with 4 mm pupil sample | Needs 6.22 mm active width | Fails. A 1 mm sample is an unproven optical assumption. |
+
+**Why the angle matters.** The proposed window covers 0.75° to 19.25° down in device coordinates. All six centres fit only between 8.82° and 10.56° of downward head pitch for this level path. The 9.69° midpoint is a test pose, not a posture requirement. The app should shorten the trail when natural movement takes it outside the window. Eye rotation, headset slip and display distortion can reduce coverage further.
+
+**The bend is a separate limit.** A mark 0.5 m to the side at 5 m forward is about 5.71° off axis with the head level. Half of 3.5° is only 1.75°. Even using the full 3.4 mm active width, a centred horizontal field reaches only about 4.01° under the same assumptions. Show only correctly located dots and a distinct turn arrow. Never shift a dot to a false ground position to keep it visible.
+
+### Optical changes inside the existing silhouette
+
+| Route | What would change | Limitation |
+|---|---|---|
+| Taller output HOE | Test a roughly 3.22 × 8.72 mm active pattern biased down the existing carrier. | Physical area alone cannot create more ray directions. Check overlap with input, unwanted reflections and usable pupil. |
+| Shorter focal length | For unity angular transfer and a rectangular image inscribed in the 0.325 mm fibre circle, f ≈ 0.325 / (2 × √(tan²9.25° + tan²1.75°)) = **0.98 mm**. | Replaces the 4.65 mm study for this branch. It uses a narrow strip of the fibre. Verify image sampling and field-dependent blur. |
+| Anamorphic relay or powered grating | Expand the vertical angular scale about tan(9.25°) / tan(2°) ≈ 4.66 times while retaining a narrow horizontal field. | A custom mapping trades beam size, pupil coverage and light collection. Require full-field data. |
+| Angular multiplexing or steering | Evaluate additional angular channels or a moving narrow window. | Steering one window cannot show the entire trail simultaneously. More channels cannot fix rays missing the carrier. |
+| Software fallback | Keep the single marker where geometry permits and a direction cue otherwise. | First usable simulation. No increase in physical field. |
+
+**New bottleneck at the input.** If the full ±9.25° reaches the existing stop and fold before a unity-angle guide, the previous 0.95 mm beam, 1.55 mm air path and ±0.05 mm shift need approximately 0.95 / cos(9.25°) + 2 × (1.55 tan(9.25°) + 0.05) = **1.57 mm** of clear height. This exceeds the 1.20 mm patch and even the 1.50 mm hidden region. Keeping that patch would require an effective air path of about 0.42 mm or less under this model. That path has no confirmed mechanical fit. Expanding angles after entry would require a new coupler prescription. See the [waveguide review](https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2020-0410) and [metasurface study](https://www.nature.com/articles/s41377-025-01761-w) for background on angular coverage, efficiency and colour. Neither validates this geometry.
+
+### What would count as proof?
+
+1. Place a scale aperture mask at the measured tab position in front of a calibrated camera acting as an artificial eye. Use six surveyed ground marks from 3 through 8 m. Compare the unmasked view with the mask at both band positions. Check centre rays before adding any projection.
+2. Sweep pitch, lateral displacement, eye height and relief. Record every missing dot and offset. Repeat with the 5 m point moved 0.5 m sideways. A failed straight or turn case rules out a universal full-trail claim.
+3. Only after the aperture test, ask for measured input-to-output angular maps and test a real guide on an enclosed bench. Check all dots in one frame, edge contrast, ghosts, registration error, viewing region and battery power. Require independent safety assessment before wearer exposure.
+4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
 
 [↑ Contents](#contents)
 
