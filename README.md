@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Can the main loads run together?](#can-the-main-loads-run-together) · [First power experiment](#first-power-experiment)
+
 [ARIS Cove charging pad](#aris-cove) · [Charging architecture](#charging-architecture) · [Battery options](#cell-technologies) · [16-hour model](#how-much-active-use-fits)
 
 [Environmental sensing](#environmental-sensing) · [RGB cameras](#miniature-colour-cameras) · [Depth and ToF](#depth-and-distance) · [Light and motion](#ambient-light-and-motion) · [Sensor tests](#sensor-acceptance-test)
@@ -886,6 +888,39 @@ The theoretical maximum at 10 mW idle is about 44 active minutes new or 31 aged.
 - **Pack qualification** · Verify the cell lot, approved charger, thermistor placement, protection, aging, drop and enclosure tests with a qualified battery lab. Review [IEC 62133-2](https://webstore.iec.ch/en/publication/70017) and applicable market and transport requirements. No certification is claimed.
 - **Pad qualification** · Charge off-head only. Confirm optical inhibit, thermal cutoff, foreign-object response, misalignment, wet surfaces, lift-off, full-charge termination and sensor faults. Measure wall energy, recovered battery energy, cell and shell temperature with both band shapes. Do not bypass protective limits.
 - **Product promise** · Run the recorded daily script on new and aged packs across intended conditions. Report time awake, active minutes, recharge time and residual charge separately. No all-day, charging-speed or commercial readiness claim until these measurements exist.
+
+[↑ Contents](#contents)
+
+## Can the main loads run together?
+
+**First bench question** · Can ARIS recognize a part and show an arrow without the processor, camera and display drawing their highest power together? The 480 mW active target is for the whole device. The earlier 400 mW compute budget covers only one branch.
+
+| Battery-side scenario | Illustrative draw | Margin against 480 mW |
+|---|---:|---:|
+| Compute allowance alone | 400 mW | +80 mW |
+| Compute plus example camera | 541 mW | −61 mW |
+| Compute plus camera and example light source | 918 mW | −438 mW |
+
+**How to read the comparison.** Keep compute at 400 mW on the battery side. For the other rails assume 85% conversion efficiency. Use the [OVM7692 alternate camera](https://www.ovt.com/products/ovm7692/) at approximately 120 mW active and the [TDK source table, page 2](references/optics/TDK-2025-CEATEC.pdf#page=2) at its 320 mW ceiling. The overlap case is 400 + (120 + 320) / 0.85 ≈ 918 mW. This mixes a target, a typical load and an upper specification for candidate hardware. It is a stress scenario, neither a measured draw nor a worst-case system bound. It excludes the scanner, eye camera, bridge, controls and other loads.
+
+```mermaid
+flowchart LR
+    A[Sleep] --> B[Request and capture]
+    B --> C[Recognize part]
+    C --> D{Pose and gaze still valid?}
+    D -->|Yes| E[Brief cue on simulator]
+    D -->|No| F[Clear and reacquire]
+    F --> B
+    E --> G[Clear cue and sleep]
+```
+
+**Energy and current are separate constraints.** At 3.7 V the overlap estimate draws about 248 mA. The [preliminary 170 mAh pack](https://www.fpbattery.com/wp-content/uploads/2024/07/fpbattery-351435-3.7V-170mAh-Lithium-Polymer-Battery-Specification.pdf) lists 170 mA continuous and a separate 10 ms pulse specification. If sustained for 25 minutes total with 10 mW standby for the rest of 16 hours, the example needs about 538 mWh against 503 mWh usable when new. Spacing out tasks may reduce peak current but does not automatically save energy.
+
+### First power experiment
+
+Use an external bench supply and simulated display load off-head. Compare simultaneous operation with capture → inference → brief cue on identical scenes. Keep tracking and independent shutdown active whenever a cue depends on them. If pose confidence drops, clear the cue. Measure the actual primary camera separately from the VGA reference.
+
+Record battery-equivalent peak current and duration, energy per correct cue, standby draw, response time, wrong cues and cell-side, liner and outer-shell temperatures on the fixture. At 100 requests over 16 hours, 10 mW baseline and 403 mWh aged usable energy, the incremental budget is **8.75 J per request** before reserve. Count retries and false wakes. Reject a schedule that saves energy by showing stale cues. Keep pack selection and thermal limits open until measured.
 
 [↑ Contents](#contents)
 
