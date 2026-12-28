@@ -4,14 +4,35 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1024px;background:#121b1d;color:#fff;font:17px/1.4 system-ui}header,footer{padding:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small,b{color:#acffdf;letter-spacing:2px;font-size:13px}main{aspect-ratio:2;position:relative;background:url(cafe.png) center top/100% 300%;overflow:hidden}aside{overflow-wrap:anywhere;overflow:auto;max-height:90%;position:absolute;left:5%;top:29%;max-height:69%;border:1px solid #ffffff66;background:linear-gradient(130deg,#14312fe6,#231f21cb);box-shadow:0 5px 30px #0002;backdrop-filter:blur(14px);border-radius:22px;padding:16px 20px;max-width:36%}p{margin:5px 0 10px}button,input{font:inherit;color:white;border:1px solid #ffffff55;background:#ffffff12;border-radius:20px;padding:8px 14px;cursor:pointer}input{width:100%;margin-bottom:7px;cursor:text}button:hover,button[aria-pressed=true],aside button:first-of-type{background:#adffe2;color:#103834}aside button{font-size:15px;margin:3px 5px 2px 0}footer{justify-content:center}#caption{top:auto;bottom:6%;left:50%;transform:translateX(-50%);max-width:94%;width:max-content}#caption p{margin:0}i{position:absolute;left:52%;bottom:9%;width:28px;height:10px;box-shadow:0 0 12px #95ffdc;border:3px solid #ceffe9;border-radius:50%}section{padding:0 18px 20px;color:#c4d4d4;font-size:14px}main+main{border-top:5px solid #121b1d}
 @media(max-width:760px){main{aspect-ratio:1;background-size:auto 300%}aside{top:auto;max-height:90%;bottom:5%;max-width:90%;padding:10px 14px}#caption{width:90%}i{bottom:6%}aside:has(+i){top:5%;bottom:auto}header,footer{padding:10px;gap:5px}button{font-size:14px}}
+article{position:relative;isolation:isolate}
+#hud svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#hud .arc{position:absolute;top:0;width:100%;height:10%;pointer-events:none}
+#hud>button,time,#power,nav{position:absolute;top:4%;display:flex;gap:7px;align-items:center;border:1px solid #ffffff85;border-radius:40px;background:linear-gradient(150deg,#325250a8,#201d27ad);backdrop-filter:blur(18px);box-shadow:inset 0 1px 4px #ffffff38,0 3px 14px #0002;padding:6px 14px;font-weight:550;text-shadow:0 1px 4px #000}
+#weather{left:4%}#power{right:4%;font-size:14px}time,nav{left:50%;transform:translateX(-50%)}time{top:3%;font-size:19px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+nav{top:auto;bottom:3%;padding:4px 8px;gap:1px}nav button{background:none;border:0;display:grid;justify-items:center;gap:3px;font-size:13px;padding:6px;width:64px;border-radius:24px}nav button:hover,#weather:hover{background-color:#17272b;color:white}#hud[hidden]{display:none}
+article:has(#hud:not([hidden])) aside{max-height:54%;top:24%;bottom:auto}
+article:has(#hud:not([hidden])) #caption{top:auto;bottom:20%}
+article:has(#hud:not([hidden])) i{bottom:22%;height:19px;width:19px;background:#14312f88}
+@media(max-width:760px){#hud>button,time,#power{padding:4px 8px;font-size:14px;gap:3px}nav button{width:53px;font-size:12px;padding:3px}#hud svg{width:20px;height:20px}article:has(#hud:not([hidden])) aside{top:19%;max-height:56%}article:has(#hud:not([hidden])) #caption{bottom:23%}article:has(#hud:not([hidden])) i{bottom:24%}}
 </style>
 <header><b>ARIS &nbsp; / &nbsp; GLASS</b>Meeting Mira · Offline preview</header>
-<main aria-live="polite"></main>
+<article><main aria-live="polite"></main>
+<div id="hud">
+<svg class="arc" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path d="M30 14 Q500 54 970 14" fill="none" stroke="white" opacity=".65"/></svg>
+<button id="weather" aria-label="Weather"><svg viewBox="0 0 28 24"><circle cx="10" cy="10" r="5" fill="#ffc65b" stroke="#ffdd8c"/><path stroke="#ffdb72" d="M10 1v2M1 10h2M17 10h2M4 4l1 1m11-1-1 1"/><path fill="#f4fcff" d="M10 21a4 4 0 1 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 1 1 0 7Z"/></svg>23°C</button>
+<time></time>
+<span id="power">86% <svg viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3"/><path d="M25 5v4"/><rect x="4" y="4" width="13" height="6" fill="#acffdf" stroke="none" rx="1"/></svg></span>
+<nav aria-label="Glass apps">
+<button id="maps"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-7 17-2-8Z" fill="#92ffdc" stroke="#b3ffe6"/></svg>Maps</button>
+<button id="messages"><svg viewBox="0 0 24 24"><path d="M3 10q0-7 9-7t9 8q0 8-11 8l-6 2 1-5Q3 14 3 10Z" fill="#ade3ff" stroke="#cef3ff"/><path stroke="#284457" d="M8 11h.1m4 0h.1m4 0h.1"/></svg>Chat</button>
+<button id="guide"><svg viewBox="0 0 24 24"><path fill="#ffe0a0" stroke="#ffefd0" d="M12 2Q13 11 21 12Q13 13 12 22Q11 13 3 12Q11 11 12 2Z"/><path d="M19 2v4m-2-2h4"/></svg>Aris</button>
+<button id="apps"><svg viewBox="0 0 24 24" stroke="#e4cfff"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg>Apps</button>
+</nav></div></article>
 <footer><button>1 · Chat</button><button>2 · Find café</button><button>3 · At the table</button><button>Clear view</button><button>Large text</button></footer>
-<section>Try each scene. The controls below the picture belong to the demo. Escape clears the view. All dialogue is scripted and nothing is sent or recorded.</section>
+<section>Local clock · Sample weather and battery. Try each scene. The controls below the picture belong to the demo. Escape clears the view. All dialogue is scripted and nothing is sent or recorded.</section>
 <script>
 const view=document.querySelector('main'), keys=[...document.querySelectorAll('footer button')]
-function clear(){view.replaceChildren()}
+function clear(){view.replaceChildren();cap.setAttribute('aria-pressed','false')}
 function card(label,line,actions={},caption=false){
  clear()
  const a=document.createElement('aside')
@@ -22,7 +43,7 @@ function card(label,line,actions={},caption=false){
  view.append(a)
  return a
 }
-function chat(){card('MIRA','I’m at the café with the green door. Coffee? ☕',{'Reply':draft,'Later':clear})}
+function chat(){card('MIRA','I’m at the café with the green door. Coffee?',{'Reply':draft,'Later':clear})}
 function draft(){
  const field=document.createElement('input')
  field.value='On my way!';field.setAttribute('aria-label','Reply to Mira');field.maxLength=64
@@ -34,7 +55,7 @@ function place(){
  view.append(document.createElement('i'))
 }
 function scene(n){
- clear();view.style.backgroundPosition='center '+n*50+'%'
+ current=n;glass(true);clear();view.style.backgroundPosition='center '+n*50+'%'
  keys.slice(0,3).forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
  keys[5].hidden=n!==2;keys[5].setAttribute('aria-pressed','false')
  if(n===0)card('','',{'New message':chat})
@@ -42,9 +63,28 @@ function scene(n){
 }
 const cap=document.createElement('button');cap.textContent='Captions';keys.push(cap);document.querySelector('footer').append(cap)
 keys.slice(0,3).forEach((b,k)=>b.onclick=()=>scene(k))
-keys[3].onclick=()=>{clear();cap.setAttribute('aria-pressed','false')}
+keys[3].onclick=()=>{glass(false);clear();cap.setAttribute('aria-pressed','false')}
 keys[4].onclick=()=>{const on=keys[4].getAttribute('aria-pressed')!=='true';keys[4].setAttribute('aria-pressed',on);view.style.fontSize=on?'1.25em':''}
-cap.onclick=()=>{if(view.firstChild)return keys[3].click();cap.setAttribute('aria-pressed','true');card('','“I saved you the seat by the window.”',{},true)}
+cap.onclick=()=>{if(view.querySelector('#caption'))return clear();card('','“I saved you the seat by the window.”',{},true);cap.setAttribute('aria-pressed','true')}
+const hud=document.querySelector('#hud'),toggle=document.createElement('button')
+document.querySelector('footer').append(toggle)
+function glass(on){hud.hidden=!on;toggle.textContent=on?'Hide Glass':'Show Glass'}
+function tick(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
+tick();setInterval(tick,1000)
+toggle.onclick=()=>glass(hud.hidden)
+document.querySelector('#weather').onclick=()=>card('WEATHER · SAMPLE','23°C · Partly cloudy',{'Close':clear})
+document.querySelector('#maps').onclick=()=>scene(1)
+document.querySelector('#messages').onclick=chat
+document.querySelector('#guide').onclick=()=>card('ARIS',['Look for the striped awning.','The café has a green door.','Enjoy your coffee with Mira.'][current],{'Close':clear})
+function appList(){
+ const actions={}
+ for(const title of ['Maps','Chat','Aris','Notes','Camera','Calendar','Music','Settings'])actions[title]=()=>{if(title==='Maps')return scene(1);if(title==='Chat')return chat();if(title==='Aris')return document.querySelector('#guide').click();card(title.toUpperCase(),'App preview',{'Back':appList,'Close':clear})}
+ card('APPS','',{...actions,'Close':clear})
+}
+document.querySelector('#apps').onclick=appList
+let current=0
+glass(true)
 document.onkeydown=e=>{if(e.key==='Escape')keys[3].click()}
 scene(0)
 </script></html>
+

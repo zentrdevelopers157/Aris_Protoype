@@ -1030,7 +1030,20 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 
 **What would a local friend tell you at this moment?** Mira mentions a green door. Aris helps you recognise that door. When you sit down together, the guide steps aside.
 
+### Glass OS in everyday use
+
+[![Glass OS in a street, at the café entrance and across the table. Weather, time and battery stay above Maps, Chat, Aris and Apps.](engineering/prototype-1/glass-everyday.jpg)](engineering/prototype-1/glass-everyday.jpg)
+
+**The clock, weather and apps stay visible together by default.** Weather sits on the left, time in the centre and battery on the right. The lower dock keeps Maps, Chat, Aris and Apps in the same order. Messages open on request. A ring identifies the door. At the table the route disappears, leaving the status row and dock. Hide Glass hides just those controls. Clear view or Escape removes everything.
+
+Open [the interactive preview](engineering/prototype-1/cafe.html) locally with [cafe.png](engineering/prototype-1/cafe.png) beside it. The clock follows your device. The storyboard uses example times. Weather, battery, chat and location are simulated. Apps opens eight sample entries. Browser compositing supplies the frosted background. These AI-generated scenes show the intended wide view. Optical field, daylight contrast and comfort still need hardware tests.
+
+<details>
+<summary>Earlier study with the status row and dock hidden</summary>
+
 [![Three views of a walk to meet Mira. A private reply, a single entrance marker and a clear view across the café table.](engineering/prototype-1/meeting-mira.jpg)](engineering/prototype-1/meeting-mira.jpg)
+
+</details>
 
 **Try it offline** · Open [cafe.html](engineering/prototype-1/cafe.html) with [cafe.png](engineering/prototype-1/cafe.png) in the same folder. Select New message → Reply → Send in demo → Find café → I’m here. Try Captions, Large text and Escape. This scripted browser study uses generated scenes. It sends nothing and uses no microphone, location or camera. The wide field and dark backing are illustrative. The current small optical concept could test a single cue, with longer replies on a paired screen.
 
@@ -1045,7 +1058,7 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 
 ## One launcher for every app
 
-**ARIS is the device. Aris is the fairy who travels with you.** Keep the view clear until you ask for a tool or invite her along.
+**ARIS is the device. Aris is the fairy who travels with you.** In the earlier launcher study, summon the dock on demand. The everyday Glass preview above keeps it visible by default.
 
 [![Aris hovering above an alpine lake with one translucent launcher below the sightline](engineering/prototype-1/aris-glass.png)](engineering/prototype-1/aris-glass.html)
 
