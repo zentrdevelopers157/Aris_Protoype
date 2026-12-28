@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Intelligent power management](#intelligent-power-management) · [ARIS OS glass and daylight](#aris-os-glass-and-daylight) · [Performance acceptance test](#performance-acceptance-test)
+
 [Can the main loads run together?](#can-the-main-loads-run-together) · [First power experiment](#first-power-experiment)
 
 [ARIS Cove charging pad](#aris-cove) · [Charging architecture](#charging-architecture) · [Battery options](#cell-technologies) · [16-hour model](#how-much-active-use-fits)
@@ -921,6 +923,60 @@ flowchart LR
 Use an external bench supply and simulated display load off-head. Compare simultaneous operation with capture → inference → brief cue on identical scenes. Keep tracking and independent shutdown active whenever a cue depends on them. If pose confidence drops, clear the cue. Measure the actual primary camera separately from the VGA reference.
 
 Record battery-equivalent peak current and duration, energy per correct cue, standby draw, response time, wrong cues and cell-side, liner and outer-shell temperatures on the fixture. At 100 requests over 16 hours, 10 mW baseline and 403 mWh aged usable energy, the incremental budget is **8.75 J per request** before reserve. Count retries and false wakes. Reject a schedule that saves energy by showing stale cues. Keep pack selection and thermal limits open until measured.
+
+[↑ Contents](#contents)
+
+## Intelligent power management
+
+**Decision** · Test a 480 mW active average at unchanged task quality. The candidate below totals **441 mW** with 39 mW spare. No hardware result establishes those savings. The [918 mW reference](#can-the-main-loads-run-together) is a three-branch stress estimate. A measured reference running the same task is still needed.
+
+[![Power budget comparison showing a proposed 441 mW average and two scenarios exceeding the 480 mW target](engineering/prototype-1/power-scenarios.svg)](engineering/prototype-1/power-scenarios.svg)
+
+### Where the savings must come from
+
+| Battery-side branch | Earlier estimate | Proposed active average | How to test |
+|---|---:|---:|---|
+| Processor, memory and conversion | 400 mW | 125 mW | Target 25 ms at 170 mW for detection and 75 ms at 110 mW for tracking in each 100 ms interval. Measure both phases. |
+| Scene camera | 141.2 mW | 141.2 mW | Keep the [OVM7692 example](https://www.ovt.com/products/ovm7692/) at 120 mW / 0.85 for comparison. Measure the actual primary camera separately. |
+| Light source alone | 376.5 mW | 100 mW | Replace the [320 mW catalogue ceiling](#03--inside-the-rgb-light-source) with an **85 mW rail target** at 85% conversion. Verify contrast and source current together. No assumption that fewer pixels save power linearly. |
+| Other loads | Omitted | 65 mW | Provisional combined allowance for scanner, display driver, eye camera and bridge, sensors, safety logic, radio standby and other losses. Measure these first. |
+| Transitions | Omitted | 10 mW | Allow 1 mJ of extra energy per 100 ms cycle. Integrate the waveform above the settled phases to avoid double counting. |
+
+Dropping from 918 to 480 requires roughly 48% on paper. Scheduling alone cannot do it. The proposed budget requires both efficient inference and a readable cue at a substantially lower source draw. Each extra 10 mW of battery-side overhead removes 8.5 mW from the permitted source rail at the assumed efficiency.
+
+### A 100 ms control cycle
+
+1. **Capture and classify.** Maintain 10 scene updates/s, 30 gaze samples/s and 100 motion samples/s in both trials. Timestamp them independently. Start from the same detector and input resolution. Reuse preallocated buffers and avoid copying full frames between the ISP and accelerator.
+2. **Track and verify.** While waiting for the next scene frame, update pose and confidence from fresh inputs. Cache the arrow geometry and redraw only changed content. Keep required scan refresh, tracking and independent safety functions running. A cached arrow cannot authorize continued projection after tracking loss.
+3. **Reduce unused work.** Test supported clock scaling, accelerator idle states and RAM retention following [ST power-management guidance](https://www.st.com/content/st_com/en/technical-documents/an6000-how-to-build-the-discrete-power-supply-for-stm32n6-mcus-stmicroelectronics_asset/chunk-002-topic-an6000-powermanagement.html). Reject any state whose wake latency misses a deadline or whose transition energy exceeds its saving. A shorter busy interval alone cannot guarantee 125 mW.
+4. **Return to standby.** Clear the cue after task completion and power down unrequested sensors. Keep physical privacy control independent. Test voice, hand recognition and ToF separately when requested. They cannot be counted as free.
+
+**First measurement that could rule this out.** With 125 mW compute, 141.2 mW camera, 65 mW other loads and 10 mW transitions, the source can take at most **118 mW at its rail**. If the minimum readable daylight cue requires 160 mW, the system reaches 529 mW. If other loads alone reach 110 mW with the 85 mW source, the total reaches 486 mW. Either case misses the target. Change the optics or hardware if needed. Do not count missed or dimmed cues as efficiency gains.
+
+[Open the reproducible calculation](engineering/prototype-1/power-check.cjs) · Run `node engineering/prototype-1/power-check.cjs` from the repository root. Change the assumptions to measured values. The proposed highest settled phase is 476 mW before switching spikes. Average power does not qualify a pack for peak current. At 25 active minutes and 10 mW standby, the model uses about 340 mWh over 16 hours before extra session-start costs.
+
+## ARIS OS glass and daylight
+
+[![ARIS OS settings in warm glass, mint and violet with a simplified daylight navigation cue](engineering/prototype-1/glass-os.svg)](engineering/prototype-1/glass-os.svg)
+
+**Design direction.** The three supplied references suggest warm apricot highlights, mint segmented controls, violet actions and translucent layers with thin light-catching edges. Use that fuller visual language for an opaque settings preview. In the proposed 4° monocular view, keep one meaningful shape and an open centre. No persistent menu, scrolling feed or decorative animation.
+
+| Scene | Cue behaviour | Failure to test |
+|---|---|---|
+| Indoors | A simple outline with a short confirmation mark. Preserve meaning in monochrome. | Distracting glow, reflections and unnecessary redraws |
+| Daylight | Use a thicker arrow or bracket and choose a darker nearby region if the cue still points unambiguously to its target. | Bright sky, white paint, glass and patterned backgrounds |
+| Rapid change | Smooth ambient readings and require sustained change before switching styles. Check local scene brightness separately. | Flicker between shade and sun, delayed adaptation |
+| Poor contrast or lost tracking | Clear the visual and offer a deliberate retry or companion preview. Count this as a missed visual task. | A misleading arrow or an unexplained silent failure |
+
+**Colour is not opacity.** An additive guide leaves real background light visible. It cannot draw opaque black or blur the real scene without additional optics. If transmitted background luminance is B and added cue luminance is S, an ideal bright cue has ratio (B + S) / B. With the same S = 30 arbitrary luminance units, B = 10 gives 4:1 while B = 300 gives only 1.1:1. This illustrates washout, not a measured threshold. Ambient lux alone cannot determine local contrast. See the [optical see-through lighting study](https://sreal.ucf.edu/wp-content/uploads/2020/09/sui20a-sub1047-cam-i26-1.pdf). The first single-colour optical experiment cannot reproduce the full palette.
+
+### Performance acceptance test
+
+Use the [paired test sheet](engineering/prototype-1/power-glass-trials.csv) with recorded inputs, a monitor preview and an enclosed optical bench with an artificial eye. Keep all powered optics off the wearer. Start with a metered supply and simulated display load. Repeat the same scene and commands with the reference and candidate. Count wake-ups, retries and abstentions. Measure branch power and whole-device power separately.
+
+- **Power** · Require ≤480 mW active average and a compatible peak-current waveform. Compare energy per correct cue. Measure idle separately and check temperatures on both fixtures.
+- **Performance** · Require no deterioration in correct selections, false cues, missed cues, p95 event-to-cue delay, registration drift, frame drops or recognition of the smallest symbol. Hold scene, exposure, cue duration and viewing position constant. Repeat trials and report variability. An inconclusive difference is not a pass.
+- **Daylight** · Record local background and cue luminance through the guide. Compare arrow direction recognition in matched monitor previews. If daylight fails, report it separately instead of averaging it away with indoor results. Independent optical safety validation is still required.
 
 [↑ Contents](#contents)
 
