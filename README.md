@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
+
 [Can the whole trail fit?](#can-the-whole-trail-fit) · [Optical changes](#optical-changes-inside-the-existing-silhouette) · [Proof plan](#what-would-count-as-proof)
 
 [ARIS OS Glass navigation](#aris-os-glass-navigation) · [Choose a destination](#01--choose-a-destination) · [Indoor route](#02--indoors-follow-the-curve) · [Daylight route](#03--broad-daylight-find-the-entrance)
@@ -1019,6 +1021,57 @@ Use the existing 20 mm eye relief, 1 mm sampled pupil and ±0.5 mm shift. Count 
 2. Sweep pitch, lateral displacement, eye height and relief. Record every missing dot and offset. Repeat with the 5 m point moved 0.5 m sideways. A failed straight or turn case rules out a universal full-trail claim.
 3. Only after the aperture test, ask for measured input-to-output angular maps and test a real guide on an enclosed bench. Check all dots in one frame, edge contrast, ghosts, registration error, viewing region and battery power. Require independent safety assessment before wearer exposure.
 4. Test whether people can follow the route without looking down more or missing obstacles, using matched monitor previews. Clear the trail on tracking loss. No optical or walking tests have been completed.
+
+[↑ Contents](#contents)
+
+## A virtual screen below the sightline
+
+**Yes, we can design the image like a screen.** Draw the whole route as a small map with a turn ring. Form a virtual image centred 10° below the device’s forward axis. The wearer sees the bend even when the actual street turns outside the display. The symbol moves with the head. Reserve ground dots for positions that can be registered to real surfaces.
+
+[![Lower virtual route, scaled output footprint and differences between pupil replication and angular channels](engineering/prototype-1/lower-view.svg)](engineering/prototype-1/lower-view.svg)
+
+### How a screen can appear below forward
+
+1. Render a simple monochrome route in a framebuffer. Use the same six-dot pattern on a monitor first. A miniature emissive display could provide the image at the bench input instead of scanning it point by point.
+2. Relay the pattern to the fibre face or directly to a collimator in the external fixture. The optics map each image point to an angle. The eye sees a virtual image at the optical focus distance. Merely placing a screen 20 mm from the eye would not provide this focus.
+3. Design the guide output for a lower angular centre. **Screen position and focus are separate.** Moving the drawing down in software cannot shift a forward-only 4° optical window to 10° down. A fixed lower window also gives up the original straight-ahead view unless another output channel is provided.
+4. Show the symbol briefly on request and clear it after the turn. Keep it visually distinct from a world anchor. This experiment does not require direct retinal scanning. See [TI’s near-eye optics explanation](https://www.ti.com/lit/an/dlpa051a/dlpa051a.pdf).
+
+**Dimensions for the screen trial.** Test a 2.6° × 2.6° square covering 8.7°–11.3° downward. Its approximate 3.68° diagonal leaves space inside a nominal 4° circular field **if the optical axis is redirected**. At 20 mm relief, with a 1 mm sample and ±0.5 mm fit allowance, the ideal separable angular model needs 2.91 × 2.94 mm of output, spanning 2.06–5.00 mm below the forward axis. The existing tab spans −2 to +10 mm. Keep its 4 × 12 × 0.5 mm exterior. The active pattern moves lower and must be redesigned.
+
+At 4.65 mm focal length the square needs about 0.298 mm diagonal at the fibre. This just fits the earlier 0.305 mm minimum nominal image circle. Lens distortion, tilt, border losses, core sampling and usable contrast still need measurement. At an illustrative 2 m viewing distance the square subtends about 91 mm per side. This is apparent size, not a claim of 2 m optical focus.
+
+### What each optical technique changes
+
+| Approach | What it does | What it means for ARIS |
+|---|---|---|
+| Exit pupil replication | Sends copies of the same angular image to displaced viewing positions. | Can reduce dropout as the pupil moves. Copy spacing and overlap affect uniformity and ghosting. It does not turn a 4° image into a 17° scene. |
+| Two-dimensional pupil expansion | Extends the viewing region horizontally and vertically, often by replication in two directions. | Useful for fit and downward glances. The 4 mm tab width limits lateral coverage. Check energy distribution across every position. |
+| Angular multiplexing | Different channels carry different angular sectors. They can be superimposed in a grating or split between optical paths. | A possible route to a wider simultaneous image if input data, usable exit aperture and guide bandwidth all support it. Check seams, unintended orders, colour, polarization and crosstalk. |
+| Time steering | Moves a narrow field or viewing pupil between positions. | Compare as a fallback. A single static position cannot show all sectors simultaneously. Verify flicker, timing, power and tracking loss. |
+
+**Scale check.** If each independent sector carried at most 4° per axis, a rectangular 16.76° × 5.60° envelope would require at least five vertical by two horizontal tiles before overlap. This ideal grid is an illustration, not a requirement for ten physical gratings. A sparse trail need not fill that rectangle. Replicating the same sector ten times supplies no missing directions.
+
+References include a [near-eye display review](https://www.nature.com/articles/s41377-021-00658-8), a [dual-channel field-splitting study](https://www.sciencedirect.com/science/article/pii/S0141938221000135) and [angular multiplexing for grating uniformity](https://pubmed.ncbi.nlm.nih.gov/40515221/). They demonstrate different mechanisms and objectives. None validates this tab.
+
+### Can the physical dots follow a bend?
+
+[![Four pupil and eye relief cases for the same six ground points](engineering/prototype-1/curve-result.svg)](engineering/prototype-1/curve-result.svg)
+
+The [earlier trail check](#can-the-whole-trail-fit) keeps the sampled ray bundle centred across fit shifts. A second, less restrictive question is whether different directions could enter **different parts of the same pupil**. This changes the clearance test. It does not create those directions.
+
+Use a 1.6 m eye height, 9.69° downward head pitch, zero yaw and points 3–8 m forward in 1 m increments. Right offsets are 0, 0, 0.08, 0.25, 0.55 and 0.80 m. The final point requires about 5.60° right in this pose, outside the old ±1.75° window. The offset tests assume a hypothetical guide already capable of every required angle.
+
+| Projection test | Result | Reading |
+|---|---:|---|
+| Original centred footprint, 20 mm relief | 3 / 6 | Last three directions need more lateral reach. |
+| Offset entry, 4 mm pupil, 20 mm relief | 6 / 6 | Ideal aperture only. Worst required pupil diameter is 3.715 mm. |
+| Offset entry, 3 mm pupil, 20 mm relief | 5 / 6 | The last dot clips. |
+| Offset entry, 4 mm pupil, 22 mm relief | 5 / 6 | The worst requirement rises to 4.083 mm. |
+
+**Reproduce the test.** Run [curve-test.cjs](engineering/prototype-1/curve-test.cjs) with Node. Project each target onto the tab. Allow a 0.30 mm edge and 0.50 mm ray-bundle radius. Clamp the exit centre to the remaining aperture. The residual displacement must fit inside a circular pupil after ±0.50 mm independent shifts on both axes. At the last point the centred exit would lie 1.962 mm right, but the usable exit centre stops at 1.20 mm. Off-centre entry must absorb the difference. This parallel-ray screen ignores pupil tilt, eye rotation, diffraction, power and actual HOE efficiency. The pupil sizes are test inputs.
+
+**Decision.** Start with the lower virtual map on a fixed camera fixture. Compare it with the ground trail using a known calibration grid, a pupil mask, 20 and 22 mm relief and both C1 and C2. Require all six dots to be distinguishable in one frame. Measure full-field contrast, zone seams, duplicate dots, brightness variation and current. Preserve the earlier input-aperture failure as an open issue for wide ground anchors. If any anchor is unreliable, remove it. Never silently present a compressed map as a walkable route. Keep the OS renders unchanged and all powered optics off the wearer pending independent assessment.
 
 [↑ Contents](#contents)
 
