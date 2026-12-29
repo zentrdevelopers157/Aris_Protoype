@@ -1,0 +1,30 @@
+face,label,x_mm,y_mm,width_mm,height_mm,body_or_reservation
+A0,SoC,0.5,0.5,9,9,SG2002
+A0,Clock,4.5,10,5,3,reserved zone
+A0,Core,10,1,5,8,reserved zone
+A0,Rails,15.5,1,5,6,reserved zone
+A0,Caps,10,9.5,6,4,reserved zone
+A0,Caps,16.5,7.5,4,6,reserved zone
+A1,eMMC,11.5,0.5,9,7.5,FORESEE 4 or 8 GB
+A1,Flex,6,1.5,5,5,reserved zone
+A1,Buck,0.5,0.5,5,6,reserved zone
+A1,RX,1,7,5,4,reserved zone
+A1,Cutoff,11,8.5,7,5,reserved zone
+A1,NTC,6.5,7,4,6,reserved zone
+A1,IO,1,11.5,5,2,reserved zone
+A1,IO,18.5,8.5,2,5,reserved zone
+B0,SoC,0.5,0.5,10,10,SG2000
+B0,Buck,11,7.5,5,6,reserved zone
+B0,Rails,11,1,5,6,reserved zone
+B0,NTC,16.5,7,4,6,reserved zone
+B0,Caps,16.5,0.5,4,6,reserved zone
+B1,eMMC,6,0.5,9,7.5,FORESEE 4 or 8 GB
+B1,Flex,9,8.5,5,5,reserved zone
+B1,Clock,5.5,8.5,3,5,reserved zone
+B1,Core,15.5,1,5,8,reserved zone
+B1,RX,1,8,4,5,reserved zone
+B1,Cutoff,0.5,0.5,5,7,reserved zone
+B1,Caps,14.5,9.5,6,4,reserved zone
+junction,Wi-Fi,6,2,5,5,ESP32-C3FH4X
+junction,IO,12,1,2,5,reserved zone
+junction,IO,15,1,2,5,reserved zone

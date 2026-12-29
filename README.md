@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Power, heat and 8 GB storage](#standalone-power-heat-and-storage) · [Wi-Fi placement](#fitting-emmc-and-direct-wi-fi) · [Measurements](#published-power-and-heat-evidence)
+
 [Standalone ARIS](#standalone-aris-without-a-phone) · [16 MB to 1 GB](#integrated-ram-from-16-mb-to-1-gb) · [Board layouts](#two-layouts-for-the-same-shell)
 
 [HDI and Glass OS memory](#hdi-and-glass-os-memory) · [Fabrication options](#four-fabrication-choices) · [Workload budget](#how-much-memory-does-glass-os-need)
@@ -869,6 +871,75 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## Standalone power heat and storage
+
+**Aim for 8 GB of local storage.** Quote the SG2002 first for its smaller body and compare the SG2000 if the working set needs 512 MB. Both layouts below keep the 21 × 14 mm board, 38 × 16 × 4 mm controls cavity, two curved battery targets and original silhouette. They move Wi-Fi to the reverse of the existing ear-junction board. This is a design proposal. No ARIS board has been routed, assembled or measured.
+
+### How much storage should ARIS carry?
+
+ARIS should boot, answer simple commands, show Glass OS, guide a saved walk and keep personal notes when a phone and a network are unavailable. Budget for two system images so an interrupted update can roll back. Avoid automatically saving raw eye, microphone or camera streams.
+
+[![Storage budgets in MiB for 1, 2, 4 and 8 GB with core and daily workload thresholds](engineering/prototype-1/field/capacity.svg)](engineering/prototype-1/field/capacity.svg)
+
+| Local content, MiB | Core build | Daily build | How to validate |
+|---|---:|---:|---|
+| Recovery and boot | 128 | 256 | Cold boot and interrupted update |
+| Glass OS, A and B slots together | 768 | 1,024 | Measure both signed compressed images including drivers |
+| Launcher and applications | 256 | 512 | Install the actual supported applications |
+| Vision, voice and language assets | 512 | 896 | Load one task model at a time and profile peak RAM |
+| Aris poses, fonts and sounds | 256 | 512 | Check decoded sprite cache and frame time |
+| Offline maps and routes | 512 | 1,536 | Export representative areas with indexes and multiple zoom levels |
+| Private notes and messages | 256 | 512 | Test export, deletion and user-set limits |
+| Temporary files and bounded logs | 128 | 256 | Repeat update and verify automatic cleanup |
+| **Total** | **2,816** | **5,504** | **Planning allowances, replace with measured file sizes** |
+
+The budget is floor(0.8 × advertised decimal bytes / 1,048,576). The 20% reserve is a project choice for overhead, wear and growth. Recalculate from actual host-visible capacity before partitioning. The daily build needs about **7.21 decimal GB** with this policy. At 8 GB it leaves **599 MiB beyond the reserve**. A 4 GB core build leaves 235 MiB. Neither profile includes desktop applications, large generative models or a personal video library. At a hypothetical 8 Mbit/s, ten minutes of video alone uses about 572 MiB. If those become requirements, evaluate 16 GB or more with fresh package and power checks. Storage cannot substitute for working RAM or prove that navigation tracking works.
+
+| Tier | Example and body | Decision |
+|---|---|---|
+| About 1 GB | [XTX XTSD08GLGEAG](https://xonstorage.z8.web.core.windows.net/pdf/xtx_xtsd04glgeag_xonjuly20_20_link.pdf#page=3), 8 Gbit SD NAND, 8 × 6 mm | Small recovery or demo build. Check actual SD capacity and boot. 8 Gbit is not 8 GB. |
+| 2 GB | [Macronix 2 GB eMMC](https://www.macronix.com/Lists/Datasheet/Attachments/9114/MX52LM02B11%2C%203V%2C%202GB%2C%20v1.6.pdf#page=7), 11 × 10 mm | Larger footprint than the proposed 8 GB option. Its 1,525 MiB policy budget misses the core build. |
+| 4 or 8 GB | [FORESEE subsize eMMC 5.1](https://www.longsys.com/products/embedded-storage/embedded-storage/subsize-emmc.html), 153 balls, **9 × 7.5 × 0.8 mm** for both | Request both quotes. Choose 8 GB if electrical, software, cost and power checks pass. Confirm order codes, ball maps, maximum height, endurance, sleep current and supply before layout. |
+
+### Fitting eMMC and direct Wi-Fi
+
+[![SG2002 and SG2000 front and back, eMMC placements and a proposed radio on the sensor board](engineering/prototype-1/field/placement.svg)](engineering/prototype-1/field/placement.svg)
+
+The 67.5 mm² package replaces the 25 mm² NAND in the [128 MiB experiment](#two-layouts-for-the-same-shell). The extra 42.5 mm² forces a new placement in this study. The scripts check 0.5 mm minimum nominal body gaps and edge margins, using the same datum through both faces. The radio and two I/O rectangles have not been proven electrically or mechanically relocatable.
+
+| Check | [SG2002](https://milkv.io/chips/sg2002) | [SG2000](https://milkv.io/chips/sg2000) |
+|---|---|---|
+| Package and memory | 9 × 9 × 0.9 mm, 256 MB | 10 × 10 × 1.3 mm, 512 MB |
+| Front / back assigned area | 214 / 221.5 mm² | 208 / 226.5 mm² |
+| Move to 19 × 9 mm junction underside | 5 × 5 mm radio | Radio plus two 2 × 5 mm I/O groups |
+| Nominal room within 1.35 mm front height | 0.45 mm | Only 0.05 mm |
+| eMMC integration | [SG2002 boot and shared I/O supply notes](https://stm32world.com/images/3/39/SG2002_Datasheet_V1.0_EN.pdf#page=14) make this conditional. Leave SD0 card disconnected. Validate 1.8 V I/O, power sequencing, boot straps and four-bit operation before buying a PCB. | [Milk-V Duo Module 01](https://milkv.io/duo-module-01) demonstrates SG2000 with eMMC and Wi-Fi. That complete 25 × 25 mm module exceeds the ARIS board. |
+
+**Storage checks.** The 0.8 mm eMMC has 0.25 mm remaining in the 1.05 mm back allowance before tolerance checks. Confirm low-speed ROM boot first and negotiate only modes supported by the host. Test power cuts during updates, suspend current, write bursts, actual storage capacity and the recovery path with no removable card. A shared lead count does not establish a compatible footprint. Keep the coil separate. The PCB stack still uses 0.4 + 1.35 + 0.8 + 1.05 + 0.4 = 4 mm.
+
+**Wireless checks.** Both plans use the external [ESP32-C3FH4X](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf) over SPI with [Espressif's Linux hosted driver](https://github.com/espressif/esp-hosted-linux/blob/master/docs/reference/supported-hardware.md). This gives a direct 2.4 GHz Wi-Fi and BLE candidate without occupying SD0. Port and test the driver on each Linux image. The prior C3 is the same radio, now moved. Do not credit onboard Wi-Fi to either processor. Cellular coverage remains outside the design.
+
+- Test the existing sensor board in a 20 × 10 × 5 mm fixture. The radio sits behind the depth-sensor area. Check solder access, acoustic ports, window clearance, crystal, bypass parts and matching network. Test camera, ToF and microphone noise during transmit. Keep the antenna clear of ferrite, battery metal and the wearer on an air-facing rigid section. **No antenna volume has been demonstrated.** If the RF path or junction temperature fails, reject this layout.
+- Use direct Wi-Fi for network requests, batch transfers with user consent and allow the radio to sleep between them. Test notification delay and reconnect cost. Keep offline tasks available when the radio is off.
+- The [C3 electrical table](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf#page=57) gives 335 mA peak TX for 802.11b at 21 dBm, 276 mA for HT20 MCS7 at 18.5 dBm and 84 mA RX for HT20. At 3.3 V that is 1.106 W, 0.911 W and 0.277 W at the radio rail. These peaks size the supply. Measure average draw separately. Check droop at the far end of the flex during simultaneous eMMC writes and association.
+
+### Published power and heat evidence
+
+[![SG2002 typical chip power versus SG2000 board measurements with different test boundaries and a thermal reference](engineering/prototype-1/field/power.svg)](engineering/prototype-1/field/power.svg)
+
+| Evidence | Power | Limits |
+|---|---|---|
+| [SG2002 preliminary datasheet §2.5](https://stm32world.com/images/3/39/SG2002_Datasheet_V1.0_EN.pdf#page=27) | ~500 mW typical, 1080p encoding plus AI | Chip scenario. ARIS may skip encoding and crop before inference. Test that workload separately. |
+| [ETH-PBL SG2000 custom deck](https://github.com/ETH-PBL/ROS2-on-RISCV-MilkV-Duo-S) | Linux idle 443 mW, ROS 2 start 534 mW, publishing 510 mW at 35–45 Hz, reboot 540 mW with 746 mW peak | Instrumented board at 5 V with a Keysight N6705C, about 1 kHz sampling. Includes board overhead. No ARIS optical load. |
+
+**No matched thermal or efficiency winner.** The SG2002 table reports junction-to-ambient resistance of 20.3 °C/W in still air on a JEDEC 2s2p board. A 0.50 W dissipation gives about 10.15 °C junction rise under that reference condition only. The skin-facing liner, battery and enclosed junction temperatures cannot be inferred from it. No directly comparable SG2000 measurement was verified. Test both with identical materials, workloads and ambient conditions. Keep the spreader on the air side of the compute region and away from the pouch and coil. Avoid assumptions that package size predicts heat.
+
+**Runtime decision.** The pair's modeled 2.464 Wh usable gives a five-hour limit of 492.8 mW for everything. At a 480 mW target, if other rails use 120 mW and overall conversion efficiency is 90%, compute gets 312 mW at its rail. Example only. A sustained 500 mW processor scenario would miss that target. Neither public figure is a measured ARIS battery draw. Reserve low-duty operation for simple cues and turn off the encoder if local inference needs no recording.
+
+**Matched bench test.** Use a current-limited bench supply and inert headform. First compare processor boards with the same input clip, model, frame rate, Linux services and display sink. Then measure the complete system at battery input. Match ambient, signal level and transfer bytes. Log mean and peak draw separately, plus temperature rise above ambient at the package, liner, case, radio region and both cell ends. Repeat at least three times for 30 minutes or until stable, recording any throttling. An OTA run with Wi-Fi off uses a local staged file. Retain raw traces and report frame latency alongside energy. Establish exposure and surface limits with qualified review before any powered wear trial.
+
+[30-case blank test log](engineering/prototype-1/field/bench.csv) · [Placement coordinates](engineering/prototype-1/field/placement.csv) · [Storage profiles](engineering/prototype-1/field/profiles.csv) · [Margins](engineering/prototype-1/field/capacity.csv) · [Rebuild with Node](engineering/prototype-1/field/study.cjs)
 
 ## Standalone ARIS without a phone
 
