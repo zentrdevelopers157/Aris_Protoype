@@ -1,0 +1,30 @@
+face,label,x_mm,y_mm,width_mm,height_mm,body_or_reservation
+A0,SoC,0.5,0.5,9,9,SG2002
+A0,NAND,10,1,5,5,W25N01GV
+A0,Clock,3.5,10.5,5,3,reserved zone
+A0,Buck,15.5,7,5,6,reserved zone
+A0,Cutoff,10,6.5,5,7,reserved zone
+A0,Caps,15.5,0.5,4,6,reserved zone
+A1,WiFi,3,8.5,5,5,ESP32-C3FH4X
+A1,Flex,5,3,5,5,reserved zone
+A1,Core,15,5,5,8,reserved zone
+A1,RX,15,0.5,5,4,reserved zone
+A1,Rails,8.5,8.5,6,5,reserved zone
+A1,NTC,10.5,2,4,6,reserved zone
+A1,Caps,0.5,1,4,6,reserved zone
+A1,IO,0.5,8,2,5,reserved zone
+A1,IO,5,0.5,5,2,reserved zone
+B0,SoC,0.5,0.5,10,10,SG2000
+B0,NAND,15.5,5,5,5,W25N01GV
+B0,Clock,15.5,10.5,5,3,reserved zone
+B0,RX,15.5,0.5,5,4,reserved zone
+B0,Caps,11,7.5,4,6,reserved zone
+B0,Caps,11,1,4,6,reserved zone
+B0,IO,2,11,5,2,reserved zone
+B1,Flex,14.5,8.5,5,5,reserved zone
+B1,Core,0.5,5.5,5,8,reserved zone
+B1,Buck,9.5,1.5,5,6,reserved zone
+B1,Cutoff,6.5,8,7,5,reserved zone
+B1,Rails,15,2,5,6,reserved zone
+B1,NTC,0.5,1,6,4,reserved zone
+B1,IO,7,2.5,2,5,reserved zone

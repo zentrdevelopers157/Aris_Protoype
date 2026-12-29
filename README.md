@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Standalone ARIS](#standalone-aris-without-a-phone) · [16 MB to 1 GB](#integrated-ram-from-16-mb-to-1-gb) · [Board layouts](#two-layouts-for-the-same-shell)
+
 [HDI and Glass OS memory](#hdi-and-glass-os-memory) · [Fabrication options](#four-fabrication-choices) · [Workload budget](#how-much-memory-does-glass-os-need)
 
 [Compact electronics for two curved cells](#compact-electronics-for-two-curved-cells) · [RAM budget](#make-the-memory-fit) · [Power and control](#power-and-control-in-the-remaining-bay)
@@ -867,6 +869,80 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## Standalone ARIS without a phone
+
+**Prototype choice** · Test the **256 MB SG2002** first with local storage, a small Linux image, a dedicated Glass OS interface and direct Wi-Fi. Compare the **512 MB SG2000** on the same workloads before making a custom board. Keep the [N6 design](#hdi-and-glass-os-memory) as the low-memory control. These are mutually exclusive processor options. None has passed wearable power, temperature, camera or display tests.
+
+### What still works if you leave the phone at home?
+
+| Scenario | What runs on ARIS | What can interrupt it |
+|---|---|---|
+| Boot, settings, clock, local notes, app launcher | Boot from local flash, local controls and saved preferences. No companion login at startup. | First setup needs an on-device input method and time source. Verify clock retention. |
+| Aris companion | Local wake button, a small command vocabulary, cached animations, readouts and a dismiss action. | No claim of offline general conversation. Rich question answering can use a consented service over direct Wi-Fi. Keep raw microphone and camera streams local by default. |
+| A walk through a new city | Store a short route and landmarks. Test local camera and IMU tracking against that route. Hide ground dots on tracking loss. | No GNSS receiver, antenna or city-scale localisation has been placed. A route file alone cannot establish position. Rerouting and fresh maps require a validated location source and data. |
+| Messages and live information | Read cached items, draft replies, join Wi-Fi on the device and send after confirmation. | Live messaging and weather need a network and service. No cellular modem or phone tether is assumed. |
+| Independent operation | Physical privacy control, optical shutdown, low battery behaviour and a visible offline state. | Keep shutdown independent of Linux. Disable the optical output on fault. The eye-camera bridge, optical driver and audio output still need physical homes. |
+
+[![Eight processor packages compared to scale on 21 by 14 mm boards](engineering/prototype-1/standalone/chips.svg)](engineering/prototype-1/standalone/chips.svg)
+
+### Integrated RAM from 16 MB to 1 GB
+
+RAM is inside each processor package. Flash storage and the rest of the system are separate. The labels follow supplier units. With a 0.5 mm body margin, a 21 × 14 board gives **20 × 13 mm** in plan. The fraction is body area divided by the full 294 mm² face. It excludes lands and escape routing.
+
+| RAM | Processor and source | Body in mm | One face | ARIS decision |
+|---|---|---|---:|---|
+| 16 MB | [ESP32-S3R16V](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf) | 7 × 7 | 17% | Wi-Fi and BLE built in. Try basic cues and commands with an RTOS. The current MIPI camera path needs a different interface. |
+| 32 MB | [ESP32-P4NRW32X](https://www.espressif.com/products/socs) · [P4 family](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf) | 10 × 10 | 34% | MIPI camera and display candidate for a lean RTOS design. Budget a separate radio. Confirm the X revision. |
+| 64 MB | [Rockchip RV1103](https://www.rock-chips.com/a/cn/product/RV11xilie/2022/0926/1662.html) | 9 × 9 | 28% | Embedded DDR2 and vision processing. Strong size reference, limited space for our Linux workload. |
+| 128 MB | [RV1106G2](https://www.rock-chips.com/uploads/pdf/2022.8.26/191/RV1106%20Brief%20Datasheet.pdf) | 12.3 × 12.3 | 51% | 1 Gbit DDR equals 128 MiB. Only 0.7 mm spare across the allowed width. Verify display output before further work. |
+| **256 MB** | [SG2002](https://milkv.io/chips/sg2002) | **9 × 9 × 0.9** | **28%** | Preferred geometry. QFN, 0.35 mm pitch. Bench-test the display mode and simultaneous capture with the selected sensor. |
+| **512 MB** | [SG2000](https://milkv.io/chips/sg2000) | **10 × 10 × 1.3** | **34%** | More room for vision and maps. Only 0.05 mm left in the proposed 1.35 mm face budget. |
+| 512 MB | [TI AM625SIP](https://www.ti.com/lit/ds/symlink/am625sip.pdf) | 13 × 13 nominal | 57% | Integrated LPDDR4. A 13.1 mm maximum body exceeds the 13 mm screen. |
+| 1 GB | [Octavo OSD32MP157F-1G-EAA](https://octavosystems.com/octavo_products/osd32mp15x/) | 18 × 18 | 110% | Includes PMIC and DDR3L. Its body exceeds the board width by 4 mm. This rejects this part only. |
+
+**Historical comparison.** [The original iPhone had 128 MB](https://www.ifixit.com/Wiki/iPhone_Comparison) and [the iPhone 4 had 512 MB](https://www.ifixit.com/Teardown/iPhone%2B4%2BTeardown/3130). The ARIS decision depends on concurrent camera buffers, software, graphics and model working sets.
+
+### Two layouts for the same shell
+
+[![Front and back placements for a connected 256 MB trial and an offline 512 MB trial](engineering/prototype-1/standalone/plans.svg)](engineering/prototype-1/standalone/plans.svg)
+
+**A · Connected trial.** Allocate 210 mm² front and 208 mm² back. The 5 × 5 mm [ESP32-C3FH4X](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf) radio coprocessor includes its own firmware flash. Prototype an SPI link and separate radio power control. Confirm driver support, antenna clearance, RF matching, crystal, decoupling, simultaneous transmit peaks and performance near the head. The board-area rectangles do not include a certified radio module or an antenna. Move the flex termination to an accessible edge during routing if required.
+
+**B · Offline trial.** Allocate 218 mm² front and 194 mm² back. The solver found this placement without the radio. A time-limited search with the radio was inconclusive. No impossibility claim follows. Do not count development-board Wi-Fi as a processor feature. A supported wired fixture can provision the test data.
+
+**What the calculation checks.** Both layouts retain nominal 0.5 mm separation and board-edge margins. The processor, NAND and optional radio are body sizes. Other rectangles approximate the earlier HDI functions with split capacitor and I/O areas. The rear is viewed through the board. Neither layout proves that the required PMIC, clock, return paths, flex, thermal spreader, shields or antenna fit. The 4 mm cavity still budgets 0.40 + 1.35 + 0.80 + 1.05 + 0.40 mm. Check every mounted height and all tolerances. Keep the 14 mm coil reservation, two 38 × 15 × 5 mm curved cell targets and external shell unchanged. The cells still need supplier validation.
+
+**Storage.** Trial the [Winbond W25N01GV in 5 × 5 TFBGA24](https://winbond.com/export/sites/winbond/product-selection-guide/file/2026-Product-Selection-Guide-Winbond-Code-Storage-Flash-Memory.pdf#page=63) with 1 Gbit or 128 MiB raw. It is a new NAND boot path. Verify the [SG2002 interface](https://stm32world.com/images/3/39/SG2002_Datasheet_V1.0_EN.pdf), ROM boot support on each chip, voltage, ECC, bad-block handling and recovery after an interrupted write. First allowance in MiB is 8 boot/recovery + 2 × 36 system slots + 16 models and sprites + 12 route cache + 20 filesystem overhead and reserve. Measure real compressed images. Long recordings, large maps and desktop applications are outside this budget. Do not borrow the second update slot to make a demo fit.
+
+### Memory and power tests for standalone operation
+
+Use a separate Linux budget from the earlier MCU model. The numbers below are proposed stress tests in MiB, not profiles. Treat the nominal 256 and 512 MB labels as 256 and 512 MiB for this estimate. Substitute detected memory after boot. Count kernel, reserved video buffers and accelerator allocations once. Hold 20% free before accepting a tier.
+
+| Scenario | OS | Cameras | Vision | UI | Audio | Maps | Network | Total | 256 margin | 512 margin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local cues | 36 | 8 | 12 | 8 | 4 | 8 | 0 | 76 | +128.8 | +333.6 |
+| Walk, command and message | 48 | 24 | 48 | 16 | 12 | 24 | 12 | **184** | **+20.8** | +225.6 |
+| Rich scene with larger models | 64 | 48 | 96 | 32 | 24 | 48 | 16 | **328** | −123.2 | **+81.6** |
+
+A 128 MiB part leaves 102.4 MiB after the reserve. It can cover the basic scenario on paper. Consider 512 MB if the actual simultaneous peak exceeds 204.8 MiB on a 256 MiB system. If memory remains free but frames stall, trace DMA, contention, driver latency and thermals first.
+
+| Battery-side average | Continuous runtime at 2.464 Wh usable |
+|---|---:|
+| 480 mW project target | 5 h 08 min |
+| 750 mW scenario | 3 h 17 min |
+| 1 W scenario | 2 h 28 min |
+| 1.5 W scenario | 1 h 39 min |
+
+None of these loads is a measured chip result. Five hours requires at most **492.8 mW for the entire device** on the proposed fresh pair. Measure the display, sensors, processor, regulation and radio together. A 16-hour continuous target would require 154 mW average.
+
+1. Compare [Milk-V Duo 256M and Duo S](https://milkv.io/docs/duo/overview) as development fixtures. Confirm exposed pins and panel drivers. The processor package and the complete development board have very different dimensions. Use a camera fixture and external display sink before considering any on-body optical test.
+2. Boot with no phone, no network and no cloud account. Replay a saved walk, lose tracking deliberately, dismiss the companion and queue a message. Verify recovery, hardware mute and shutdown. Reconnect directly to Wi-Fi and require approval before transmitting queued content.
+3. Run the same 30-minute trace including wake, camera, UI and radio peaks. Log minimum free RAM, dropped frames, p99 frame time, temperature, energy and storage usage. Aim for under 33.33 ms p99 at 30 Hz, under 1% missed frames and zero audio underruns. Verify a full update and rollback. Check independent optical shutdown on a processor hang.
+4. Proceed to PCB routing only after a complete pin map, power-tree sizing, RF plan, battery mass, thermal checks and display link test. Keep the lighter N6 control if the Linux options miss power limits.
+
+[Board coordinates](engineering/prototype-1/standalone/placements.csv) · [Package dimensions](engineering/prototype-1/standalone/chips.csv) · [Memory assumptions](engineering/prototype-1/standalone/workloads.csv) · [Run screen.cjs with Node to check the saved placements and regenerate the visuals](engineering/prototype-1/standalone/screen.cjs)
+
 
 ## HDI and Glass OS memory
 

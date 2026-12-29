@@ -1,0 +1,4 @@
+scenario,OS_MiB,camera_MiB,vision_MiB,UI_MiB,audio_MiB,maps_MiB,network_MiB,total_MiB,margin_256_after_20pct_MiB,margin_512_after_20pct_MiB
+cues,36,8,12,8,4,8,0,76,128.8,333.6
+walking,48,24,48,16,12,24,12,184,20.8,225.6
+rich_scene,64,48,96,32,24,48,16,328,-123.2,81.6
