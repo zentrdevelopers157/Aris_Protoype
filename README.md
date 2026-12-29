@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[HDI and Glass OS memory](#hdi-and-glass-os-memory) · [Fabrication options](#four-fabrication-choices) · [Workload budget](#how-much-memory-does-glass-os-need)
+
 [Compact electronics for two curved cells](#compact-electronics-for-two-curved-cells) · [RAM budget](#make-the-memory-fit) · [Power and control](#power-and-control-in-the-remaining-bay)
 
 [Dual batteries and a slimmer band](#a-slimmer-rear-band-with-two-cells) · [Capacity and weight](#energy-mass-and-the-cost-of-keeping-the-silhouette)
@@ -865,6 +867,69 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## HDI and Glass OS memory
+
+**First prototype to quote** · A 21 × 14 mm two-sided high-density interconnect (HDI) board with a rigid-flex connection to the sensor island. Request STM32N657A0H3QG, its internal 4.2 MB SRAM, **8 MiB octal PSRAM** and **32 MiB serial NOR**. Keep AI chat inference, large maps and long-term media on a paired device or explicitly authorised service. Retain local cues, basic controls and a clear offline state. This revises the [internal-only trial](#compact-electronics-for-two-curved-cells) for richer Glass OS graphics. That trial remains the low-power control.
+
+[![A dimensioned 21 by 14 mm two-sided placement with external PSRAM and a revised thickness budget](engineering/prototype-1/hdi/packing.svg)](engineering/prototype-1/hdi/packing.svg)
+
+### Can the revised board fit?
+
+Keep the two 38 × 15 × 5 mm curved pack requests, the ear-junction sensor board and the independent Ø14 mm coil reservation. The rigid electronics bay remains 38 × 16 × 4 mm. The two new memory bodies consume 48 + 25 = 73 mm² versus the old NOR's 30 mm². Place the RAM beside the N6, change NOR package, and divide the former 4 × 5 I/O area into small groups. This only works for separable parts. Verify every actual connector and passive. The 5 × 5 flex zone must accommodate the transition and return conductors.
+
+| Check | Result | Interpretation |
+|---|---|---|
+| Face A | 198.28 / 294 mm² | Processor, memory, radio, clock, core power, flex and some I/O |
+| Face B | 204.55 / 294 mm² | Regulators, charge receiver, decoupling, cutoff, thermistors and remaining I/O |
+| Stack | 0.40 + 1.35 + 0.80 + 1.05 + 0.40 = 4.00 mm | The old 1.10 mm face target fails with 1.20 mm PSRAM. New allowances reduce wall clearances by 0.10 mm each. Validate maximum installed heights, solder, adhesive, insulation, spreader, PCB bow and part tolerances. |
+| Spacing | ≥0.50 mm between modeled bodies and to edges | Passes rectangle tests only. Unassigned space includes routing and assembly clearances. |
+
+**The design cannot yet be called a complete fit.** The RF antenna and matching clearance, actual flex fan-out, gaze bridge, optical driver and complete optical path remain open. Reject this version if the smaller clearances compromise insulation or pressure relief. No battery, liner or flex space is available as overflow.
+
+### Four fabrication choices
+
+[![HDI microvia escape, flex transition, embedded passives and multi-die SiP sketches](engineering/prototype-1/hdi/methods.svg)](engineering/prototype-1/hdi/methods.svg)
+
+| Choice | ARIS application | Decision and failure test |
+|---|---|---|
+| [HDI](https://www.we-online.com/files/pdf1/design-guide-hdi-cbt-en.pdf#page=7) | Small laser-drilled vias connect adjacent layers under fine-pitch pads. Request filled and capped via-in-pad where needed for the 0.4 mm N6 and 0.3 mm radio. | Quote an eight-layer 2+4+2 rigid region at 0.8 mm finished thickness. Ask for staggered microvias, shop-specific pad rules, impedance coupons and an actual escape route for both chips. The radio may require a finer process. |
+| [Rigid-flex](https://www.allflexinc.com/wp-content/uploads/2025/04/2025-04-All-Flex-Case-Study-Decreasing-Bend-Radius-and-Improving-Reliability-Part-III.pdf) | Continue selected copper layers into a flexible tail to the 19 × 9 mm junction board. This could eliminate connectors. | Prototype a separate flex first. Check the 12, 15 and 53 mm flexible sections on both headforms. Keep components, vias and abrupt stiffener edges away from active bends. Verify bend radius, strain and camera errors over repeated fitting. |
+| [Embedded passives](https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/passive-embedding/1109486) | Integrate selected resistors or capacitors inside a qualified substrate. | Trial only after identifying a specific routing conflict. Compare tolerance, test access, yield and displaced routing area. Keep the independent cutoff and temperature monitoring serviceable. |
+| [System-in-Package](https://amkor.com/jp/wp-content/uploads/2018/02/SiP_TS101.pdf) | Integrate logic and memory dies on a shared substrate. Short connections could free board surface. | Later custom option. Require die availability, known-good-die testing, thermal model, package height, vendor quote and assembly yield. No combined N6 module is assumed. |
+
+Proposed rigid stack from outside inward starts with signal/components, ground, signal, power, ground, signal, ground, signal/components. Let the fabricator select the flex pair, coverlay and dielectric thicknesses. Preserve a continuous reference for camera and memory signals. Keep switching loops short. Place decouplers at supply pins even if that overturns the drawings. Compare a rigid coupon with separate flex against the integrated rigid-flex after the memory bus works.
+
+### Exact memory connections
+
+- **Processor** · [ST's ordering table](https://www.st.com/resource/en/datasheet/stm32n657i0.pdf#page=261) identifies QG as the GP pinout. Specify [STM32N657A0H3QG](https://estore.st.com/en/stm32n657a0h3qg-cpn.html). The [GP and standard 169-ball columns](https://www.st.com/resource/en/datasheet/stm32n657a0.pdf#page=106) differ. The standard version lacks the PO/PP group used here. Confirm the order code and full pin multiplexing before procurement.
+- **Port 1 working memory** · [APS6408L-OBM-BA](https://www.apmemory.com/wp-content/uploads/APS6408L-OBM-BA.pdf), 64 Mbit, 1.8 V, 6 × 8 × 1.2 mm. Use PP0–7 for data, PO0 for select, PO2 for DQS and PO4 for clock. Verify reset, chip-select timing, strobe calibration, cache coherency, DMA visibility and self-refresh wake. Keep interrupt handlers, live camera buffers and latency-sensitive model data internal.
+- **Port 2 boot storage** · [W25Q256JW](https://winbond.com/export/sites/winbond/product-selection-guide/file/2026-Product-Selection-Guide-Winbond-Code-Storage-Flash-Memory.pdf#page=57), 256 Mbit, 1.8 V, 5 × 5 TFBGA24 candidate. PN1 select, PN2–5 data and PN6 clock. Confirm exact suffix and height. Test [ST ROM boot](https://www.st.com/resource/en/user_manual/um3234-how-to-proceed-with-boot-rom-on-stm32n6-mcus-stmicroelectronics.pdf), quad enable, access beyond 16 MiB, power-loss recovery and rollback. Keep the first-stage loader low in flash.
+- **Expansion path** · [AP Memory's 128 Mbit example](https://www.apmemory.com/cn/downloadFiles/0324112221ec577846#page=4) marks the BG package for validation only. Use 16 MiB as a bench comparison if measured external peaks exceed 6.4 MiB. Obtain a production drawing before claiming interchangeability.
+
+[17 proposed GP ball assignments](engineering/prototype-1/hdi/pins.csv) have unique ball IDs. This check excludes resets, supplies and non-memory peripherals. Complete the combined CSI, display, audio, radio, sensor and safety pin map before routing.
+
+### How much memory does Glass OS need?
+
+[![Estimated memory use for clock, route and voice, fairy and chat, and a 720p stress case](engineering/prototype-1/hdi/usage.svg)](engineering/prototype-1/hdi/usage.svg)
+
+**These are simulated allocations.** Hold back 20% of each pool independently. Use 4,200,000 internal bytes for planning and 8,388,608 external bytes. The existing 730,848-byte sensor/cue floor includes double-buffered scene and eye data, one arrow, voice and motion. Add assumed internal firmware, stacks and active tensors of 1.75 MiB for navigation or 2.25 MiB for chat. For idle use 512 KiB plus one cue and motion history. Replace these assumptions with linker, allocator and inference traces.
+
+| Concurrent use | External allocation | Internal remaining after reserve | External remaining after reserve |
+|---|---|---:|---:|
+| Clock and motion | No full-screen buffer | 2,831,264 B | 6,710,886 B |
+| Route, voice, gaze and scene | Two 640 × 480 RGB565 frames, 1 MiB assets and 1 MiB scratch | 794,144 B | 3,384,934 B |
+| Animated Aris, chat, gaze, voice and scene | Two VGA frames, 2 MiB assets and 2 MiB scratch | 269,856 B | 1,287,782 B |
+| Same chat at 1280 × 720 | Larger frame pair with unchanged assets and scratch | 269,856 B | **1,169,818 B short of reserve** |
+
+A 640 × 480 RGB565 pair takes 1,228,800 bytes. Reading one frame 60 times per second alone needs 36.864 MB/s. One full redraw plus one read per frame doubles that to 73.728 MB/s before texture fetches, refresh and inference. At 720p60 the read alone reaches 110.592 MB/s. Test real concurrent bandwidth. Prefer a small sprite atlas, tiled updates and a static background when idle. Additional external RAM cannot fix an internal tensor overflow or missed bus deadlines.
+
+**Persistent storage.** Try 2 MiB for boot/recovery, two 12 MiB firmware and model slots, 4 MiB shared assets and 2 MiB settings and bounded diagnostics. Include signatures, erase alignment and metadata. Keep shared assets compatible with rollback. A 256 × 256 RGBA sprite consumes 256 KiB raw, so 16 such frames fill the entire asset partition before fonts or icons. Store compressed poses or a sprite atlas and decode only the working set. If either signed image exceeds 12 MiB or shared assets exceed 4 MiB, reduce assets or evaluate 64 MiB NOR with a new package and boot check. This tier cannot serve as a desktop, video archive or local large language model host.
+
+**Smoothness test.** Replay navigation, a chat alert, avatar animation, speech and tracking together for 30 minutes. Compare SRAM-only, 8 MiB and, if needed, 16 MiB on a bench. Log worst-case heap and stack, accelerator scratch, DMA delays, frame misses, radio reconnects, temperatures and battery-side energy. Proposed targets are p99 frame time below 16.67 ms at 60 Hz or 33.33 ms at 30 Hz, under 1% missed presentations, no audio underruns or allocation failures and at least 20% spare in each pool. Verify the 480 mW target under the same trace. If deadlines slip, measure transfer stalls and reduce redraws before increasing memory. No smoothness or power result has been measured.
+
+[Placement](engineering/prototype-1/hdi/placement.csv) · [Workload model](engineering/prototype-1/hdi/usage.csv) · [Flash map](engineering/prototype-1/hdi/flash.csv) · Run [usage.cjs](engineering/prototype-1/hdi/usage.cjs) then [layout.cjs](engineering/prototype-1/hdi/layout.cjs) with Node to reproduce the tables and diagrams.
+
 
 ## Compact electronics for two curved cells
 

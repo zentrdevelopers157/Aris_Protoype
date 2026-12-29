@@ -1,0 +1,5 @@
+scenario,sensor_bytes,hot_software_bytes,internal_used,internal_margin_after_reserve,RGB565_frames_bytes,assets_bytes,external_scratch_bytes,external_used,external_margin_after_reserve,display_read_MB_s
+idle_clock,4448,524288,528736,2831264,0,0,0,0,6710886,0
+route_voice,730848,1835008,2565856,794144,1228800,1048576,1048576,3325952,3384934,18.432
+fairy_chat,730848,2359296,3090144,269856,1228800,2097152,2097152,5423104,1287782,36.864
+720p_stress,730848,2359296,3090144,269856,3686400,2097152,2097152,7880704,-1169818,110.592

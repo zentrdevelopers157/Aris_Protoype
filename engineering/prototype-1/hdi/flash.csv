@@ -1,0 +1,6 @@
+partition,MiB
+boot_recovery,2
+A,12
+B,12
+common_assets,4
+settings_logs,2
