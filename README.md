@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Dual batteries and a slimmer band](#a-slimmer-rear-band-with-two-cells) · [Capacity and weight](#energy-mass-and-the-cost-of-keeping-the-silhouette)
+
 [ARIS SOL charge pod](#aris-sol-charge-pod) · [Wireless transfer](#how-power-reaches-aris) · [Solar budget](#sunlight-battery-life-and-operating-cost)
 
 [Ground navigation lab](#keeping-navigation-dots-on-the-ground) · [Depth sensor comparison](#which-depth-sensor-belongs-in-the-junction) · [ARIS at work](#aris-at-work)
@@ -861,6 +863,58 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## A slimmer rear band with two cells
+
+**Preserve the outside shape and make the pendant optional.** Start with one factory-shaped 400 mAh sample request. Try two 400 mAh units only if moving compute to an existing phone frees an entire rigid bay. Keep two 668 mAh units as a research target. No supplier drawing reviewed here establishes either dual Si-C fit. These are engineering estimates for the head unit, independent of SOL.
+
+[![Dimensioned rear band before and after moving compute, with a two-facet section](engineering/prototype-1/dual/band.svg)](engineering/prototype-1/dual/band.svg)
+
+### Which space can we actually reclaim?
+
+The [C1 and C2 fixtures](engineering/prototype-1/dimensions.md) share a 240 mm developed arc. Keep the 20 mm height, 10 mm rigid depth, 2 mm liner, 12/15/53 mm flexible links and 30 mm end pad. Both candidate bays are along the same band. The drawing unfolds them for clarity. Neither cell goes in the flex links. The 38 × 16 × 4 mm control cavity still needs the receiver, privacy and safety controls.
+
+1. **Keep onboard compute.** Only one 40 × 16 × 4 mm flat cavity remains for energy. The current protected pack request is 38 × 15 × 3.4 mm. Two 18 × 15 × 3.4 mm blocks leave 4 mm total for ends and separation. Even two 400 mAh cells would require 1,678 Wh/L.
+2. **Recover depth at the curve.** At an assumed 80 mm local radius the depth lost to a flat chord is R − √(R² − (L/2)²). A 40 mm chord costs 2.54 mm and an 18 mm chord costs 0.51 mm. Two short, independently seated rigid flats could recover about 2 mm locally. At 5.3 mm thickness each they still need 1,076 Wh/L for 400 mAh apiece. Corners, retaining walls and wire exits could consume that gain.
+3. **Follow the curve with a factory-made rigid pack.** Request a 38 mm arc × 15 mm high × 5 mm radial protected envelope per bay, with 80 mm centreline radius as a starting point. This changes the internal pocket. Two 1 mm walls plus the 5 mm pack leave 3 mm of the 10 mm outer depth for tolerance, mounting, insulation, expansion, routing and local structure. Volume is approximated at the mid-surface. Confirm the real section on both fixtures. A conventional flat pouch must stay flat.
+4. **Find the second bay.** Move application compute and bulk storage to a paired phone for the trial. Prove that tracking, display control, radio, local privacy controls and independent shutdown still fit and function through a lost connection. Measure radio energy, latency and heat. If that fails, retain the single-pack layout. There is no spare second bay in the current standalone architecture.
+
+[![Required thickness for two separate 38 by 15 mm battery footprints at different densities](engineering/prototype-1/dual/depth.svg)](engineering/prototype-1/dual/depth.svg)
+
+### Energy, mass and the cost of keeping the silhouette
+
+Assume 3.85 V nominal per cell, 80% usable energy and constant battery-side demand. Runtime = total nominal Wh × 0.8 / load in W. Capacity sums are single-voltage equivalents. Actual voltage, discharge curves, conversion losses and usable capacity need measurement. No wireless or solar energy is credited.
+
+| Candidate | Nominal energy | At 480 mW | At 918 mW | Required Wh/kg within 12 g total |
+|---|---:|---:|---:|---:|
+| 1 × 266 mAh baseline | 1.024 Wh | 1 h 42 min | 54 min | 85 |
+| 1 × 400 mAh curved trial | 1.540 Wh | 2 h 34 min | 1 h 21 min | 128 |
+| 2 × 400 mAh | 3.080 Wh | 5 h 08 min | 2 h 41 min | 257 |
+| 2 × 668 mAh | 5.144 Wh | 8 h 34 min | 4 h 29 min | 429 |
+
+| Each protected envelope | For 400 mAh each | For 668 mAh each |
+|---|---:|---:|
+| Two sharing one flat bay, 18 × 15 × 3.4 mm | 1,678 Wh/L | 2,802 Wh/L |
+| Two shorter flats in one redesigned pocket, 18 × 15 × 5.3 mm | 1,076 Wh/L | 1,797 Wh/L |
+| One in each flat bay, 38 × 15 × 3.4 mm | 795 Wh/L | 1,327 Wh/L |
+| One in each curved pocket, 38 × 15 × 5 mm | **540 Wh/L** | **902 Wh/L** |
+
+**Check the denominator.** [Enovix reports about 919 Wh/L for an AI-1 phone cell](https://ir.enovix.com/news-releases/news-release-details/independent-testing-confirms-enovix-ai-1tm-battery-industrys). At that benchmark, 668 mAh needs 4.91 of the 5 mm before allowing for extra pack hardware. The benchmark uses a different silicon anode and cell scale. [Grepow describes Si-C microcells](https://www.grepow.com/blog/silicon-carbon-battery-vs-li-ion-for-ai-hardwares.html) and [lists shaped wearable examples](https://www.grepow.com/wearables/smart-glasses.html). Its listed 255 mAh C-shaped LiPo is 3.3 × 24 × 24 mm and 6.5 g. It exceeds our height and half our mass allocation even at lower capacity. The 600 Wh/L line in the drawing is a sensitivity case.
+
+**Weight can stop the design first.** At 12 g combined, allow only 6 g each including retention and protection. If removing the 9 g compute assembly genuinely frees 6 g after replacement electronics, an 18 g pair would require 171 or 286 Wh/kg respectively. Verify the full 60 g fixture target and centre of mass. A redistribution toward the ear changes balance even at constant mass.
+
+### The smallest accessory is optional
+
+Retire the large Shield as a daily-wear assumption. Keep it as a bench enclosure. Try the phone-assisted band by itself, with a separate charging case carried in a bag. Keep solar collection on an exposed bag panel if wanted. A stowed case can recharge during breaks. It cannot power a moving headset from a pocket over the present inductive link. For the same five-hour active goal as the 800 mAh setup, a single 400 mAh pack would need about **240 mW** average battery draw over 5 h 08 min. Measure this alongside the dual-pack experiment.
+
+**Prototype decisions**
+
+- First compare inert 38 × 15 × 5 mm curved inserts at 6 g and 9 g each in C1 and C2. Check 145/155/165 mm fixture widths, insertion clearance, liner contact, tip drift, flex return and pad slip against the [comfort protocol](engineering/prototype-1/comfort.md). Reject any arrangement loading a pouch or obstructing flex.
+- Request qualified assemblies with minimum Wh, mass, exact radius, maximum charged and aged dimensions, swelling allowance, lead geometry, peak current and temperature limits. Require supplier-reviewed protection, fault isolation, temperature sensing at both cells and charger compatibility. Keep electrical and thermal evaluation off the body. Do not hand-bend cells or directly parallel loose pouches.
+- Log actual runtime, charge taper, skin-facing temperatures and radio overhead. At the SOL reference’s 25 mA, 800 and 1,336 mAh would need at least 32 and 53.4 hours respectively from empty with no load. A larger pack also needs a faster verified recharge path.
+
+[Calculation table](engineering/prototype-1/dual/fit.csv) · [Rebuild the diagrams and estimates with Node](engineering/prototype-1/dual/fit.cjs)
+
 
 ## ARIS SOL charge pod
 
