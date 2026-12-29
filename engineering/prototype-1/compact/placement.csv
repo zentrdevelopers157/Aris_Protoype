@@ -1,0 +1,21 @@
+face,label,x_mm,y_mm,width_mm,height_mm,body_or_reservation
+A,N6,1,1,6,6,STM32N657A0
+A,NOR,8,1,6,5,W25Q128JW
+A,RF,15,1,2.4,2.2,nRF54L15 CA
+A,Clock,15,4,5,3,reserved zone
+A,Core supply,1,8,8,5,reserved zone
+A,I/O,10,8,4,5,reserved zone
+A,Flex,15,8,5,5,reserved zone
+B,Buck,1,1,6,5,reserved zone
+B,RX,8,1,4,5,reserved zone
+B,Cutoff,13,1,7,5,reserved zone
+B,Decoupling,1,7,8,6,reserved zone
+B,Rails,10,7,5,6,reserved zone
+B,NTC,16,7,4,6,reserved zone
+C,RGB,0.7,0.6,3.9,2.9,OVM9724
+C,ToF,5.4,0.6,6.4,3,VL53L5CX
+C,Mic,13,0.6,4,3,IM72D128
+C,IMU,0.7,5,3,2.5,LSM6DSV16X
+C,Lux,4.6,5,2.1,1.9,OPT4001
+C,Flex,7.5,5,5,3,reserved zone
+C,Privacy,13.2,5,5,3,reserved zone

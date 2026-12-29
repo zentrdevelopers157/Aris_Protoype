@@ -1,0 +1,4 @@
+extra_buffers,known_bytes,remaining_after_20pct_reserve
+none,730848,2629152
+one_720p_16bpp,2574048,785952
+two_720p_16bpp,4417248,-1057248

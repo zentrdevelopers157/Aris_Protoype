@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Compact electronics for two curved cells](#compact-electronics-for-two-curved-cells) · [RAM budget](#make-the-memory-fit) · [Power and control](#power-and-control-in-the-remaining-bay)
+
 [Dual batteries and a slimmer band](#a-slimmer-rear-band-with-two-cells) · [Capacity and weight](#energy-mass-and-the-cost-of-keeping-the-silhouette)
 
 [ARIS SOL charge pod](#aris-sol-charge-pod) · [Wireless transfer](#how-power-reaches-aris) · [Solar budget](#sunlight-battery-life-and-operating-cost)
@@ -864,9 +866,93 @@ flowchart TD
 
 [↑ Contents](#contents)
 
+## Compact electronics for two curved cells
+
+**Try keeping vision on ARIS.** A smaller STM32N657 package makes a new layout worth testing before moving compute to a phone. Both 44 mm sections become battery pockets. The processor, memory and power controls share the last rigid section. Preserve the single ear loop, arm, tip, liner and free pad on [both C1 and C2](engineering/prototype-1/dimensions.md). The exterior stays fixed in the model. The internal carrier, circuit boards and flex harness all change.
+
+**Evidence so far** · Nominal rectangles pass the spacing checks below. The curved cells are quotation targets. There is no routed PCB, mechanical tolerance proof, measured runtime or complete optical assembly yet.
+
+[![Developed 240 mm rear band with two curved cell sections and the dimensions of the electronics and receiver bay](engineering/prototype-1/compact/arc.svg)](engineering/prototype-1/compact/arc.svg)
+
+### Where the space comes from
+
+| Part | Earlier study | Compact trial | What must be proved |
+|---|---|---|---|
+| Vision processor | STM32N657I0, 12 × 12 mm | [STM32N657A0](https://www.st.com/en/microcontrollers-microprocessors/stm32n657a0.html), 6 × 6 × 1 mm | 144 → 36 mm² saves **108 mm²**. Ball pitch drops from 0.8 to 0.4 mm and available I/O from 106 to 90. Obtain a fabrication quote and check simultaneous pin assignments against [ST table 5 and package drawing](https://www.st.com/resource/en/datasheet/stm32n657i0.pdf#page=21). |
+| Working memory | 4.2 MB internal plus optional 6 × 8 PSRAM footprint | Keep internal SRAM only | Recover 48 mm² of reserved pads. Test peak working set and bus access before committing. |
+| Persistent storage | 16 MiB NOR plus larger storage options | [W25Q128JW](https://winbond.com/export/sites/winbond/product-selection-guide/file/2026-Product-Selection-Guide-Winbond-Code-Storage-Flash-Memory.pdf#page=57), 1.8 V, 128 Mbit, 6 × 5 WSON | Retain serial boot storage. Validate boot ROM, update recovery, timing and package height. Leave media and large models on the companion. |
+| Bluetooth | Separate radio required | [nRF54L15](https://www.nordicsemi.com/products/nrf54l15?lang=en) in [CA CSP47](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/chapters/ordering_info.nrf54l15/doc/ordering_info.html-unique_1263007261), 2.4 × 2.2 mm | 0.3 mm pitch is a fabrication risk. Its own 256 KB RAM and 1.5 MB nonvolatile memory serve radio firmware. Keep them out of the N6 memory budget. |
+| Main board | 38 × 15 mm compute board in its own bay | 21 × 14 mm two-sided board sharing the controls bay | 294 mm² per face. Antenna, solder lands, connectors and return paths can still defeat this plan. |
+
+The earlier processor, NOR and optional PSRAM rectangles totalled 222 mm². The proposed processor and NOR total 66 mm². This saves **156 mm² in component outlines**. It frees a whole battery pocket only if the relocated board works in the controls bay.
+
+[![Top and bottom component placement with sensor board and proposed stack through the four millimetre cavity](engineering/prototype-1/compact/boards.svg)](engineering/prototype-1/compact/boards.svg)
+
+**Read the drawing.** Face A assigns 171.28 mm² and B assigns 187 mm². The junction assigns 84 mm². The layout script checks 0.5 mm minimum between nominal boxes and to board edges. Light grey blocks reserve functions. Dark space must still handle pads, routing, passives, mounting and tolerances. The back uses through-board coordinates. Mirror it for a physical underside view.
+
+**Depth is tight.** The 38 × 16 × 4 mm cavity takes 1 + 21 + 1 + 14 + 1 mm lengthwise. Across its depth the target is 0.5 clearance + 1.1 assembled components + 0.8 board + 1.1 assembled components + 0.5 clearance. The processor body already uses 1 mm. Reject any stack exceeding 4 mm including solder, insulation, shields, deformation and adhesive. Keep the air-facing spreader over compute and away from the coil and cells. Measure the temperature of the skin-facing wall and both adjacent battery ends.
+
+### Make the memory fit
+
+Start with the [existing frame calculation](#work-per-frame). Double-buffer 320 × 320 RGB888 and 200 × 200 grayscale. Add the 2,048-byte cue, 32,000-byte voice sample and 2,400-byte motion history. Use 4,200,000 bytes as a planning ceiling and hold 20% in reserve. Check actual bank accessibility and linker placement.
+
+| Pipeline | Known bytes | Left for firmware, model, scratch, stacks and DMA after reserve |
+|---|---:|---:|
+| Cropped scene + eye + cue + voice + motion | 730,848 | 2,629,152 |
+| Plus one full 720p frame at 16 bits per pixel | 2,574,048 | 785,952 |
+| Plus two full frames instead | 4,417,248 | **Short by 1,057,248** |
+
+Crop or resize in the camera pipeline before writing full frames to RAM. Verify the sensor mode and ISP output on the actual kit. Profile gaze, alerts and voice concurrently. An initial 16 MiB flash allocation gives 1 MiB to boot and recovery, two 6 MiB firmware/model slots, 2 MiB to cues and 1 MiB to settings and diagnostics. Test a complete signed update and rollback. Keep raw eye, scene and microphone recordings out of persistent storage by default.
+
+### Sensors and signal paths
+
+Keep a 19 × 9 board in the existing 20 × 10 × 5 mm junction. The long axis runs vertically when worn. Only the front is populated in this study. A 0.8 mm board plus a 2.4 mm camera leaves 1.8 mm total for solder, window, gasket, optical clearance and retention. The current shell needs a clear viewing path. Do not enlarge it to make the drawing work.
+
+| Function | Trial body in mm | Route and test |
+|---|---|---|
+| Scene | [OVM9724](https://www.ovt.com/products/ovm9724/) 3.9 × 2.9 × 2.4 | MIPI CSI to N6. Route return conductors alongside the pair across the two battery sections. Check flex loss and errors under motion and converter noise. |
+| Motion | [LSM6DSV16X](https://www.st.com/en/mems-and-sensors/lsm6dsv16x.html) 3 × 2.5 × 0.86 allowance | One rigidly mounted IMU for pose and tap. Timestamp locally and check SPI interrupts. |
+| Light and depth | [OPT4001](https://www.ti.com/lit/ds/symlink/opt4001.pdf) 2.1 × 1.9 × 0.6 and optional [VL53L5CX](https://www.st.com/resource/en/datasheet/vl53l5cx.pdf) 6.4 × 3 × 1.5 | I²C. Fit optical barriers and test window reflections, sun and interference. Omit depth first if it compromises the camera. Disable ground anchoring when tracking fails. |
+| Voice and privacy | [IM72D128](https://www.infineon.com/part/IM72D128) 4 × 3 × 1.2 | PDM into a compatible audio input. Verify acoustic path, physical mute and indicator. Preserve independent shutdown. |
+| Gaze and display | Existing 14 × 5 × 4 mm tip | [OVM6948](https://www.ovt.com/products/ovm6948/) needs an analogue receiver. Its bridge and the optical engine and driver still lack a complete placement. Replay gaze data on the bench first. |
+
+### Power and control in the remaining bay
+
+```mermaid
+flowchart LR
+  RX[Receiver coil] --> CH[Charger and power path]
+  CH <--> PACK[Qualified protected 1S2P assembly]
+  PACK -->|Two cell temperatures| STOP[Independent fault logic]
+  STOP -->|Inhibit| CH
+  STOP -->|Force off| GATE[Optical enable]
+  CH --> BUCK[1.8 V converter]
+  BUCK --> N6[STM32N657A0]
+  N6 <-->|Quad SPI| FLASH[16 MiB NOR]
+  N6 <-->|Commands| BLE[BLE radio]
+  CH --> AUX[Switched auxiliary rails]
+  AUX --> SENS[Junction sensors]
+  SENS --> N6
+  N6 -->|Request| GATE
+```
+
+- **Pack.** Ask a pack integrator for a qualified one-series, two-parallel assembly with separate branch fault protection, temperature sensing at both cells and a protected flex interconnect. Each 38 mm arc × 15 × 5 mm envelope needs 540 Wh/L at 400 mAh and 3.85 V. Keep the supplier-defined curvature fixed. Recheck charged and aged dimensions, seals and strain relief on both headforms. No loose-cell parallel experiment.
+- **Charging.** Reserve Ø14 for the [10 mm receiver reference](https://www.analog.com/media/en/technical-documentation/user-guides/dc2769a-b-kit.pdf). The [LTC4124](https://www.analog.com/en/products/ltc4124.html) is 2 × 2 × 0.74 mm within the 4 × 5 RX zone. Its selectable charge ceiling reaches 4.35 V. Match the exact pack specification, termination and current path before selection. A single NTC input does not independently monitor both cells. The 25 mA reference would take at least 32 h for 800 mAh. Treat it as a coupling test. A practical fast recharge remains open.
+- **Regulation.** Evaluate the [TPS62827](https://www.ti.com/product/TPS62827) 1.5 × 1.5 mm buck inside the 6 × 5 zone including inductor and capacitors. Trial 1.8 V into the N6 internal core converter per [ST supply schemes](https://www.st.com/resource/en/datasheet/stm32n657i0.pdf#page=26). Its external passives also need the face A allocation. Check input transients, rail sequencing, sensor voltage domains, shutdown defaults and regulator noise. The converter current rating says nothing about safe pack current.
+- **Radio.** Send commands and compact results. Keep image processing local. Test an antenna on the air-facing end of a rigid island with the band, shielding and head phantom present. No antenna clearance has been demonstrated. Preserve the three flex regions and avoid a rigid antenna on the end pad.
+
+### What would qualify the compact design?
+
+1. **Mechanical test.** Use unpowered dummies. Retain the 60 g fixture limit. The former 9 g compute, 12 g pack and 5 g controls allowances give 26 g combined. At 6 g per protected pocket there are 14 g for relocated electronics and receiver. At 9 g each only 8 g remain. Include any new mounting and flex mass once. Verify ear pressure, tip drift, pad slip and liner contact with C1 and C2.
+2. **Electrical test.** Complete the A0 pin map, select actual passives, fan out both fine-pitch parts and run PCB design rules plus mechanical interference checks. Route the coil, camera flex, optical interlock and antenna before approving the board. Reject any layout that compromises battery clearance or independent shutdown.
+3. **Workload test.** Measure at the battery with an electronic supply on a fixture. At 80% usable energy the 3.08 Wh pair gives 5 h 08 min at 480 mW, 4 h 39 min at 530 mW and 2 h 41 min at 918 mW. At 64% usable, 480 mW gives 4 h 06 min. Five hours requires at most 493 mW average when fresh. A smaller package alone saves no assumed power.
+4. **Decision.** Keep this onboard route if the electronics, optical path, thermal and wear tests pass. If routing fails, try the [phone-assisted version](#a-slimmer-rear-band-with-two-cells). If a second protected pocket fails, keep one cell. Never consume the comfort liner or flexible links to rescue a fit.
+
+[Placement coordinates](engineering/prototype-1/compact/placement.csv) · [RAM cases](engineering/prototype-1/compact/ram.csv) · [Runtime cases](engineering/prototype-1/compact/runtime.csv) · [Layout generator](engineering/prototype-1/compact/layout.cjs) · [Budget checks](engineering/prototype-1/compact/budget.cjs)
+
+
 ## A slimmer rear band with two cells
 
-**Preserve the outside shape and make the pendant optional.** Start with one factory-shaped 400 mAh sample request. Try two 400 mAh units only if moving compute to an existing phone frees an entire rigid bay. Keep two 668 mAh units as a research target. No supplier drawing reviewed here establishes either dual Si-C fit. These are engineering estimates for the head unit, independent of SOL.
+**Preserve the outside shape and make the pendant optional.** Start with one factory-shaped 400 mAh sample request. This earlier alternative frees a bay by moving compute to a phone. The [compact board study](#compact-electronics-for-two-curved-cells) explores keeping compute onboard. Keep two 668 mAh units as a research target. No supplier drawing reviewed here establishes either dual Si-C fit. These are engineering estimates for the head unit, independent of SOL.
 
 [![Dimensioned rear band before and after moving compute, with a two-facet section](engineering/prototype-1/dual/band.svg)](engineering/prototype-1/dual/band.svg)
 
@@ -877,7 +963,7 @@ The [C1 and C2 fixtures](engineering/prototype-1/dimensions.md) share a 240 mm d
 1. **Keep onboard compute.** Only one 40 × 16 × 4 mm flat cavity remains for energy. The current protected pack request is 38 × 15 × 3.4 mm. Two 18 × 15 × 3.4 mm blocks leave 4 mm total for ends and separation. Even two 400 mAh cells would require 1,678 Wh/L.
 2. **Recover depth at the curve.** At an assumed 80 mm local radius the depth lost to a flat chord is R − √(R² − (L/2)²). A 40 mm chord costs 2.54 mm and an 18 mm chord costs 0.51 mm. Two short, independently seated rigid flats could recover about 2 mm locally. At 5.3 mm thickness each they still need 1,076 Wh/L for 400 mAh apiece. Corners, retaining walls and wire exits could consume that gain.
 3. **Follow the curve with a factory-made rigid pack.** Request a 38 mm arc × 15 mm high × 5 mm radial protected envelope per bay, with 80 mm centreline radius as a starting point. This changes the internal pocket. Two 1 mm walls plus the 5 mm pack leave 3 mm of the 10 mm outer depth for tolerance, mounting, insulation, expansion, routing and local structure. Volume is approximated at the mid-surface. Confirm the real section on both fixtures. A conventional flat pouch must stay flat.
-4. **Find the second bay.** Move application compute and bulk storage to a paired phone for the trial. Prove that tracking, display control, radio, local privacy controls and independent shutdown still fit and function through a lost connection. Measure radio energy, latency and heat. If that fails, retain the single-pack layout. There is no spare second bay in the current standalone architecture.
+4. **Find the second bay.** Move application compute and bulk storage to a paired phone for the trial. Prove that tracking, display control, radio, local privacy controls and independent shutdown still fit and function through a lost connection. Measure radio energy, latency and heat. If that fails, evaluate the compact board above or retain the single-pack layout.
 
 [![Required thickness for two separate 38 by 15 mm battery footprints at different densities](engineering/prototype-1/dual/depth.svg)](engineering/prototype-1/dual/depth.svg)
 
