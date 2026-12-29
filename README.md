@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Silicon-carbon battery study](#silicon-carbon-in-the-unchanged-rear-band) · [Cell comparison](#what-suppliers-actually-list) · [Supplier brief](#supplier-brief-and-acceptance-tests)
+
 [Look up campaign](#look-up-campaign) · [Launch film](#look-up-launch-film) · [Projector setup](#projecting-a-private-experience) · [Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
 
 [Lower virtual screen](#a-virtual-screen-below-the-sightline) · [Pupil expansion and angular channels](#what-each-optical-technique-changes) · [Curved trail test](#can-the-physical-dots-follow-a-bend)
@@ -856,6 +858,62 @@ flowchart TD
 
 [↑ Contents](#contents)
 
+## Silicon-carbon in the unchanged rear band
+
+**Keep the 40 × 16 × 4 mm battery bay.** No verified off-the-shelf protected pack in this comparison delivers 266 mAh inside it. Request a custom pack and test standby power in parallel. Keep the existing single-ear outline and the 12 g trial mass allocation. Treat the battery section as a rigid, flat island in the curved band.
+
+[![Dimensioned plan and side views compare the oversized Enovix cell with the requested pack. The energy chart shows how close 266 mAh comes to the target.](engineering/prototype-1/pack-fit.svg)](engineering/prototype-1/pack-fit.svg)
+
+### What suppliers actually list
+
+Dimensions are length × width × thickness in mm. These are published references. Stock, minimum order, price and availability of samples remain unconfirmed. An unspecified anode stays unclassified.
+
+| Supplier and model | Published dimensions | Capacity and energy | Decision |
+|---|---|---|---|
+| [DNK 351435 preliminary protected pack](https://www.fpbattery.com/wp-content/uploads/2024/07/fpbattery-351435-3.7V-170mAh-Lithium-Polymer-Battery-Specification.pdf#page=2) | 37 ± 1 × 14 × 3 | 170 mAh at 3.7 V, 0.629 Wh | Baseline for an inert fit model. The drawing and linked product disagree on capacity. Resolve before purchase. |
+| [FP 351538 pouch](https://www.fpbattery.com/small-lithium-polymer-battery/) | 38 × 15 × 3.5 | 180 mAh at 3.7 V, 0.666 Wh | Closest outline in this set. Only 0.5 mm total thickness remains before any unlisted provisions. Require a finished pack drawing. |
+| [FP 401535 pouch](https://www.fpbattery.com/small-lithium-polymer-battery/) | 35 × 15 × 4 | 170 mAh at 3.7 V, 0.629 Wh | Fills all 4 mm before tolerances. Reject. |
+| [Grepow GRP332424G1 shaped cell](https://www.grepow.com/wearables/smart-glasses.html) | 24 × 24 × 3.3 | 255 mAh at 3.85 V, 0.982 Wh | Near the energy target but 8 mm too wide. Its catalogue entry does not establish a silicon-carbon anode. |
+| [Enovix EXTAM-351830 active silicon cell](https://www.enovix.com/wp-content/uploads/2024/01/EXTAM-351830.pdf#page=1) | 30 × 17.62 × 3.56 maximum at 0% charge, beginning of life | 316 mAh minimum, 1.15 Wh at the specified test rate, 4.79 g typical | 1.62 mm too wide even before integration. The 221 mA continuous rating also needs a load review. Active silicon is a different formulation from a Si-C blend. |
+
+**Where to look for silicon-carbon.** The anode stores lithium during charging. Adding silicon can increase storage per unit of anode material. The finished pack still spends space on the cathode, separator, seals, electronics and allowances for dimensional change. [Grepow describes custom Si-C formulations and expansion concerns](https://www.grepow.com/blog/silicon-carbon-battery-vs-li-ion-for-ai-hardwares.html). [Enovix describes a custom Si-C eyewear development order](https://www.enovix.com/news/enovix-announces-design-win-for-next-generation-smart-eyewear). Neither source provides a qualified ARIS-size part. Ask both for dimensioned samples and an otherwise comparable conventional option.
+
+### How much room is available?
+
+Use **38 × 15 × 3.4 mm** as an initial quotation envelope for the assembled protected pack at beginning of life. It consumes 1.938 cm³ of the 2.560 cm³ bay. The 2 mm left along the length is a tentative allowance for lead exit. The 1 mm across is 0.5 mm per side if centred. The 0.6 mm left through thickness must cover all remaining stack tolerances, mounting, insulation and growth. These are total residuals, not verified safety clearances. A lead bend or larger lifetime envelope can disqualify the design.
+
+| Envelope | Volume | Required density for 0.984375 Wh |
+|---|---:|---:|
+| Entire bay with zero clearance | 2.560 cm³ | 385 Wh/L |
+| Custom protected pack request | 1.938 cm³ | 508 Wh/L |
+| Original nominal pack outline | 1.554 cm³ | 633 Wh/L |
+
+The new outline gives about **25% more volume** than the original nominal pack. It still needs about **25.5% greater pack energy density** than the preliminary baseline of 405 Wh/L. Both gains are required. A cell-only density claim cannot establish that result.
+
+### What 266 mAh buys
+
+One hour at 480 mW plus 15 hours at 10 mW consumes 630 mWh at the battery. Divide by 0.80 usable fraction and 0.80 aged capacity retention to obtain **984.375 mWh**. Use the supplier’s guaranteed discharge energy at the actual load and cutoff for final acceptance. Nominal voltage times capacity is an estimate.
+
+| Battery-side workload | Nominal energy needed | Minimum at 3.7 V | Minimum at 3.85 V |
+|---|---:|---:|---:|
+| 480 mW active, 10 mW idle | 984.375 mWh | 267 mAh | 256 mAh |
+| Same with 10% extra energy | 1,082.813 mWh | 293 mAh | 282 mAh |
+| 480 mW active, 5 mW idle, 10% extra | 953.906 mWh | 258 mAh | 248 mAh |
+| 441 mW active, 10 mW idle, 10% extra | 1,015.781 mWh | 275 mAh | 264 mAh |
+
+At **266 mAh and 3.7 V**, the aged model yields 629.888 mWh. The 0.112 mWh deficit is smaller than real-world uncertainty. The concern is zero reserve. At 3.85 V the same capacity yields 655.424 mWh, about 4% extra. The 10% allowance above is a proposed design margin. It is separate from the 80% usable fraction.
+
+**Best path to keeping 266 mAh.** Aim for 5 mW average idle at the battery. Gate the display and scene sensing between requests, keep a deliberate wake input and measure radio reconnects, wake energy and latency. That day needs 555 mWh, leaving 13.5% extra at 3.7 V. Count every illuminated clock, fairy animation and background request in the measured trace. If the always-visible Glass interface cannot meet that budget, report its shorter runtime separately. One active hour spread over the day is the target. Continuous AR is a different workload.
+
+### Supplier brief and acceptance tests
+
+1. **Request two quotes.** Ask for 266 mAh minimum with a stated discharge energy, plus an option guaranteeing at least 1.083 Wh within the same protected outline, about 559 Wh/L. Ask for cell and pack drawings, thermistor, protection circuit, lead routing, mass, maximum charged and aged dimensions, permitted mounting loads, traceable samples, lead time and cost.
+2. **Check current independently.** At 3.0 V, 480 mW needs 160 mA, the earlier 918 mW overlap needs 306 mA and a 1.3 W battery-side event needs 433 mA. A downstream 1.3 W compute burst demands more after losses and other loads. Request sag, pulse-duration and recovery data through temperature and ageing. A 1C 266 mAh rating alone cannot qualify those peaks.
+3. **Check the dock.** The [LTC4124](https://www.analog.com/en/products/ltc4124.html) offers 4.0, 4.1, 4.2 and 4.35 V termination options and up to 100 mA. Confirm the exact cell charge limit, permitted current, timer, protection and thermal profile. Nominal voltage does not determine the charging voltage. At 100 mA a 266 mAh refill has a 2.66 h ideal current-only equivalent before taper and losses, conditional on approval. Reject incompatible pairings.
+4. **Test off-body.** Check the tolerance stack with an inert dummy. Measure power with a supply emulator before testing supplier-approved protected samples on a supervised bench. Verify temperature, charge termination, cutoff, usable energy and cycle retention. Obtain applicable [IEC 62133-2](https://webstore.iec.ch/en/publication/32662) evidence and independent integration review before wearer trials. Do not force a pouch into the cavity or rely on the housing to suppress swelling.
+
+[Recompute the drawing and thresholds](engineering/prototype-1/pack-fit.cjs) with `node engineering/prototype-1/pack-fit.cjs` · [12 workload and reserve scenarios](engineering/prototype-1/pack-fit.csv). This is a feasibility screen. No cells have been ordered or tested.
+
 ## Battery choice and a 16-hour day
 
 **Keep the original 40 × 16 × 4 mm bay for now.** The 0.896 Wh value above assumes uniform energy density across the full box. A preliminary 170 mAh pack at 3.7 V gives **0.629 Wh** and occupies almost the full length. Similar energy to the 0.618 Wh estimate does not mean it fits the smaller allocation.
@@ -887,7 +945,7 @@ Assume 80% usable energy and an aged scenario at 80% retained capacity. New usab
 | 60 min | 630 mWh | −127 mWh | −227 mWh |
 | 25 min with **20 mW idle** | 512 mWh | −8 mWh | −109 mWh |
 
-The theoretical maximum at 10 mW idle is about 44 active minutes new or 31 aged. Continuous 480 mW operation would last about 63 minutes new. For one active hour plus 15 hours idle, the aged scenario requires roughly 0.984 Wh nominal, about 266 mAh at 3.7 V. No pack of that capacity has been verified here.
+The theoretical maximum at 10 mW idle is about 44 active minutes new or 31 aged. Continuous 480 mW operation would last about 63 minutes new. For one active hour plus 15 hours idle, the aged scenario requires roughly 0.984 Wh nominal, about 266 mAh at 3.7 V ([267 mAh rounded up](#what-266-mah-buys)). No pack of that capacity has been verified here.
 
 [Editable spreadsheet model (CSV)](engineering/prototype-1/day-model.csv) · Open in a spreadsheet that evaluates formulas. Edit columns B–I. Required mWh = idle mW × day hours + (active mW − idle mW) × active minutes / 60. The final column assumes active power exceeds standby. A negative time means standby alone exhausts the battery.
 
