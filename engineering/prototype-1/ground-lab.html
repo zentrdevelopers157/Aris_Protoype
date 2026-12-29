@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS / Ground lab</title>
+<style>
+body{background:#0b1925;color:#ecf5ff;font:18px Arial;margin:0 auto;max-width:1200px}svg{display:block;width:100%}form{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:16px}label{display:grid;gap:10px}input,button,select{font:inherit;accent-color:#7cf4d4;padding:5px}p{margin:15px 5%;line-height:1.5}
+</style>
+<svg viewBox="0 0 1200 920" role="img" aria-label="Junction redesign and level ground ray intersections"></svg>
+<form>
+<label>Sensor height (m)<input id="height" type="range" min="1.2" max="1.95" step=".05" value="1.6"></label>
+<label>Head pitch down (°)<input id="pitch" type="range" min="-5" max="25" step=".5" value="0"></label>
+<label>Walk forward (m)<input id="step" type="range" min="0" max="2" step=".1" value="0"></label>
+<label>Slant range assumption<select id="limit"><option value="4">4 m ceiling</option><option value="2.45">2.45 m grey / dark</option><option value="1.55">1.55 m white / 5 klux</option><option value="1.15">1.15 m grey / 5 klux</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<p>Walk forward and watch the dots stay fixed on the ground. Pitch down to move the narrow display across them. Change the range cap to see when depth support vanishes. ST’s example inner-zone limits at 8 × 8 continuous, 15 Hz are applied uniformly here only for illustration. Real zones, reflectance and incidence vary. No tracking or safe-path detection is running.</p>
+<script>
+const $=id=>document.getElementById(id),r=Math.PI/180,green='#80efd1',orange='#ffb578',blue='#8cc4ff',white='#edf6ff',dim='#b3c9d8'
+function draw(){
+const h=+$('height').value,p=+$('pitch').value,s=+$('step').value,R=+$('limit').value
+let a='<rect width="1200" height="920" fill="#0b1925"/><g font-family="Arial,sans-serif">'
+function txt(x,y,str,size=22,color=white){a+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'">'+str+'</text>'}
+function line(x,y,X,Y,col=dim,w=2){a+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,col){a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>'}
+txt(42,49,'ARIS   /   Depth and the display',35)
+txt(42,89,'01    Front of the ear junction     /     10 × 20 mm usable face',23,green)
+for(const [x,rev] of [[50,false],[290,true]]){
+ const b=(X,Y,W,H,col,label)=>{rect(x+X*14,134+Y*14,W*14,H*14,col);if(label)txt(x+X*14+4,139+(Y+H/2)*14,label,15)}
+ txt(x,121,rev?'B   Trial swap':'A   Original',19)
+ b(0,0,10,20,'#1c3548');b(.8,.6,3.9,2.9,'#21675b','RGB');b(6.5,1,2.1,1.9,'#80522e','L')
+ b(2,8,6,4,'#030a10','Arm exit')
+ b(.75,rev?4.15:13.5,2.5,3,'#345981','IMU');b(4.8,rev?4.15:13.5,4,3,'#345981','Mic')
+ b(1.8,rev?12.41:4.15,6.4,rev?3.88:3,rev?'#1b7667':'#974724','ToF')
+ b(.75,17.5,8.05,1.8,'#32495c','Reserved')
+}
+txt(506,135,'Side view    /    centre rays, schematic',22)
+rect(568,222,524,60,'#365269');txt(821,260,'Forward arm')
+line(568,187,628,222,orange,5);txt(638,199,'A    Hits arm after ~4.1 mm',21,orange)
+line(568,317,724,407,green,5);txt(689,343,'B    30° down, below arm',21,green)
+txt(763,401,'Window clearance unverified',19,dim)
+line(42,442,1158,442,'#345061')
+txt(42,484,'02    Fixed ground points     /     level floor, side view',23,green)
+txt(42,526,'Height '+h.toFixed(2)+' m      Pitch '+p+'°      Forward '+s.toFixed(1)+' m      Range cap '+R+' m',22)
+const X=d=>95+119*d,Y=799,x=X(s),y=Y-119*h
+const near=h/Math.tan((p+52.5)*r),far=Math.min(Math.sqrt(Math.max(0,R*R-h*h)),h/Math.tan((p+7.5)*r))
+const hit=near<=far
+if(hit)a+='<polygon points="'+x+','+y+' '+X(s+near)+','+Y+' '+X(s+far)+','+Y+'" fill="#295d57"/>'
+line(45,Y,1150,Y)
+if(hit)line(X(s+near),Y,X(s+far),Y,green,9)
+for(const deg of [8+p,12+p]){
+ const d=Math.min(h/Math.tan(deg*r),8.8-s)
+ line(x,y,X(s+d),y+119*d*Math.tan(deg*r),blue,2)
+}
+rect(x-6,y-6,12,12,white)
+let seen=[]
+for(let i=3;i<=8;i++){
+ const d=i-s,angle=Math.atan2(h,d)/r,visible=Math.abs(angle-p-10)<=2
+ if(visible)seen.push(i)
+ a+='<circle cx="'+X(i)+'" cy="799" r="10" fill="'+(visible?blue:white)+'" stroke="#081721" stroke-width="3"/>'
+ txt(X(i)-16,835,i+' m',19)
+}
+txt(48,875,hit?'Depth ceiling   '+near.toFixed(2)+'–'+far.toFixed(2)+' m ahead':'No floor inside range cap',22,green)
+txt(607,875,'4° display   /   '+(seen.length?seen.join(', ')+' m in view':'no dot centres in view'),22,blue)
+txt(48,905,'Geometric bounds only. Dots are route coordinates. The white square is the moving sensor and eye proxy.',18,dim)
+document.querySelector('svg').innerHTML=a+'</g>'
+}
+document.querySelector('form').oninput=draw
+document.querySelector('form').onreset=()=>setTimeout(draw,0)
+draw()
+</script></html>

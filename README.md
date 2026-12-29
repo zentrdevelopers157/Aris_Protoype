@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Ground navigation lab](#keeping-navigation-dots-on-the-ground) · [Depth sensor comparison](#which-depth-sensor-belongs-in-the-junction) · [ARIS at work](#aris-at-work)
+
 [Silicon-carbon battery study](#silicon-carbon-in-the-unchanged-rear-band) · [Cell comparison](#what-suppliers-actually-list) · [Supplier brief](#supplier-brief-and-acceptance-tests)
 
 [Look up campaign](#look-up-campaign) · [Launch film](#look-up-launch-film) · [Projector setup](#projecting-a-private-experience) · [Launch keynote](#aris-launch-keynote) · [Meeting Mira](#meeting-a-friend-in-a-new-city) · [Try the launcher](#one-launcher-for-every-app) · [Meet Aris](#aris-in-aris-os-glass) · [Augma interface study](#reading-the-augma-references) · [Four display technologies](#choosing-the-lower-display) · [Lower window calculations](#what-reaches-the-lower-window)
@@ -991,6 +993,96 @@ Use an external bench supply and simulated display load off-head. Compare simult
 Record battery-equivalent peak current and duration, energy per correct cue, standby draw, response time, wrong cues and cell-side, liner and outer-shell temperatures on the fixture. At 100 requests over 16 hours, 10 mW baseline and 403 mWh aged usable energy, the incremental budget is **8.75 J per request** before reserve. Count retries and false wakes. Reject a schedule that saves energy by showing stale cues. Keep pack selection and thermal limits open until measured.
 
 [↑ Contents](#contents)
+
+## Keeping navigation dots on the ground
+
+**Prototype decision.** Keep the single ear loop, band, slender arm and clear tip. Start with the outward camera and six-axis motion sensor on a fixture. Compare that baseline against an optional downward-facing VL53L8CX below the arm. Use a paired computer for the first tracking and rendering tests. A dot marks a location in the wearer's view. No light pattern is projected onto the pavement.
+
+[![Two junction layouts and a ray diagram showing the gap between the sensor range and the lower display](engineering/prototype-1/ground-study.png)](engineering/prototype-1/ground-study.png)
+
+**[Download the interactive ground lab](https://raw.githubusercontent.com/zentrdevelopers157/Aris_Protoype/main/engineering/prototype-1/ground-lab.html)** and open the saved HTML in a browser. [Source](engineering/prototype-1/ground-lab.html). Tilt down 18°, then advance 1 m. The 3 m dot leaves the window and the 4 m dot becomes visible at the same angle. Their world positions stay fixed. Reset and select the white target at 5 klux to see the depth region disappear. This is a geometry simulator with perfect pose and a flat floor.
+
+### Which depth sensor belongs in the junction?
+
+LiDAR describes optical ranging. Direct time of flight (ToF) estimates distance from the round trip of light, approximately light speed × delay / 2. A multizone module measures several directions at once. Its sparse returns help estimate surfaces. The colour camera provides richer visual landmarks and the IMU measures rotation and acceleration. Compare systems at the same working distance, light and power.
+
+| Option | Package in mm | Published field and range ceiling | ARIS decision |
+|---|---|---|---|
+| RGB camera + IMU | Existing positions | Depends on texture, calibration and motion | Baseline for tracking. Start on a surveyed floor with known markers. |
+| [ST VL53L4CD](https://www.st.com/resource/en/datasheet/vl53l4cd.pdf) | 4.4 × 2.4 × 1 | Single range, 18° diagonal, 1.2 m | At 1.6 m height even the vertical floor distance exceeds range. Reserve for near objects. |
+| [ST VL53L5CX](https://www.st.com/resource/en/datasheet/vl53l5cx.pdf) | 6.4 × 3 × 1.5 | 8 × 8, 45° × 45°, 4 m | Thin control sample in the original footprint. |
+| [ST VL53L7CX](https://www.st.com/resource/en/datasheet/vl53l7cx.pdf) | 6.4 × 3 × 1.6 | 8 × 8, 60° × 60°, 3.5 m | Wider near field. At this height the geometric forward limit is 3.11 m. |
+| [ST VL53L8CX](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf) | 6.4 × 3 × 1.75 | 8 × 8, 45° × 45°, 4 m | First multizone test for its ambient-light performance and selectable power modes. |
+| Dense scanning LiDAR | No verified module for this cavity | Needs a specific scanner, return optics and driver | Defer until a supplier shows a complete assembly inside the envelope. |
+
+**Daylight is the decisive test.** [ST table 19](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf#page=25) gives typical inner-zone maxima for continuous 8 × 8 at 15 Hz. A white 88% target changes from 4.00 m in darkness to 1.55 m at 5 klux equivalent. A 17% grey target changes from 2.45 m to 1.15 m. Both lit examples fall short of a 1.60 m vertical drop. A sloped view of real paving differs from the laboratory target. Never assume the 4 m rating applies to a sunny street or to the low-power modes.
+
+### Fitting the sensor below the arm
+
+Use the [existing dimension study](engineering/prototype-1/environment.svg). The outer junction stays 24 × 14 × 9 mm and the trial cavity is 10 mm wide × 20 high × 5 deep, with a 5 g assembled target. A flush optical window and a repositioned mic port would still change the surface. If even the openings must stay fixed, keep active depth off-board until a shared window passes testing.
+
+- **A, above the arm.** The original sensor centre is at y = 5.65 mm from the top. The arm starts at y = 8. With lateral overlap and a common front plane, its centre ray at 30° down crosses the arm after (8 − 5.65) / tan(30°) = 4.07 mm.
+- **B, below the arm.** Move IMU and mic to the upper row and centre the ranging assembly near y = 14.35 mm. A 3 mm high × 2.55 mm deep stack (sensor plus assumed 0.8 mm board) tilted 30° spans 3.87 mm high and 3.71 mm deep. That leaves about 1.29 mm total depth for everything else. This assumes a board cut to the package outline. Check real pads, flex bend, baffle, seal, cover and tolerances in CAD. The original RGB sightline still needs its own obstruction test.
+- **Optical and electrical checks.** The [L8 receiver exclusion angle](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf#page=4) is 57.6° per axis, wider than the 45° detection field. Check the transmitter separately, including the lower shell lip, arm, cheek and hair. Test final-cover crosstalk and interference with gaze sensing. Route I²C or SPI plus data-ready, synchronise timestamps and check rail peaks. Keep powered optical work off-head pending independent system review, including the 940 nm emitter, display and fault states.
+
+### Where the dot really goes
+
+At height h = 1.60 m, level head and 30° downward mounting, the theoretical near edge is h / tan(52.5°) = **1.23 m**. A 4 m slant range limits the forward distance to √(4² − h²) = **3.67 m**. A point 3 m ahead is already 3.40 m away along the ray. A point 8 m ahead is 8.16 m away. Never treat a fitted plane extended that far as a measured floor.
+
+The [lower display study](#what-reaches-the-lower-window) assumes a 4° vertical window centred 10° down. With the head level it intersects flat ground about **7.53–11.38 m** ahead, completely beyond direct depth support. Pitching the fixture down 18° shifts the display to **2.77–3.28 m**. Tilting the sensor alone cannot move the display. The full 3–8 m trail needs 16.76° vertical coverage before allowing for bends. Show a single verified point if visible. Otherwise use a clearly screen-fixed turn cue if route confidence remains valid, or clear the view.
+
+```mermaid
+flowchart TD
+    A[Timestamped RGB and IMU] --> B[Estimate pose and local map]
+    C[Optional valid depth zones] --> D[Check local floor and boundaries]
+    B --> D
+    E[Route aligned to a surveyed landmark] --> F[Store nearby dots in one local frame]
+    D --> F
+    F --> G[Project from predicted eye pose at display time]
+    G --> H{Fresh pose, supported surface and visible point?}
+    H -->|Yes| I[Render one ground ring]
+    H -->|No| J[Hide ring and reassess]
+```
+
+1. Calibrate camera intrinsics, offsets among RGB, IMU, depth, eye and display, and clock skew. Fix the first route to a known floor marker. An outdoor route also needs a reliable match between map coordinates and the local scene.
+2. Use visual-inertial tracking to estimate the moving head pose. Transform valid, calibrated depth rays into the map at capture time. Reject invalid or mixed zones, moving objects and inconsistent patches. Fit a local plane robustly and split it at steps or slope changes. A sparse grid cannot certify a path is clear.
+3. Store the route samples in one nearby anchor frame. At each display refresh transform those fixed points into the predicted eye frame, apply calibrated optical distortion and clip against the real field. Rebuilding points at a fixed distance from the head makes them slide. See [Google’s motion and plane guide](https://developers.google.com/ar/develop/fundamentals) and [anchor guidance](https://developers.google.com/ar/develop/anchors) for the principles. ARCore is a possible phone baseline. A phone in a pocket cannot supply head pose by itself.
+4. Hide stale, occluded or uncertain dots. Do not bridge an unmeasured drop or jump between surfaces. On tracking loss clear the old anchor, reacquire and verify it before redisplay. Treat the trail as guidance only. It cannot determine whether a crossing is safe.
+
+**Proposed test, not a result.** Use surveyed marks at 3, 5 and 8 m and a camera at the eye position on a moving rig. Test a 1 m translation, turns, plain flooring, sun, glare, a step and a person passing. Compare RGB + IMU against each depth mode. Log the fraction of frames with valid dots alongside median and 95th percentile position error, invalid dots shown, time to clear, reacquisition delay and battery draw. A first lab goal is ≤5 cm 95th percentile lateral error at 3 m and zero retained dots on deliberately invalid surfaces. At 60°/s, 20 ms of uncompensated yaw means 1.2°, about 6.3 cm sideways at 3 m. A 5 Hz depth update arrives every 200 ms. Use faster pose updates for rendering. Never substitute the depth frame rate for pose tracking.
+
+### Depth power budget
+
+The [existing estimate](engineering/prototype-1/power-check.cjs) is 441.18 mW before additional ranging. Assuming 85% rail efficiency and no overlap with its other loads, [ST tables 15–16](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf#page=21) give these illustrative totals.
+
+| L8 mode | Sensor rail | Estimated battery total | Margin to 480 mW |
+|---|---:|---:|---:|
+| Autonomous 4 × 4, 5 Hz, 5 ms integration | 12.5 mW | 455.88 mW | +24.12 mW |
+| Autonomous 8 × 8, 5 Hz, 5 ms integration | 32.3 mW | 479.18 mW | +0.82 mW |
+| Continuous | 215 mW | 694.12 mW | −214.12 mW |
+
+Start with depth disabled, then 4 × 4 on demand. Enable it only if registration improves measurably. Continuous mode exceeds budget. Even 8 × 8 autonomous leaves almost no room for extra processing, radio or retries. Measure the complete workload and disable ranging during desk work.
+
+## ARIS at work
+
+[![A paired calendar task and three office energy scenarios against the aged battery](engineering/prototype-1/work-budget.svg)](engineering/prototype-1/work-budget.svg)
+
+**Start with a companion application.** Keep documents and full applications on the phone or computer. ARIS can aim to handle small, deliberate actions while the regular screen and keyboard remain available for detailed work.
+
+| Work | What runs where | What the wearer gets |
+|---|---|---|
+| Timer, reminder, presentation control | Lightweight local firmware and a paired host for slide changes | One icon, confirm or dismiss |
+| Calendar, email, team chat | Authenticated companion reads only authorised fields | A private cue. Review content and approve sends on the host. |
+| Spreadsheet, IDE, design software | Laptop runs the application and exposes selected commands | Build finished, next slide or review request. Open the full task at the desk. |
+| Full virtual desktop | Future remote rendering or much larger local compute and optics | Defer. Streaming still needs readable resolution, bandwidth, decoding, input and sustained display power. |
+
+The [STM32N657I0](https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html) has 4.2 MB SRAM. The current [optical sampling estimate](#what-reaches-the-lower-window) is about 73 × 73 samples in the square cue, before optical losses. Neither supports a credible desktop experience here. A full app launcher can expose a host action without claiming the executable runs on the wearable.
+
+**Example workflow.** Pair with explicit permission. The laptop sends a short-lived meeting ID and a reminder type. Display a bell. A tap acknowledges it. Keep names and documents on the host by default. Expire stale requests, revoke on disconnect, disclose lost connection and never queue an unconfirmed send. Use a synthetic calendar and no camera for the first test. This companion service has not been implemented.
+
+**What an office day costs.** With the [proposed 266 mAh pack](#what-266-mah-buys) at 3.85 V, 80% usable and 80% retained, the model allows **655.4 mWh**. Over 16 hours with 10 mW idle, 480 mW active gives about 63 minutes of total active use shared across all tasks. Eight hours at 480 mW plus eight idle hours needs **3.92 Wh usable**, about six times the budget. To cover that schedule the active eight hours must average at most **71.9 mW**. A desk-powered accessory could address energy but cannot expand the optical field. No all-day desktop claim.
+
+[15 energy cases](engineering/prototype-1/work-budget.csv) · [Chart and calculation source](engineering/prototype-1/work-budget.cjs). Run `node engineering/prototype-1/work-budget.cjs` from the repository root.
 
 ## ARIS OS Glass navigation
 
