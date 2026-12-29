@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[ARIS SOL charge pod](#aris-sol-charge-pod) · [Wireless transfer](#how-power-reaches-aris) · [Solar budget](#sunlight-battery-life-and-operating-cost)
+
 [Ground navigation lab](#keeping-navigation-dots-on-the-ground) · [Depth sensor comparison](#which-depth-sensor-belongs-in-the-junction) · [ARIS at work](#aris-at-work)
 
 [Silicon-carbon battery study](#silicon-carbon-in-the-unchanged-rear-band) · [Cell comparison](#what-suppliers-actually-list) · [Supplier brief](#supplier-brief-and-acceptance-tests)
@@ -859,6 +861,129 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## ARIS SOL charge pod
+
+**Keep ARIS unchanged on the outside. Build a solar-assisted pendant that charges at close range.** The charging brief from the founder’s brother proposes BLE identification and automatic charging once aligned. The extension explored here adds local AI and a way to assist ARIS during wear. Neither proposal has been tested on a person.
+
+![Three ARIS SOL industrial design concepts in pearl white with graphite solar faces](engineering/prototype-1/sol/family.png)
+
+| Concept, left to right | Trial width × height × depth | Why build it? | Main compromise |
+|---|---|---|---|
+| **A · Shield** | 74 × 88 × 18 mm | Flat square panel, rounded shoulders and a tapered lower grip. First bench enclosure. | Large on a necklace. Try a bag strap or shirt clip too. |
+| **B · Orbit** | Ø84 × 18 mm | Circular rear target is easy to find by touch. | Needs a shaped solar laminate for the pictured front. Check pack corners. |
+| **C · Leaf** | 58 × 102 × 19 mm | Narrow split face sits along a strap. | The taper needs a new board layout, custom PV and possibly a different pack. |
+
+[![Front, rear, side and top studies for all three options](engineering/prototype-1/sol/views.svg)](engineering/prototype-1/sol/views.svg)
+
+![Shield in the hand and on a cord](engineering/prototype-1/sol/scale.png)
+
+*AI-generated appearance and scale studies. The drawings define trial dimensions. The photographs illustrate styling only. Neither demonstrates fit or safe wear.*
+
+### Shield internal layout
+
+[![Shield plan with pack and AI board, plus an exploded thickness allocation](engineering/prototype-1/sol/stack.svg)](engineering/prototype-1/sol/stack.svg)
+
+| Layer or block | Candidate and allocation | Verification needed |
+|---|---|---|
+| Solar face | [Voltaic P122](https://voltaicsystems.com/0-3-watt-6-volt-solar-panel-etfe/), 52 × 52 × 2.6 mm, 8 g. Recess at x = 11, y = 11 mm from upper left. | Flush ETFE face. Check rear junction, wire bend and shade from the cord. |
+| Protected 1S battery | [Preliminary LP 603759 sheet](https://www.fpbattery.com/wp-content/uploads/2024/04/fpbattery-603759-3.7V-1500mAh-Lithium-Polymer-Battery-Specification.pdf), 61 × 37 × 6 mm, 25 g, 1,500 mAh at 3.7 V = 5.55 Wh. Centre horizontally at y = 12–49 mm. | Verify maximum protected dimensions, lead exit, ageing and lot documentation. The supplier lists 500 cycles to 80% at 0.2C and 25 °C. No Si-C assumption. |
+| Electronics | 46 × 20 mm board below the cell, x = 14–60 and y = 51–71. [STM32N657I0](https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html) 12 × 12 × 1 mm package, [nRF52832 BLE](https://www.nordicsemi.com/Products/nRF52832), external boot flash, gauge, power conversion and protection. | The N6 footprint consumes 144 of 920 mm² before routing. Reserve an edge antenna away from cell, PV backplane, coil and body. Test a BLE-only board first. No routed PCB yet. |
+| Power input | [TI BQ25185](https://www.ti.com/product/BQ25185) solar-capable linear charger with power path, temperature input and battery-tracking input regulation. P122 open circuit 7.28 V. | Compare against a switching solar harvester at low light. Include reverse blocking and input selection for optional 5 V USB-C backup. Never parallel the sources directly. |
+| Rear power transfer | Ø20.5 × 2.6 mm transmitter reference centred at x = 37, y = 61. Use the back of SOL directly against the ARIS controls area when removed. | Reserve 3.6 mm total for coil and shielding. The coil overlays the electronics in depth. Check detuning, heat, keep-outs and final gap. |
+
+**Stack check.** PV 2.6 + carrier and bond 1.4 + battery or board zone 7.5 + insulation 0.8 + transmitter zone 3.6 + rear shell 1.2 = **17.1 mm**. The remaining 0.9 mm is unallocated. This conservative stack uses the larger of neighbouring sections. A recessed front, flat internal ribs and no fasteners over the pouch are assumed. The 33 g panel and cell subtotal excludes housing, shield, board and cord. Try 55, 70 and 85 g inert dummies before promising necklace comfort. If fit fails, remove the optional N6 first.
+
+**AI division.** The pod can trial a small quantised command or activity classifier. Keep the N6 power-gated between requests. ARIS handles time-critical tracking, display shutdown and charging protection locally. Send selected features or short commands with consent. A phone or laptop remains the candidate for large models. Measure end-to-end energy including both radios before claiming that moving work saves power.
+
+### How power reaches ARIS
+
+[![Three energy paths with the wireless gap beside the receiver](engineering/prototype-1/sol/paths.svg)](engineering/prototype-1/sol/paths.svg)
+
+| Approach | How it works | Recommendation |
+|---|---|---|
+| A · Self-aligning contact | A removable shaped saddle references the existing band. A matched magnetic pair in the accessory and removable collar could help centre the coils. No exposed charging contacts. | Start with a nonmagnetic keyed saddle and dummy band. Try magnets only after implant and field review. Do not assume the current band attracts magnets. |
+| B · No attachment | Bring the two faces within a few millimetres. Use low-energy detection and relative coupling feedback to guide positioning. | Test on a fixed jig. No self-positioning force is provided. BLE proximity cannot establish coil alignment. Movement makes this unreliable for walking. |
+| C · While worn | Route protected low-voltage DC from SOL through a breakaway cord to a small detachable transmitter head beside the rear band. The last gap is inductive. | A hybrid experiment. Move the transmitter driver and coil to the head for this variant. Model a 28 × 30 × 9 mm clip first. Its added mass, heating, strain and geometry remain open. |
+| D · Chest or pocket to ear through air | A free pendant might be tens of centimetres from the receiver. Bluetooth carries data only. | No charge credit. [RF power](https://www.powercastco.com/faq) needs a different receiver, link budget and exposure assessment. No verified solution here sustains 480 mW at that distance. |
+
+**Receiver fit is the first gate.** ARIS reserves Ø14 mm in a 38 × 16 × 4 mm controls bay. These [Analog Devices reference designs](https://www.analog.com/en/products/ltc4124.html) specify coil separations for their own assemblies. Recheck with enclosure walls, tolerances and shielding included.
+
+| Reference pair | Receiver coil | Gap | Charge setting | Power equivalent at 3.85 V |
+|---|---|---|---:|---:|
+| [DC2769A-A](https://www.analog.com/media/en/technical-documentation/user-guides/dc2769a-a-kit.pdf) | 6 × 2 mm | 0.5 mm typical | 10 mA | 38.5 mW |
+| **[DC2769A-B](https://www.analog.com/media/en/technical-documentation/user-guides/dc2769a-b-kit.pdf)** | **Ø10 × 1.68 mm** | **2–5 mm** | **25 mA** | **96.25 mW** |
+| [DC2770A-B](https://www.analog.com/media/en/technical-documentation/user-guides/dc2770a-b-kit.pdf) | Ø17 × 0.8 mm | 3–5 mm | 100 mA | 385 mW |
+
+Choose **DC2769A-B** for an off-body baseline. It uses LTC6990, a Würth 760308101104 transmitter, 760308101208 receiver and LTC4124. Allow for the 5 V transmitter supply from the 1S pack. The receiver leaves 2 mm radial allowance inside Ø14 and 2.32 mm thickness before PCB, shell clearance and other parts. Verify the full assembly including independent controls. The 100 mA kit exceeds both the reservation and the preliminary 170 mAh pack’s 85 mA charge limit. Do not mix coils and assume the same performance.
+
+**Charge versus operation.** At the proposed 3.85 V, 480 mW needs about 125 mA before additional charging current. At 25 mA a 15-minute rest can supply at most 6.25 mAh of charge equivalent, 2.35% of 266 mAh. A full ideal refill would take 10.64 hours before taper and loads. A 96 mW contribution could outweigh 10 mW idle, but falls about 384 mW short during 480 mW use. These are battery-side comparisons. Charge current is not a guaranteed system rail. Verify power-path behaviour, termination under load and net signed battery current. If the goal is sustained active use, evaluate a separately regulated wired path or a new receiver, not a stronger transmitter alone.
+
+### Pairing and automatic start
+
+```mermaid
+flowchart LR
+  P[PV or USB input selector] --> C[Charger and protected SOL pack]
+  C --> V[Regulated transmitter supply]
+  V --> T[Local or cord-end transmitter]
+  T -. short inductive gap .-> R[ARIS receiver and charger]
+  R --> B[ARIS battery and load]
+  S[SOL BLE controller] <-->|Consent and telemetry| H[ARIS controller]
+  S --> G[Hardware enable gate]
+  F[Temperature, object and current checks] --> G
+  G --> V
+```
+
+1. **Pair once.** Require a deliberate action on both devices. Bond using established BLE security. Expose charge level via the [Battery Service](https://www.bluetooth.com/specifications/specs/battery-service/) and a private service for faults, temperatures and measured power. Keep personal content outside charging telemetry.
+2. **Align.** One blue pulse means recognised. A mechanical key positions the saddle. Require receiver detection, valid temperature and pack state, an approved profile and foreign-object checks. Do not start solely on signal strength.
+3. **Transfer.** Permit automatic start only for an opted-in, recognised pair after all checks pass. Confirm net battery gain before reporting “charging”. Show “assisting” if discharge merely slows. The demo pair alone is not a complete protection system.
+4. **Stop.** Local hardware must disable transfer on removal, overtemperature, invalid reading, excess current, timeout or foreign object. In this design a lost control session also stops the transmitter. Require fresh checks before restart. The light goes dark on completion. Report the reason for any fault on Glass OS.
+
+
+### Sunlight, battery life and operating cost
+
+[India’s Ministry of New and Renewable Energy](https://mnre.gov.in/ministry/our-division/details/solar-QjM4ETMtQWa) reports 4–7 kWh/m²/day across much of India. Use five equivalent full-sun hours only as an example. The [panel listing](https://voltaicsystems.com/0-3-watt-6-volt-solar-panel-etfe/) calls it 0.3 W and lists 0.40 W peak at 6.23 V and 65 mA. Budget 0.30 W, then measure. Assume 55% panel-to-stored efficiency including linear conversion and mismatch. Exposure below represents how much of the available sun reaches the panel. No worn exposure has been measured.
+
+| Example day | Exposure factor | Stored before SOL loads | Empty-to-full equivalent |
+|---|---:|---:|---:|
+| Covered pocket | 0% | 0 | Never |
+| Frequently shaded | 15% | 0.124 Wh | 44.8 days |
+| Example on clothing | 35% | 0.289 Wh | 19.2 days |
+| Exposed bag strap | 65% | 0.536 Wh | 10.3 days |
+| Well-oriented, unshaded | 100% | 0.825 Wh | 6.7 days |
+
+Daily stored Wh = rated watts × equivalent sun hours × exposure × 0.55. At 35% exposure the daily budget supports only **12 mW average** over 24 hours before exporting any energy. A constant 50 mW processor and radio load alone consumes 1.2 Wh/day. Even the listed 0.40 W panel peak is below active ARIS demand before conversion losses. Keep the optional USB-C backup and record actual harvest on a bag, shirt and desk across weather and seasons. A pocket can carry stored energy but cannot collect useful light when covered.
+
+**How many top-ups?** With 80% of 5.55 Wh allocated to use, SOL offers 4.44 Wh. At an assumed 35% end-to-end transfer efficiency, 96.25 mW delivered requires 275 mW from SOL. Add 50 mW local overhead and the transfer duration is 13.66 hours, equivalent to 1.28 nominal ARIS packs if ARIS consumes nothing. At 20% efficiency the same model gives 0.79 packs. At 50% it gives 1.72. These are sensitivity tests, not kit efficiency measurements. Measure both ends before quoting runtime.
+
+[30 solar cases](engineering/prototype-1/sol/sun.csv) · [Nine transfer cases](engineering/prototype-1/sol/transfer.csv) · [Rebuild calculations and drawings](engineering/prototype-1/sol/study.cjs) with `node engineering/prototype-1/sol/study.cjs`.
+
+### Manufacturing, safety and prototype costs
+
+**Enclosure.** Print an inert shell and use mass dummies first. Trial injection-moulded pearl PC/ABS with a recessed PV bond, hidden rear service screws, perimeter gasket, removable TPU saddle and breakaway cord. Leave no conductive decorative ring around either coil. Keep the cell away from clamp loads. Route heat from the regulator and AI processor toward a shaded edge. Test any spreader for eddy-current heating, antenna detuning and coupling loss. Keep the battery, coil and skin-facing surface instrumented separately. Pause AI and charging if thermal margin disappears. The [cell sheet](https://www.fpbattery.com/wp-content/uploads/2024/04/fpbattery-603759-3.7V-1500mAh-Lithium-Polymer-Battery-Specification.pdf) lists 0–45 °C for charging. That range is not a skin-contact criterion.
+
+**Prototype and volume estimates, USD.** A [25 mA evaluation kit](https://www.digikey.com/en/products/detail/analog-devices-inc/DC2769A-B-KIT/10668268) was listed at $141.23, the PV module at $6 and the [N6 chip](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32N657I0H3Q/25935640) at $24.58 single or $17.02 at 100. Confirm availability. Other figures are planning allowances for one transmitter per SOL, excluding the ARIS receiver in production.
+
+| Stage | Basis | Estimated total |
+|---|---|---:|
+| One bench setup | $147 kit and PV + $90–200 protected pack, control and regulation + $80–200 fixtures and shells + $100–300 optional AI development board | $417–847 |
+| 100 units | PV $5 + pack $8–14 + AI, BLE and memory $24–34 + charging electronics and PCB $22–38 + housing, assembly and test $18–32 | $77–123 each |
+| 1,000 units | $5 + $6–10 + $19–29 + $15–26 + $11–20 in the same order | $56–90 each |
+| 10,000 units | $4–5 + $4–8 + $15–24 + $11–20 + $7–14 | $41–71 each |
+
+Exclude engineering labour, test instruments, mould tooling, formal safety and radio testing, yield loss, freight, taxes, distribution and optional second clip. For a working prototype programme separately budget 80–160 engineering hours at an illustrative $25–60/hour, or $2,000–9,600 before hardware. Replace with local quotes before funding.
+
+**Prior art.** [Garmin solar watches](https://support.garmin.com/en-IE/?faq=xsBjBJ8HXNArEo7gH1tR88) illustrate supplemental solar collection. [Scosche WatchIt](https://www.apple.com/shop/product/hrxy2zm/a/scosche-watchit-keychain-apple-watch-magnetic-fast-charger-white) illustrates a portable magnetic wearable charger. [Oura US20240396371A1](https://patents.google.com/patent/US20240396371A1/en) discusses magnetic alignment and [Tectus US10649239B2](https://patents.google.com/patent/US10649239B2/en) discusses eyewear power coils. These are research leads. No novelty, patentability or freedom-to-operate conclusion follows. Review claims and local design registrations with counsel before commercial release.
+
+**Test order for the charging team**
+
+1. Check the receiver against the complete ARIS controls bay with inert parts. Measure actual coil separation through both housings. Reject any stack that requires bending the cell or compromising independent safety controls.
+2. Use a supplier evaluation pair, fixture, battery emulator and instrumentation off-body. Sweep 2, 3, 4 and 5 mm separations, 0, 2 and 4 mm offsets and 0°, 10° and 20° tilt. Log input watts, delivered watts, signed battery current, temperatures and interruptions at idle and active load. Do not count nameplate charge current as measured gain.
+3. Verify shutdown on misalignment, removal, thermal faults, foreign objects, sensor faults and BLE loss in qualified bench tests. Compare 1 hour with the charger on and off. Require positive net idle charge before claiming a top-up and nonnegative active current before claiming continuous operation.
+4. Keep powered tests off people pending battery, contact temperature, field exposure, implant, cord-release, sweat and mechanical review. The [FDA recommends 15 cm separation from susceptible implanted devices](https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices). This is particularly relevant for a chest pendant. Keep magnets out of the first chest mock-up. Review [ICNIRP exposure guidance](https://www.icnirp.org/en/publications/article/rf-guidelines-2020.html) and [BIS product categories](https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en) with qualified labs. No regulatory clearance is claimed.
+
+
+**[Download the blank bench log](engineering/prototype-1/sol/bench.csv)** · 72 combinations of coil gap, lateral offset, tilt and simulated headset load. Use a fixture off the body. Record the minimum face clearance and reject any setting that would cause contact. Keep load, state of charge and test duration consistent when comparing positions. Positive battery current means net charging. Log a baseline with SOL off at each load.
 
 ## Silicon-carbon in the unchanged rear band
 
