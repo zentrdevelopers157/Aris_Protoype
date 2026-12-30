@@ -10,6 +10,72 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+## Start here • ARIS as a design project
+
+**Can a computer sit around one ear without pulling your attention away from the person in front of you?** Start with what touches the wearer. Then follow one interaction from the ear to the processor and back to the eye. The studies below explore several generations. For this model use **C2, SG2002, 256 MB RAM, 8 GB eMMC and two proposed 400 mAh cells**.
+
+| What you want to understand | Where to start | Try this as a designer |
+|---|---|---|
+| Shape and fit | [CAD studio](#cad-studio) · [Design gallery](#design-gallery) | Trace the outline and mark every place that could press, slip or snag. |
+| Weight and comfort | [Balance exercise](#balance-exercise) · [Fit and heat](#fit-and-heat) | Compare equal weights near the tip and ear. |
+| How the wearer sees | [Light path](#optical-geometry) · [Gaze](#gaze-and-retinal-projection) | Sketch the eye, the clear guide and the tiny area where the image is visible. |
+| Electronics | [Board and radio](#fitting-emmc-and-direct-wi-fi) · [Sensors](#environmental-sensing) | Find the blue boards in the model. Count their connections across moving parts. |
+| Power and heat | [Thermal path](#thermal-path) · [16-hour test](#the-16-hour-energy-test) | Change active minutes in the calculator. Compare the energy cost with standby. |
+| Experience | [Glass OS](#aris-os-glass-navigation) · [The companion](#aris-in-aris-os-glass) · [Campaign](#look-up-campaign) | Draw a scene with one useful cue. Draw the moment the cue should disappear. |
+| Proof | [Standards](#standards-and-release-evidence) · [Roadmap](#roadmap) | Separate a visual concept, a calculation and something a person has tested. |
+
+### CAD studio
+
+[Download editable STEP assembly](engineering/prototype-1/cad/ARIS-C2.step) · [3D GLB preview file](engineering/prototype-1/cad/ARIS-C2.glb) · [Parametric Python source](engineering/prototype-1/cad/build.py) · [Part ledger](engineering/prototype-1/cad/parts.csv)
+
+**Open the STEP in a mechanical CAD tool.** STEP carries solid geometry and named parts. GLB is a lightweight visual model. For the construction logic, edit the Python source. Hide Bay1, Bay2, Rear_case and Sensor_case. Follow Cell1 and Cell2 around the band, then find B0SoC and B6eMMC on opposite board faces. B0SoC is the computer. B6eMMC holds data when power is off. In the tip, Relay_space reserves volume for optical work.
+
+[![C2 cutaway with cells and the original target-weight centre marked in red](engineering/prototype-1/cad/assembly.png)](engineering/prototype-1/cad/assembly.png)
+
+**Read the colours.** Mint parts store energy. The blue boards distribute signals. The orange processor generates heat. Violet marks the radio and audio envelopes. The red dot marks the initial 60 g allocation. Some covers are hidden so you can see through the product.
+
+[![Two orthographic views of the C2 level band with nominal dimensions](engineering/prototype-1/cad/dimensions.png)](engineering/prototype-1/cad/dimensions.png)
+
+An orthographic view removes perspective so nearby objects do not appear larger. The top view shows how the band wraps. The side view shows the relationship between the arm and ear. The [fixture dimensions](engineering/prototype-1/dimensions.md) are our starting constraints. The level C2 arc, an assumed 85 mm centreline radius, loop spline, 18 mm inward arm offset and 6 mm drop define this interpretation. The 240 mm dimension follows the curve. The complete model spans approximately **247 × 169.4 × 78.5 mm** along its three axes. The earlier 52 × 78 loop is a nominal target. Check the actual opening on a headform.
+
+| Zone | Modeled geometry, mm | What the first mock-up must answer |
+|---|---|---|
+| Rear | 20 high, 10 deep in rigid sections, 2 liner. Two 44 mm bays, 42 mm controls. Links 12, 15, 53 and a 30 mm free end. | Can the band open without squeezing a cell or losing tip alignment? The end is a simplified thin return. |
+| Cells | Two curved 38 × 15 × 5 envelopes. 0.7 mm trial rigid case walls. | Does a supplier meet the curved envelope including growth and lead exits? |
+| Rear electronics | 21 × 14 × 0.8 board plus package blocks and Ø10 × 1.68 receiver | Can pads, shields, coil leads and the flex termination be routed? |
+| Ear | 24 × 14 × 9 housing around a two-sided 19 × 9 sensor board | Can the camera see past the arm? Where do the antenna and acoustic vents go? |
+| Front | 100 projected length including 18 × 8 × 7 tip. Internal tip 14 × 5 × 4. Clear extension 12 × 4 × 0.5. | Can an optical supplier deliver the complete image path and eye clearance? The guide is a physical proxy. |
+
+**What passed.** The generator checked 45 valid part shapes, screening 990 pairs by bounding boxes and exact solid intersections for nearby pairs. [No overlap above 0.00001 mm³](engineering/prototype-1/cad/clashes.csv) was found. A clean overlap test can also describe parts floating in space. It proves neither attachment nor assembly access. This is a packaging model. Mounts, seams, ribs, wiring, seals, antenna, optical engine and driver details, bridge, vents and safety circuitry still require engineering. No powered wear trial is implied.
+
+### Balance exercise
+
+Centre of gravity is where the combined weight balances. Start with a ruler and two clips. Move one clip farther out and feel the turning effect at your fingers. The same thing happens when a small driver is moved toward the suspended tip. In CAD, multiply each part centre by its mass, add the results and divide by total mass. Repeat for each axis. The origin is the ear-loop datum, 26 mm forward of the band start. Positive X goes rearward, Y inward and Z upward.
+
+| Calculation | Total | Centre X, Y, Z in mm | Room to 65 g |
+|---|---:|---|---:|
+| Original allocation, uniform mass within each part | 60.00 g | 29.9, 35.7, −2.9 | 5.00 g |
+| Revised shell at assumed 1.05 g/cm³ plus 3 g assembly allowance | **64.26 g** | **34.3, 33.8, −2.9** | **0.74 g** |
+| Revised shell at 1.20 g/cm³ plus the same allowance | 66.36 g | 33.9, 33.4, −3.1 | 1.36 g over |
+
+**What changed after modeling.** The original shell solids occupied 17.76 cm³. Reducing three bay walls from 1 to 0.7 mm and hollowing the rim brought the total to 13.965 cm³ including a revised attachment. The thinner walls need stiffness, fatigue and assembly tests. At 1.05 g/cm³ the shell alone is 14.66 g. Add the other assigned 46.6 g and a separate 3 g for unmodeled interconnects and fixings concentrated at the band start for this sensitivity test. This differs from the earlier 60 g ledger. It avoids assuming those parts are weightless. The spring sections, pad, spreader and internals still use assigned masses. The circuit blocks share group weights equally as placeholders. The 5.5 g optical allowance is lumped in the tip, which exaggerates forward load if the source moves rearward.
+
+The shell density ceiling with these assumptions is **1.103 g/cm³**. Two 9 g packs instead of two 8 g packs take the 64.26 g example to 66.26 g. Weigh samples before choosing materials. [Compare the sensitivity table](engineering/prototype-1/cad/balance.csv). Place inert weights at the modeled centres and measure drift and pressure on both ear and rear pad. The red dot alone cannot predict comfort.
+
+### Thermal path
+
+[![Rear-bay cross section with intended outward heat flow and the separate receiver](engineering/prototype-1/cad/heat.png)](engineering/prototype-1/cad/heat.png)
+
+Heat needs a continuous route. Follow the orange processor toward the thin orange sheet. The chip is flat, the sheet is curved and **the gap is real in this model**. At the chip centre the radial gap is about 1.08 mm. The spreader also stops short of covering the full chip at one edge. Extend coverage away from the receiver and test an electrically insulating thermal interface. Check added mass, force on solder joints and electrical clearance. The intended route continues through the outer wall to air. Some heat still travels through the board toward the liner and cells. The arrows indicate intent only. This is not a temperature simulation.
+
+On a fixture use a dummy heater, then a live processor with optical output disabled. Compare with and without the interface at the same measured power. Log ambient, chip, outer wall, liner, both cell ends and radio temperatures until stable. Compare temperature rise divided by power. Use the [test log](engineering/prototype-1/field/bench.csv) and [safety review](#standards-and-release-evidence) before considering human testing.
+
+**Rebuild the study.** From the [CAD folder](engineering/prototype-1/cad), with the repository intact, use Python 3.12, CadQuery 2.6.1, NumPy and Matplotlib. Run `python build.py`, `python balance.py` then `python views.py`. The model reads the existing field and compact board coordinate tables. The geometry generator exports STEP, GLB, a temporary mesh, the target mass ledger and clash report. The [balance script](engineering/prototype-1/cad/balance.py) and [views script](engineering/prototype-1/cad/views.py) create the sensitivity table and illustrations.
+
+<details>
+<summary>Open the full research index and earlier design alternatives</summary>
+
+
 [60 g design](#a-60-g-aris-for-a-16-hour-day) · [Dual processors](#dual-processors-without-a-larger-board) · [16-hour test](#the-16-hour-energy-test) · [Standards](#standards-and-release-evidence)
 
 [Power, heat and 8 GB storage](#standalone-power-heat-and-storage) · [Wi-Fi placement](#fitting-emmc-and-direct-wi-fi) · [Measurements](#published-power-and-heat-evidence)
@@ -65,6 +131,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Flowchart library](#flowchart-library) · [Roadmap](#roadmap) · [Manufacturer diagrams](#manufacturer-diagrams) · [Visual inspiration](#visual-inspiration) · [Research desk](#research-desk)
 
 All illustrations appear on this page. Select one to enlarge it. Product renders are concepts, dimensions are trial assumptions, and supplier images show other hardware.
+
+</details>
 
 ## Why choose ARIS?
 
