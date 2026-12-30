@@ -10,9 +10,77 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Start with the latest decision** · [Three combiners and two bends](#three-combiners-and-two-bends) · [Design review](#design-review) · [Progress tracker](#progress-toward-a-working-aris)
+
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Three combiners and two bends
+
+**Keep the C2 shell. Defer the full trail.** At the assumed eye position, none of the three approaches can put all five points on the ground through the existing side leaf. The first test worth building is one peripheral direction cue. A route that turns toward the leaf still misses it. A vendor price cannot fix that geometric constraint.
+
+[![Top view with missed C2 leaf and three dimensioned front surface controls](engineering/prototype-1/cad/combiner.png)](engineering/prototype-1/cad/combiner.png)
+
+**How to read the drawing.** Imagine looking from the pupil toward a dot on the pavement. The last optical surface must intercept that line somewhere before the light travels through air into the pupil. Changing the lens farther back in the arm cannot move that last point of contact. The left drawing shows the existing tip. The three rectangles on the right are deliberately placed **in front** of the pupil as comparison fixtures. None is installed in C2.
+
+| Approach | How it would work | One bend, mm | Fixed area covering straight and both bends, mm | What to measure next |
+|---|---|---:|---:|---|
+| Curved transparent combiner | A partially reflecting curved surface steers display light while passing the scene. Curvature can supply focusing power. | 4.60 × 9.28 | 6.58 × 9.31 | Check distortion of a real grid through the substrate, image blur and double reflections |
+| Folded path | A mirror redirects the optical path inside the package. A final tilted splitter combines the scene and image. | 6.00 × 10.70 | 9.46 × 10.70 | Measure transmission, stray reflections, mirror alignment and clearance for a mount |
+| Freeform holographic optical element (HOE) | A spatially varying diffraction pattern can steer and focus light on a thin carrier. | 4.60 × 9.27 | 6.60 × 9.27 | Obtain angular efficiency versus wavelength, colour shift, ghost images and pupil uniformity |
+
+Dimensions are **sampled surface width × height**, including 0.30 mm per edge. A fixed area must cover the union of the routes, since a real plate cannot slide sideways at every turn. The curved carrier saves only about 0.02 mm of width versus the flat one here. Neither fits a 4 mm vertical opening. These are geometric footprints before dot size, alignment tolerances or mounting. They are not optical prescriptions. The fold model evaluates the last plate only, and the HOE model tests its carrier without assuming diffraction efficiency.
+
+<details><summary>Reproduce the calculation and see where the limits come from</summary>
+
+Use the [earlier pupil pose](#c2-ray-study). Define F forward, L lateral toward +Y, D down, all in mm relative to that pupil. For a level head at 1.6 m, the five ground points have forward distances 8, 5.71, 4.44, 3.64 and 3 m. Pair them with illustrative lateral offsets 0.80, 0.50, 0.25, 0.10 and 0 m, then mirror the offsets. The straight route has zero offsets. These bends are examples, not measured walks.
+
+At forward depth F the ray is at L = lateral pupil offset + F × lateral ground distance / forward ground distance. D = vertical pupil offset + F × 1.6 / forward ground distance. Sample 81 horizontal offsets and both vertical extremes of a conservative ±1 mm square covering pupil radius and refit error. That gives 7,290 intercepts across three surfaces, three routes and five dots. These are samples of geometric extent, not independent experiments.
+
+* The actual leaf lies at L from −8.5 to −8 mm and F from 12.33 to 24.33 mm. Straight or positive bends stay at L ≥ −1. On the mirrored bend even the closest bound is −1 − 0.10 × 24.33 = −3.433 mm. **At least 4.57 mm of lateral separation remains** after rounding. This test precedes any coating choice.
+* The comparison cylinder has (F + 20)² + (L − 1)² = 40², using arc length for width. The folded plate uses F + L = 21 with width along the slope. The flat carrier uses F = 20. All three share the same reference point at F = 20, L = 1. Radius, tilt and offset are illustrative. No global optimisation is claimed.
+* A 2D pupil expander can help distribute image light across eye positions. It still needs an output surface in the required lines of sight. A measured eye pose, head angle, wider turn or a new final surface requires another trace. Do not extrapolate to every wearer.
+
+Run [build.py](engineering/prototype-1/cad/build.py), [trace_c2.py](engineering/prototype-1/cad/trace_c2.py) and [combiner.py](engineering/prototype-1/cad/combiner.py) in that order. [Nine footprint calculations](engineering/prototype-1/cad/combiner.csv). The new script also checks the original 900 rows against the four previous totals.
+
+</details>
+
+**Research context.** [Xiong et al., near-eye display review](https://www.nature.com/articles/s41377-021-00658-8) covers combiner architectures and optical trade-offs. [Curved freeform HOE study](https://www.mdpi.com/2304-6732/11/12/1194) describes field-dependent phase optimisation. Neither paper validates C2. The dimensions above come from our own model.
+
+### What ₹8,495 can buy
+
+Use **₹8,494.42** as the calculated per-attempt optics ceiling rounded to paise at 90% final yield. The earlier ₹8,495 was approximate. At a ₹4,200 engine and driver allowance, ₹4,294.42 remains for relay, substrate, coating or grating, input coupling and mounts. A ₹3,500 allocation for these leaves only ₹794.42. Optical alignment labour is already in assembly. Avoid counting it twice.
+
+| Final yield | Maximum optical stack | After ₹4,200 engine | Does the assumed ₹7,700 stack fit? |
+|---|---:|---:|---|
+| 80% | ₹6,339 | ₹2,139 | No |
+| 85% | ₹7,417 | ₹3,217 | No |
+| 90% | ₹8,494 | ₹4,294 | Yes, on paper |
+| 95% | ₹9,572 | ₹5,372 | Yes, on paper |
+
+Formula from the [commercial model](#commercial-cost-in-inr): (39,999 × 0.65 − 4,450) × yield − 10,900. The assumed stack needs at least 86.32% yield. None of the custom options has a verified quote. For scale, [Edmund India’s 50 mm square visible splitter](https://www.edmundoptics.in/p/50-x-50mm-50-50rt-vis-plate-beamsplitter/37200/) listed ₹20,683 each at 6–25 pieces including tax. It is a lab reference of a different size, quantity and tax basis. Do not use that price for production.
+
+**Procurement decision.** Borrow a plate for the bench. Request matched engine and carrier samples only after verifying the pupil pose. Ask each supplier for sample, 1,000 and 10,000 piece pricing, tooling, usable clear aperture, angular throughput, rejected-part policy and calibration time. Recalculate if tooling or alignment labour increases. Keep the pad, cloud service and taxes separate.
+
+## Design review
+
+Read this as a guide to the project history. Earlier chapters retain alternatives and failed assumptions.
+
+| What we set out to do | Work recorded | What would prove it |
+|---|---|---|
+| [Protect attention](#why-choose-aris) | One-ear wearable, quiet default, short assistance and an optional fairy guide | Observe whether people finish a real task and return to conversation without extra prompts |
+| [Make it wearable](#design-gallery) | C1/C2 iterations, rear band, open loop, slim arm, 45 CAD parts and 990 pair checks | A weighted headform mock-up, measured position repeatability and actual attachment details |
+| [Balance weight and heat](#fit-and-heat) | Estimated 64.26 g including allowance. Only 0.74 g remains. A 1.08 mm processor-to-spreader gap interrupts the heat path | Weigh parts, verify centre of gravity, bridge the gap and measure surface temperatures on a fixture |
+| [Deliver the image](#optical-geometry) | Compared laser scanning, MicroLED, OLED and LCoS. Studied a 4.65 mm relay, prism clipping, 0.5 mm guide and side exit | Demonstrate one visible cue through a matched guide on a camera pupil, then measure contrast and alignment |
+| [Understand the scene](#environmental-sensing) | RGB, depth, motion, ambient light and [gaze](#gaze-and-retinal-projection) studies | Measure drift and latency against floor markers. Hide cues when tracking fails |
+| [Run independently](#standalone-aris-without-a-phone) | SG2002, 256 MB RAM, 8 GB storage, Wi-Fi and an always-on controller proposed. 21 × 14 mm board study | Boot hardware, measure memory and wake time, then route the board. Local general-purpose AI remains unproven |
+| [Power a day](#standalone-power-heat-and-storage) | Two proposed 400 mAh cells. Model assumes two active hours and 14 quiet hours. Aged case leaves 59 mWh. Cove and SOL are charging concepts | Obtain protected-cell dimensions and run a 16-hour discharge and temperature log without solar credit |
+| [Design Glass OS](#aris-os-glass-navigation) | Minimal launcher, chat, weather, voice, gesture, daylight contrast, dots and optional companion | Test legibility, interruption rate, privacy controls and dismissal with a working interface |
+| [Explain the product](#look-up-campaign) | Look Up campaign, launch narrative and wearer-view demonstrations | Clearly label simulated views. Validate a consent-based stage feed before showing live private content |
+| [Make it commercial](#commercial-cost-in-inr) | 10,000-unit scenarios and assembly budget | Supplier bids, pilot yield, repeatable calibration, compliance and service costs |
+
+**Next experiment.** On an unpowered headform, measure the pupil marker relative to the leaf at three refits with a scale in top and side photographs. Register the forward axis and pitch. Replace the assumed pupil coordinates, then compare a central forward cue and the single side cue at slope 0.36. Record any missed ray before requesting optics. Keep powered hardware on a laboratory fixture pending safety review.
 
 ## Progress toward a working ARIS
 

@@ -1,0 +1,10 @@
+route,surface,forward_min_mm,forward_max_mm,lateral_min_mm,lateral_max_mm,down_min_mm,down_max_mm,surface_width_with_border_mm,height_with_border_mm
+straight,Curved R40,19.95,20.0,-1.0,1.0,2.99,11.6667,2.6008,9.2767
+straight,Fold 45°,20.0,22.0,-1.0,1.0,3.0,12.7333,3.4284,10.3333
+straight,Flat HOE carrier,20.0,20.0,-1.0,1.0,3.0,11.6667,2.6,9.2667
+bend,Curved R40,19.95,20.0,-1.0,2.995,2.99,11.6667,4.5967,9.2766
+bend,Fold 45°,18.1818,22.0,-1.0,2.8182,2.6364,12.7333,5.9997,10.697
+bend,Flat HOE carrier,20.0,20.0,-1.0,3.0,3.0,11.6667,4.6,9.2667
+reverse,Curved R40,19.8015,20.0,-2.9801,1.0,2.9603,11.6667,4.5867,9.3064
+reverse,Fold 45°,20.0,24.4444,-3.4444,1.0,3.4444,12.7333,6.8854,9.8889
+reverse,Flat HOE carrier,20.0,20.0,-3.0,1.0,3.0,11.6667,4.6,9.2667
