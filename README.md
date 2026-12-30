@@ -14,6 +14,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Progress toward a working ARIS
 
+**On the workbench** · [Build P1-A and P1-B](#two-experiments-one-question) · [Print the illustrated kit and target](engineering/prototype-1/cad/studio.pdf) · [Print the full-size C2 outlines](engineering/prototype-1/cad/fit-sheet.pdf)
+
 **3 of 10 milestones documented**  🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜<br/>
 The first three cover design research. All seven physical demonstrations remain open. This counts evidence toward a first wearable demo. The hardest experiments may take most of the time.
 
@@ -32,7 +34,32 @@ The first three cover design research. All seven physical demonstrations remain 
 
 **Where the numbers are fragile.** The [weight study](engineering/prototype-1/cad/balance.csv) leaves 0.737 g at 64.263 g. Changing shell density from 1.05 to 1.20 g/cm³ raises the estimate to 66.358 g. The aged battery scenario leaves 59.08 mWh over 16 hours. Just 4 mW of extra continuous load consumes 64 mWh. Both margins depend on assumptions.
 
-### First studio exercise
+### Two experiments, one question
+
+**Will the cue stay visible when the band shifts?** Build the foam model and the cardboard eye independently. Then replay the measured movement of the foam tip on the optical bench. Both tests are planned. No hardware measurements have been recorded.
+
+**A discrepancy to resolve first.** In [C2](engineering/prototype-1/cad/build.py), the Exit solid spans 12 × 0.5 × 4 mm in X, Y, Z. Z is vertical. Our downward field study assumes **12 mm vertical**. The physical part may also be angled relative to the eye. Test two front-facing masks to isolate height sensitivity. Neither mask reproduces the actual side-mounted holographic optical element (HOE). Keep C2 unchanged until we have a measured reason to revise it.
+
+#### Materials for one pair of rigs
+
+| Build | Quantity and purpose | INR |
+|---|---|---:|
+| A | [Ten 2 mm EVA foam sheets](https://justkraft.com/product/eva-foam-sheets--black--a4-83x117-inch--2mm--pack-of-10---craft-8198bk) for laminated shapes and pads | 100 |
+| A | One roll of paper tape, foam-compatible glue, 100 g modelling clay and small sealed bags | 120–250 |
+| B | [One convex lens, 50 mm focal length, 50 mm diameter](https://erhindia.com/1-Pc-Convex-Lens--Focal-Length-5cm--/catalogue/oTHMD18K/g380NNDL) | 310 |
+| B | Black card, tracing paper, grid paper, clips and five A4 prints | 70–180 |
+| Both | Reuse cardboard for a 500 × 200 mm base, mounts, hood and band spine | 0 |
+| **Total** | **A ₹220–350 + B ₹380–490** | **600–840** |
+
+Foam and lens are listing prices. Other lines are planning allowances. Excludes delivery, lab time and tools. Borrow a mannequin head with an ear, 0.1 g scale, ruler, calipers, 1 mm punch, cutting mat, scissors, craft knife, diffuse desk lamp and phone camera. A ruler alone cannot establish half-millimetre repeatability. If tools are missing, record the uncertainty and treat results as qualitative.
+
+#### P1-A • Reproduce the shape and balance
+
+![Top and side views with the two clay cell locations in orange](engineering/prototype-1/cad/studio-0.png)
+
+Trace the rear curve onto scrap card and bend a 20 mm wide strip around the form. Use the curve as a jig. Laminate foam on the strip, trace the loop from the side view and cut its opening. Tape on a soft, blunt foam arm. Attach a paper tip marker. Check both projections against the templates before gluing. This approximates geometry and weight. Foam stiffness cannot predict production clamping force.
+
+Shape two 38 × 15 × 5 mm dummy packs. Target 8 g each including wrapping. If the clay is too light, secure small flat washers inside the dummy packs or log the mass difference. Place these at the orange bays. Add distributed ballast near the [remaining component locations](engineering/prototype-1/cad/parts.csv), subtracting the mass of the structure already there. Record any overshoot. Compare the balance point on a narrow padded support in two directions with the [model estimate](engineering/prototype-1/cad/balance.csv).
 
 [![Top and side projection worksheet preview](engineering/prototype-1/cad/fit-1.png)](engineering/prototype-1/cad/fit-sheet.pdf)
 
@@ -43,6 +70,27 @@ Print the [two full-size views](engineering/prototype-1/cad/fit-sheet.pdf) at ac
 3. Enter each reading in the [trial log](engineering/prototype-1/fit-trials.csv). Keep failed trials. If the tip moves farther than the optics tolerate, revisit retention before shrinking the electronics further.
 
 Update the count only when the relevant row links to a dated result with the revision, setup and observations. Keep powered optics on the bench pending safety review.
+
+#### P1-B • Build a paper-screen artificial eye
+
+![Target, black aperture card, simulated pupil, focusing lens and paper retina](engineering/prototype-1/cad/studio-1.png)
+
+The black hole controls which rays enter. The lens makes an upside-down image on tracing paper, our substitute retina. The orange line illustrates a possible blocked ray. Use only diffusely lit paper indoors. Keep the lens away from sunlight. No lasers, powered projectors or human viewing through the rig.
+
+1. **Print** [page 3](engineering/prototype-1/cad/studio.pdf) at 100% landscape A4. Verify the 50 mm bar. Mount vertically with the cross 190 mm above the base. Light the white paper evenly. The five black dots represent downward angles from 11.31° to 28.07°.
+2. **Build the eye.** Punch a 1 mm hole in opaque card and centre it immediately in front of the lens. Put the hole at cross height, 320 mm horizontally from the target. Behind the lens, slide a 60 × 60 mm tracing-paper screen inside a dark cardboard hood. Start near 59 mm behind the lens. The thin-lens estimate is 50 × 320 / (320 − 50) = 59.3 mm. Adjust for actual lens thickness and focus. Photograph the screen from behind under the hood.
+3. **Establish a control.** With no mask, require five distinct dots in one exposure. If dim, shade the screen and lengthen camera exposure. A larger pupil can help alignment, but restore 1 mm before scoring. If the control fails, stop and fix focus or alignment. Lock the eye and camera in place.
+4. **Add the tip surrogate.** Put the 4 mm wide × 12 mm high opening 20 mm in front of the pupil. Position its top 2 mm above the axis. For a second 12 mm wide × 4 mm high opening centre it 4 mm below the axis, keeping the same centre as the first. Verify the cut edges. Record each orientation separately.
+5. **Sweep the mask.** Move the mask left, centre and right by −0.5, 0 and +0.5 mm at each of three vertical offsets. Down and wearer-right are positive. Use [one log per orientation](engineering/prototype-1/cad/bench-log.csv). Score each dot as clear, partial or missing. Lock exposure and repeat the control at the end.
+6. **Connect the experiments.** Repeat with the actual signed tip offsets from P1-A. Record rotation and changes in eye distance separately. A provisional pass requires all five distinct dots at every measured refit with valid controls. If one vanishes, repeat that position twice before changing geometry. Keep photos of failures.
+
+<details><summary>Why the lowest dot may disappear even at perfect alignment</summary>
+
+At 20 mm relief a centre ray crosses the mask at 20 × tan(angle) below the axis. The first and last centres fall at 4.00 and 10.67 mm. The tall opening ends at 10 mm, so the last centre misses by 0.67 mm. The short opening ends at 6 mm. A finite dot, pupil and rough cut edges can give partial visibility. Try moving the tall mask down 1 mm as a separate diagnostic run. This prediction concerns a passive opening only. A diffractive guide redirects light and requires its own measurements.
+
+</details>
+
+**Next optical gate.** A paper target tests clipping. It cannot establish virtual focus, daylight contrast, HOE efficiency or optical safety. For those, obtain a supplier evaluation engine with a matched guide and documented output geometry. Have an optics lab image its test pattern through a calibrated camera pupil at several positions and measure brightness, contrast and field before any wearable trial. That equipment is outside this budget.
 
 ## Start here • ARIS as a design project
 
