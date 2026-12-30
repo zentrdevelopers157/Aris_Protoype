@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Latest optical decision** · [Eyebox and pupil expansion](#eyebox-and-pupil-expansion) · [221-position test sheet](engineering/prototype-1/cad/eyebox-bench.csv)
+
 **Fit study** · [Position the C2 tip for one eye](#position-the-c2-tip-for-one-eye) · [Headform worksheet](engineering/prototype-1/cad/fit-register.csv) · [Calculated fit map](engineering/prototype-1/cad/fit-map.csv)
 
 **Start with the latest decision** · [Three combiners and two bends](#three-combiners-and-two-bends) · [Design review](#design-review) · [Progress tracker](#progress-toward-a-working-aris)
@@ -17,6 +19,60 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Eyebox and pupil expansion
+
+**Keep C2 unchanged. First test a single, re-centred 0.25° peripheral cue against an unmodified reference.** If an actual image drops out inside the geometrically usable region, compare passive replication along the diagonal shown below. No candidate has yet demonstrated the complete 2° icon over ±0.5 mm of movement in both axes within ₹8,495. No change to the shell, electronics or milestone count.
+
+The **eyebox** is the volume in which the eye can see the intended image at acceptable quality. We model a slice at one distance. **Field of view** describes how much of the scene can carry an image. Increasing the first cannot move the output leaf into the missing forward sightlines. See the [route study](#three-combiners-and-two-bends).
+
+![Three schematic views of exit-pupil replication, two-axis expansion and tracked steering](engineering/prototype-1/cad/eyebox-methods.png)
+
+| Method | What changes inside the optics | Where it helps | Main risks and decision |
+|---|---|---|---|
+| 1D exit-pupil replication | A grating or splitter produces several copies of the same view along one axis | Can fill gaps along the long diagonal if the existing guide only lights one small region | Copies share optical power. Too far apart gives dropouts. Multiple simultaneous views can cause ghosts. Compare two or three positions on a bench first |
+| 2D pupil expansion | Distribute light along two axes, often by repeating the first technique in a second direction | More freedom when the head shifts vertically and horizontally | Efficiency, uniformity, colour, thickness and coupling area become critical. Ask for measured performance through the 11.4 × 3.4 mm clear face before ordering |
+| Active pupil steering | A tracker estimates where the pupil is and a controllable optical element redirects the exit pupil | Can concentrate light at one tracked location instead of illuminating unused copies | Requires a real actuator or switchable optic. Check latency, tracking error, heat, power, loss of lock and independent optical safety controls. Defer until static testing passes |
+
+The [near-eye display review](https://www.nature.com/articles/s41377-021-00658-8) explains pupil duplication, steering and their trade-offs. A [dual-layer 2D expansion demonstration](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202502085) reports a 14 × 16 mm eyebox at 15 mm relief in a different optical system. That figure cannot be transferred to C2. [Lee et al.](https://www.kevinwrio.com/files/papers/Lee%2C%20Nam%2C%20Rio%2C%20Landig%2C%20Cheng%2C%20Lu%2C%20%26%20Silverstein%20%282024%29%20Perceptual%20evaluation%20of%20steered%20retinal%20projection.pdf) discuss latency and perceived movement in a steered retinal display.
+
+### How much movement can C2 accommodate?
+
+[![Geometric pupil clearance for point and icon, with a one millimetre square target](engineering/prototype-1/cad/eyebox.png)](engineering/prototype-1/cad/eyebox.png)
+
+Green is where every sampled field direction clears the leaf for the entire 1 mm test disk. The diagonal occurs because lateral motion changes the vertical intercept on the oblique face. Navy outlines the largest centred square. The orange target allows ±0.5 mm in both directions at once, including the corners.
+
+| Angular test pattern | Original half-travel | Re-centred half-travel | Meets ±0.50 mm geometrically after centring? |
+|---|---:|---:|---|
+| Point | ±0.503 mm | ±0.576 mm | Yes |
+| 0.25° square | ±0.461 mm | ±0.525 mm | Yes, about 0.025 mm spare |
+| 0.35° square | ±0.444 mm | ±0.504 mm | Barely |
+| 0.40° square | ±0.436 mm | ±0.494 mm | No |
+| 1° square | ±0.334 mm | ±0.370 mm | No |
+| 2° square | ±0.165 mm | ±0.163 mm | No |
+
+Re-centring here removes a 0.133 mm vertical point-ray error on the fixture. It improves the point but slightly worsens the 2° square because its extreme angles strike asymmetrically. These are **upper bounds for this full-disk criterion**, not usable image measurements. A tiny point may clear yet remain unreadable. None of the plots simulates actual grating efficiency, focus or a human pupil.
+
+<details><summary>Reproduce the geometry and test the active-steering assumption</summary>
+
+Use the [registered frame and original assumed eye](#position-the-c2-tip-for-one-eye), 23.58° peripheral yaw a, downward pitch atan(0.36), 8 mm lateral separation and 0.30 mm edge allowance. For field yaw A and pitch B, define h = sin(a) + cos(a) cot(A) and k = cos(a) tan(B) / sin(A). Side travel u and upward travel v move the intercept by −hu along X and v − ku along Z. For sample radius r and simultaneous half-travel d, reserve |h|(r + d) horizontally and r√(1 + k²) + d(1 + |k|) vertically. Subtract the corresponding centre-ray errors from 5.7 and 1.7 mm first. Check 41 yaw samples and both vertical endpoints. A negative CSV margin means even the centred sample fails that test.
+
+**Steering sensitivity.** For the re-centred 2° icon, reducing the assumed radius from 0.50 to 0.25 mm changes the limit from ±0.163 to ±0.340 mm. At 0.05 mm it is ±0.481 mm. An ideal zero-area ray reaches ±0.517 mm. These are mathematical sensitivity checks, not a specification for light entering an eye. A tracker could use a different ray within the pupil. Testing that requires a real pupil-overlap, tracking and optical exposure model. Do not interpret the geometric limit as a prediction of active performance.
+
+Run [build.py](engineering/prototype-1/cad/build.py) then [eyebox.py](engineering/prototype-1/cad/eyebox.py) in the CAD directory. [Field sweep](engineering/prototype-1/cad/eyebox.csv) · [Sample-radius sweep](engineering/prototype-1/cad/eyebox-sensitivity.csv)
+
+</details>
+
+### Budget and go/no-go test
+
+At the [planning yield](#commercial-cost-in-inr) the ceiling is ₹8,494.42 per attempt. Reserve ₹4,200 for the engine and driver. A replacement guide, relay and expansion package must therefore total **₹4,294.42 or less**. If the ₹3,500 guide stays, an additional splitter, steering element, driver, mounts and any incremental sensing together have **₹794.42** left. Do not add both allowances. No supplier has confirmed these costs. Requote calibration time separately. At 85% yield even the current ₹7,700 stack is above budget.
+
+Passive parts need no switching power but lost light may increase engine demand. Three equally powered copies receive at most one third each before losses. For active steering the aged [mixed-day model](engineering/prototype-1/wake/cases.csv) leaves 59.08 mWh. Spending all of that permits only 3.69 mW extra over 16 hours or 29.54 mW for two hours. These ceilings leave no reserve. Count only incremental tracker load. A hypothetical 20 mW continuous addition consumes 320 mWh.
+
+1. On the artificial-eye fixture, reproduce the original pose, then re-centre the point. Confirm a full reference image with no stop. Use a passive target and camera for clipping. Actual pupil expansion requires an evaluated display module on a controlled lab bench.
+2. Copy the [221-position worksheet](engineering/prototype-1/cad/eyebox-bench.csv) per setup. Step the sampling pupil in 0.25 mm increments. The two prediction columns apply only to the original pose. Record pose, cue, brightness, missing edges, duplicate images and photos separately. Inspect the central 25 positions first. Use finer metrology around failures. A coarse grid cannot resolve a 0.025 mm margin.
+3. If the full pattern fails at geometrically clear positions, distinguish focus, alignment and illumination before adding copies. Compare identical images at equal input power. If it fails at the opaque edge, more replicas cannot remove that obstruction. A pass requires a contiguous readable region including all target corners, with the measured uncertainty reported.
+4. For an active sample, measure end-to-end lag and reacquisition on a moving camera pupil. Record dropouts. Verify output disables on tracking loss and faults. Keep powered optics off people pending qualified safety review.
 
 ## Position the C2 tip for one eye
 
