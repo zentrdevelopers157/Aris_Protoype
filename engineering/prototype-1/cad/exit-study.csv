@@ -1,0 +1,5 @@
+case,height_mm,centre_down_mm,top_margin_mm,bottom_margin_mm
+Short / centred,4,7.33333,-2.82083,-2.82083
+Original,12,4,4.5125,-2.15417
+Down 1 mm,12,5,3.5125,-1.15417
+Balanced,12,7.33333,1.17917,1.17917

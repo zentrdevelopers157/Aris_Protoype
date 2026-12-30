@@ -40,6 +40,33 @@ The first three cover design research. All seven physical demonstrations remain 
 
 **A discrepancy to resolve first.** In [C2](engineering/prototype-1/cad/build.py), the Exit solid spans 12 × 0.5 × 4 mm in X, Y, Z. Z is vertical. Our downward field study assumes **12 mm vertical**. The physical part may also be angled relative to the eye. Test two front-facing masks to isolate height sensitivity. Neither mask reproduces the actual side-mounted holographic optical element (HOE). Keep C2 unchanged until we have a measured reason to revise it.
 
+#### Optical extension • Keep C2 fixed
+
+**Decision for P1-B.** Keep the 12 × 0.5 × 4 mm side leaf. Use a taller mask as a control and a compact cue as the first candidate for a short window. The CAD tip is 18 × 8 × 7 mm. Turning the leaf upright would exceed the tip height by 5 mm. The side leaf lies in X–Z, while a forward-facing mask lies across the line of sight. Equal dimensions do not make these planes optically interchangeable.
+
+![Dimensioned C2 side view and four mask positions with clearance](engineering/prototype-1/cad/exit-study.png)
+
+**Where the 0.67 mm went.** Using page 3 of the [studio kit](engineering/prototype-1/cad/studio.pdf), measure down from the cross. At 20 mm from the pupil the first and last dot centres are 4.00 and 10.67 mm down. The original mask ends at 10.00 mm. Its 0.67 mm deficit covers only the last centre ray.
+
+For a straight line from the pupil to paper 320 mm away, the mask intercept is 15/16 of the pupil coordinate plus 1/16 of the paper coordinate. Allow 0.5 mm pupil radius, ±0.5 mm pupil travel and 4 mm printed dot radius. The half-envelope is (0.5 + 0.5) × 15/16 + 4/16 = **1.1875 mm**. All rays therefore occupy 2.8125 to 11.8542 mm down. With 0.30 mm borders at both ends, the minimum physical height is **9.64 mm**. Moving a 4 mm opening cannot recover the whole trail.
+
+| Front-facing control | Centre below cross | Worst vertical margin | Prediction |
+|---|---:|---:|---|
+| 4 mm high, best centred | 7.33 mm | −2.82 mm | Both ends clip |
+| 12 mm high, original | 4.00 mm | −2.15 mm | Last dot clips |
+| 12 mm high, down 1 mm | 5.00 mm | −1.15 mm | Still clips |
+| 12 mm high, down 3.33 mm | 7.33 mm | +1.18 mm | Clears this model |
+
+The midpoint (4.00 + 10.67) / 2 balances the two margins. For the tall mask the acceptable downward shift is about 2.16–4.51 mm. These predictions assume a thin opaque stop, exact alignment and no other obstruction. A 0.5 mm **mask** shift instead of pupil travel costs another 0.03125 mm of margin. Do not apply both shifts unless testing both errors together.
+
+**Keep the shell, change the cue.** The [compact test target](engineering/prototype-1/cad/compact-cue.pdf) packs five 1.6 mm dots at 3.2 mm pitch around 117.33 mm below the cross. Their centres span 0.8 mm at the mask. The short mask leaves 1.70 − 0.40 − 0.9375 − 0.05 = **0.3125 mm** per end. This is a small direction indicator. It sacrifices ground registration and may be too fine to read. If so, try a single larger chevron before committing to five dots.
+
+**Run the comparison.** Print the [four masks](engineering/prototype-1/cad/exit-masks.pdf) at 100% on portrait A4. Check both 50 mm scales. These cutouts include the border and supersede the unbordered pattern on page 3 for this study. Align the side ticks to the cross. Follow the artificial-eye setup below. Photograph each target without a mask first. Run the original target through all four masks, then try the compact target through the short centred mask. Make a fresh [log](engineering/prototype-1/cad/bench-log.csv) for each combination and replace the mask label. Record clipping separately from blur. Seeing a partial dot does not prove full clearance.
+
+**Before selecting a guide**, register the pupil and gaze axis in C2 coordinates on the headform. Trace the five directions backwards from the sampled pupil through the actual side leaf and check for tip obstruction. If rays miss the last optical surface, changing the upstream image alone cannot put the full trail there. Keep the compact symbol as a fallback pending an actual output-ray model. No physical result yet.
+
+[Reproduce the figures](engineering/prototype-1/cad/exit_study.py) · [Calculated clearances](engineering/prototype-1/cad/exit-study.csv)
+
 #### Materials for one pair of rigs
 
 | Build | Quantity and purpose | INR |
