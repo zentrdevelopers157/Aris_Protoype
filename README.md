@@ -10,6 +10,40 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Progress toward a working ARIS
+
+**3 of 10 milestones documented**  🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜<br/>
+The first three cover design research. All seven physical demonstrations remain open. This counts evidence toward a first wearable demo. The hardest experiments may take most of the time.
+
+| Step | What counts as evidence | Status |
+|---|---|---|
+| 01 Experience | [Form and usage scenarios](#design-gallery) | Documented |
+| 02 Architecture | Standalone component choices and [mixed-day energy model](engineering/prototype-1/wake/cases.csv) | Modelled |
+| 03 Packaging | [45 shapes and 990 pair checks](#cad-studio), estimated balance | Modelled |
+| 04 Fit | Weigh a 60–65 g inert replica, record headform clearance and tip movement across three refits | Next |
+| 05 Optics | Capture a readable cue with an artificial eye through the proposed 4 × 12 mm output. Map the range of eye positions where it stays visible and compare with step 04 | Open |
+| 06 Computing | Run a sensor-triggered Glass OS cue on a standalone board. Log response time and memory use | Open |
+| 07 Electronics | Assemble and boot the routed board in the band with real connectors and mounts | Open |
+| 08 Energy and heat | Repeat the 16-hour workload on a fixture. Log battery energy and surface temperatures against reviewed limits | Open |
+| 09 Integration | Film the fixture keeping a cue aligned during motion and clearing it when tracking fails | Open |
+| 10 Wearable demo | After independent optical, electrical and thermal safety review, demonstrate the bicycle task and record comfort and errors | Open |
+
+**Where the numbers are fragile.** The [weight study](engineering/prototype-1/cad/balance.csv) leaves 0.737 g at 64.263 g. Changing shell density from 1.05 to 1.20 g/cm³ raises the estimate to 66.358 g. The aged battery scenario leaves 59.08 mWh over 16 hours. Just 4 mW of extra continuous load consumes 64 mWh. Both margins depend on assumptions.
+
+### First studio exercise
+
+[![Top and side projection worksheet preview](engineering/prototype-1/cad/fit-1.png)](engineering/prototype-1/cad/fit-sheet.pdf)
+
+Print the [two full-size views](engineering/prototype-1/cad/fit-sheet.pdf) at actual size on landscape A4. Check the 50 mm bar with a ruler. The projected envelope is approximately **247 × 169 × 79 mm**. These silhouettes show occupied space. They cannot tell you how tightly the band grips.
+
+1. Compare the [top outline](engineering/prototype-1/cad/fit-0.png) with a headform. Use both views to shape a soft, unpowered mock-up. Add inert weights at component locations.
+2. Mark the tip position against a fixed grid on the headform. Remove and replace the mock-up three times. Measure each shift from the original mark, keeping the headform still.
+3. Enter each reading in the [trial log](engineering/prototype-1/fit-trials.csv). Keep failed trials. If the tip moves farther than the optics tolerate, revisit retention before shrinking the electronics further.
+
+Update the count only when the relevant row links to a dated result with the revision, setup and observations. Keep powered optics on the bench pending safety review.
+
 ## Start here • ARIS as a design project
 
 **Can a computer sit around one ear without pulling your attention away from the person in front of you?** Start with what touches the wearer. Then follow one interaction from the ear to the processor and back to the eye. The studies below explore several generations. For this model use **C2, SG2002, 256 MB RAM, 8 GB eMMC and two proposed 400 mAh cells**.
