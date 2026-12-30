@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
+
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
 
 ## Progress toward a working ARIS
@@ -66,6 +68,56 @@ The midpoint (4.00 + 10.67) / 2 balances the two margins. For the tall mask the 
 **Before selecting a guide**, register the pupil and gaze axis in C2 coordinates on the headform. Trace the five directions backwards from the sampled pupil through the actual side leaf and check for tip obstruction. If rays miss the last optical surface, changing the upstream image alone cannot put the full trail there. Keep the compact symbol as a fallback pending an actual output-ray model. No physical result yet.
 
 [Reproduce the figures](engineering/prototype-1/cad/exit_study.py) · [Calculated clearances](engineering/prototype-1/cad/exit-study.csv)
+
+### Commercial cost in INR
+
+**Decision: obtain a working optical sample before committing to production tooling.** These are editable spending scenarios for 10,000 shipped C2 units in India. They are neither supplier quotations nor confidence bounds. All three assume that a compatible engine, guide and custom cells can be manufactured. That remains open.
+
+| Per device, INR before tax | Lean | Planning | Stress |
+|---|---:|---:|---:|
+| Display engine, driver, guide and relay | 3,800 | 7,700 | 16,500 |
+| Compute, storage, radio, sensing and audio | 3,000 | 4,700 | 7,100 |
+| Cells, receiver, power, boards and body | 2,250 | 3,850 | 6,750 |
+| **Parts per attempt** | **9,050** | **16,250** | **30,350** |
+| PCB assembly | 300 | 550 | 1,000 |
+| Mechanical assembly | 250 | 500 | 950 |
+| Optical alignment, calibration and test | 600 | 1,300 | 3,000 |
+| **Assembly per attempt** | **1,150** | **2,350** | **4,950** |
+| Final yield | 95% | 90% | 80% |
+| Packaging, freight and warranty per shipment | 750 | 1,450 | 2,500 |
+| **Cost per shipped unit** | **11,487** | **22,117** | **46,625** |
+| **Illustrative direct selling price before tax** | **22,287** | **38,641** | **76,346** |
+
+In the planning case, spend ₹18,600 per build. If nine of ten pass and rejects have no salvage, divide by 0.90, then add ₹1,450 per shipped unit. This makes about ₹22,117, including ₹2,611 of assembly per good unit. A hypothetical ₹3 crore development, tooling and validation pool adds ₹3,000 each at 10,000 sales. Divide ₹25,117 by 0.65 to leave 35% for remaining expenses and profit. At just 1,000 sales that same pool adds ₹30,000 each, even before lower-volume supplier premiums.
+
+**Commercial threshold.** At a ₹39,999 direct price before tax, the planning assumptions leave about ₹8,495 per attempt for the optical stack: (39,999 × 0.65 − 3,000 − 1,450) × 0.90 − 8,550 − 2,350. Every extra ₹1,000 of parts requires about ₹1,709 more selling price. Request costed samples and 1k/10k quotations for matched optics, alignment time, yield and tooling separately. Then quote the curved cells, HDI flex and complete assembly. Revisit the fixed budget with engineering payroll and certification bids.
+
+**Price checks.** Distributor examples include [BMI270](https://www.digikey.in/en/products/detail/bosch-sensortec/BMI270/9974486) at about ₹271 at 1,000 and [VL53L1CX](https://www.digikey.in/en/products/detail/stmicroelectronics/VL53L1CXV0FY-1/497-17764-1-ND/8276742) at about ₹498 at 50. [Mekatron](https://www.mekatron.in/pcb-assembly-form) lists solder-point pricing. These benchmarks do not establish the C2 BOM or optical alignment cost. No firm quote for the custom stack. Excludes tax, import duty, separate charging pad or SOL pendant, channel discounts, ongoing AI services and acquisition costs. Do not treat the price as a retail MRP or a profit forecast.
+
+[Cost breakdown](engineering/prototype-1/cad/commercial.csv) · [Change assumptions and regenerate](engineering/prototype-1/cad/commercial.py)
+
+### C2 ray study
+
+![C2 tip, side leaf and reverse rays from an assumed pupil with their five intercepts](engineering/prototype-1/cad/c2-trace.png)
+
+**Result: no full forward trail through this side face in the tested geometry.** The drawing uses the CAD mesh with the arm cropped for display. The dashed line is forward. The coloured fan is deliberately aimed toward the tip. A green point means the ray reaches the usable rectangle. It does not establish that a guide emits that ray.
+
+**Artificial eye.** Model the entrance pupil as five samples (centre and four rim points of a 1 mm disk), repeated at nine combinations of ±0.5 mm and zero lateral and vertical displacement. The nominal centre (−104.67, 30.50, −0.67) mm is assumed. It places the leaf centre 20 mm away horizontally with an 8 mm lateral offset and balances the extreme ray heights. Replace with headform measurements. This is an external geometric test without an eye lens, retina, diffraction, brightness or focus model.
+
+**Trace.** Forward is −X, up is +Z. Back-trace each point from the eye along (−cos a, −sin a, −slope) to the outer face Y = 22.5. Keep X from −128.7 to −117.3 and Z from −9.7 to −6.3 mm after borders. The script checks that the entire arm and tip lie behind this plane, so neither blocks the incoming segment. Forward rays are parallel to the face. For the best-centred example turn the ray fan 23.58° toward it. This changes the apparent direction of the cue.
+
+| Clear samples out of 45 per point | Far | 2 | 3 | 4 | Near |
+|---|---:|---:|---:|---:|---:|
+| Forward, original dots | 0 | 0 | 0 | 0 | 0 |
+| Toward leaf, original dots | 0 | 20 | 45 | 28 | 1 |
+| Toward leaf, slopes 0.34–0.38 | 43 | 44 | 45 | 45 | 44 |
+| Toward leaf, slopes 0.35–0.37 | 44 | 45 | 45 | 45 | 45 |
+
+These are deterministic point samples, not probabilities. At 20 mm the original slopes span 20 × (1.6/3 − 1.6/8) = 6.67 mm vertically. Only 3.4 mm is clear. Even one centred point pupil would require a horizontal path of **10.2 mm or less** for that span. This is a geometric bound, not a recommended eye clearance. The previous front-facing paper test cannot prove side-leaf performance.
+
+**Keep C2 fixed.** First test one peripheral turn cue at slope 0.36, the only original point clear across all sampled positions. Refresh it at each waypoint. Ground-locked dots directly ahead would need a final output surface intersecting those actual sightlines. Before investing in a custom HOE, measure the pupil pose and head pitch, rerun the trace with a real curved route and verify with a camera pupil. Do not promise the complete trail or assume a different upstream projector fixes a missing light path.
+
+[3D trace source](engineering/prototype-1/cad/trace_c2.py) · [900 sample results](engineering/prototype-1/cad/c2-rays.csv) · [C2 geometry generator](engineering/prototype-1/cad/build.py)
 
 #### Materials for one pair of rigs
 

@@ -1,0 +1,18 @@
+INR per device,lean,planning,stress
+Display engine and driver,2200,4200,8500
+Custom guide HOE and relay,1600,3500,8000
+Compute storage Wi-Fi and always-on,1500,2300,3500
+Gaze RGB ToF IMU light and audio,1500,2400,3600
+Two protected cells charging receiver and power,950,1600,2800
+HDI flex passives connectors,750,1300,2300
+Body pads thermal parts seals,550,950,1650
+PCB assembly,300,550,1000
+Final mechanical assembly,250,500,950
+Optical alignment calibration and test,600,1300,3000
+Parts,9050,16250,30350
+Assembly incl alignment,1150,2350,4950
+Final yield,0.95,0.9,0.8
+Packaging freight and warranty per shipped unit,750,1450,2500
+Shipped cost,11486.84,22116.67,46625.0
+Development tooling and validation allocation,3000,3000,3000
+Pre-tax direct price at 35% contribution after allocation,22287.45,38641.03,76346.15
