@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ARIS • 16-hour lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f3;color:#102e40;font:16px/1.45 system-ui}main{max-width:940px;padding:32px 22px;margin:auto}header{letter-spacing:3px;font-weight:650;color:#006557}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;margin:12px 0}section{background:#fff;padding:25px;border-radius:20px}article{display:grid;gap:20px;grid-template-columns:1fr 1fr}output{float:right;font-weight:700}input{width:100%;accent-color:#067961;display:block;margin:10px 0 18px}aside{border-radius:20px;background:#102e40;color:white;padding:25px}strong{display:block;font-size:36px;letter-spacing:-.04em}button{background:#d2f2e7;color:#114535;font:inherit;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}#bar{display:flex;height:20px;margin:20px 0;border-radius:5px;overflow:hidden;background:#456174}#bar i{display:block}small{display:block;margin:18px 0}p{max-width:74ch} @media(max-width:700px){article{grid-template-columns:1fr}aside{grid-row:1}}
+</style><main><header>A R I S   /   ENERGY LAB</header><h1>Will it last until bedtime?</h1><p>Explore a 16-hour day. The simulation uses two 400 mAh cells at 3.85 V and 80% usable energy. All loads are assumptions at the battery.</p>
+<article><section><form id="inputs"></form><button id="reset">Reset example</button></section><aside><div id="result" aria-live="polite"></div><div id="bar"></div><div id="details"></div><small>Bars show the split of energy used. Wake energy is extra energy above the quiet baseline. Count reconnection and wake tails once. The number of wake events stays independent of active time.</small></aside></article>
+<p>The initial 657.5 mW active average combines 60 minutes of guidance at 650 mW, 30 minutes of vision and voice at 850 mW, and 30 minutes of quick cues at 480 mW. Extend active time for sustained interactions.</p></main>
+<script src="model.js"></script><script>
+const by=id=>document.getElementById(id)
+const fields=[['active','Active minutes',0,960,120,5],['load','Active mW',100,1800,657.5,2.5],['quiet','Quiet mW',0,150,25,1],['wakes','Intentional wakes',0,600,120,1],['extra','False wakes',0,600,0,1],['joules','Joules per wake',0,12,1.5,.1],['retention','Battery health %',60,100,80,1]]
+for(const [id,name,min,max,v,step] of fields)by('inputs').insertAdjacentHTML('beforeend','<label>'+name+'<output id="o'+id+'"></output><input type="range" aria-label="'+name+'" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>')
+function update(){
+const args={}
+for(const [id] of fields)by('o'+id).textContent=args[id]=+by(id).value
+const d=arisDay(args)
+by('result').innerHTML=(d.margin>=0?'Within target':d.used>d.available?'Exceeds usable energy':'Uses the reserve')+'<strong>'+Math.round(d.used)+' mWh</strong>of '+Math.round(d.limit)+' mWh after holding 10% in reserve.<p>'+Math.abs(d.margin).toFixed(1)+' mWh '+(d.margin>=0?'remaining':'over target')+'</p>'
+const parts=[['Active',d.work,'#b5daf9'],['Quiet',d.idle,'#a9efd6'],['Wakes',d.events,'#ffdbaf']]
+by('bar').innerHTML=parts.map(([n,e,c])=>'<i style="background:'+c+';width:'+100*e/(d.used||1)+'%"></i>').join('')
+by('details').innerHTML=parts.map(([n,e,c])=>'<div style="color:'+c+'">'+n+' · '+e.toFixed(1)+' mWh</div>').join('')+'<p>'+(d.maxQuiet===null?'No quiet time':d.maxQuiet<0?'Active tasks and wakes alone exceed the target.':'Maximum quiet power · '+d.maxQuiet.toFixed(2)+' mW')+'</p>'
+}
+by('inputs').oninput=update;by('reset').onclick=()=>{by('inputs').reset();update()};update()
+</script></html>

@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+[60 g design](#a-60-g-aris-for-a-16-hour-day) · [Dual processors](#dual-processors-without-a-larger-board) · [16-hour test](#the-16-hour-energy-test) · [Standards](#standards-and-release-evidence)
+
 [Power, heat and 8 GB storage](#standalone-power-heat-and-storage) · [Wi-Fi placement](#fitting-emmc-and-direct-wi-fi) · [Measurements](#published-power-and-heat-evidence)
 
 [Standalone ARIS](#standalone-aris-without-a-phone) · [16 MB to 1 GB](#integrated-ram-from-16-mb-to-1-gb) · [Board layouts](#two-layouts-for-the-same-shell)
@@ -871,6 +873,86 @@ flowchart TD
 **Charge time.** The candidate pack below lists 0.2C recommended charge (34 mA) and 0.5C maximum (85 mA). Of the LTC4124 settings, 25 mA is the first conservative supplier-review candidate. At 25 mA, 170 / 25 = **6.8 hours** of ideal constant-current equivalent for a full nominal refill. Taper, charge termination, thermal pauses and running loads change actual time and delivered capacity. A 15-minute rest adds at most 6.25 mAh at that current before losses, about 3.7% of nominal capacity. The 100 mA setting exceeds this pack’s stated limit. Confirm the [charger timing and termination behaviour](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4124.pdf) against the final pack. No fast-charge claim.
 
 [↑ Contents](#contents)
+
+## A 60 g ARIS for a 16-hour day
+
+**Design target, not prototype results.** Aim for 60 g ready to wear and hold 5 g for integration. Test 16 hours with two hours of active assistance, the display dark between requests and no phone or solar credit. Preserve the [C1 and C2 geometry](engineering/prototype-1/dimensions.md), including the single ear loop, 240 mm rear arc, 20 × 10 mm rigid sections, 2 mm liner, 100 mm arm and 12/15/53 mm flex regions. Early studies remain alternatives. This budget includes previously unplaced optics and audio.
+
+[![Four mass scenarios with a 60 gram target and 65 gram ceiling](engineering/prototype-1/wake/mass.svg)](engineering/prototype-1/wake/mass.svg)
+
+### Where every gram goes
+
+| Assembly | Target | What is included and how to test it |
+|---|---:|---|
+| Structure and fit | 22 g | Start with 12 g for the shell and spine, 4 g for pads, 3 g for flex and fasteners and 3 g for shielding and heat spreading. Compare with the original 26 g fixture allowance. |
+| Protected battery pair | 16 g | 8 g per 38 mm arc × 15 × 5 mm assembly including tabs, protection and retention. At 400 mAh and 3.85 V each needs 192.5 Wh/kg and about 540 Wh/L at assembly level. Obtain maximum aged dimensions and mass. |
+| Rear electronics | 8 g | Populated 21 × 14 mm HDI board, compute, memory, regulators, safety circuits and receiver coil with ferrite. |
+| Ear junction | 5 g | Both faces of the 19 × 9 mm sensor board, windows, microphone, ESP32-C3, antenna and matching network. Verify the radio location and total thickness. |
+| Optical train | 7 g | Source, driver, relay, guide, eye camera, bridge, optical mounts and alignment hardware. This is the most uncertain allocation. The whole engine has no verified placement. |
+| Internal audio output | 2 g | Transducer, amplifier and mount. Omit from the first silent fixture and substitute a dummy weight. |
+| **Fully equipped** | **60 g** | **65 g maximum including all adhesives, coatings and production tolerances. Count every part once.** |
+
+**Useful trade.** Keep the original 26 g structure and the remaining target parts and the total is 64 g. That version deserves a test if it holds alignment better. With 18 g of batteries the same version reaches 66 g. The 70 g stress case in [mass.csv](engineering/prototype-1/wake/mass.csv) also increases board, sensor and optics mass. Do not solve an overrun by shaving the liner, battery allowance, electrical insulation or safety hardware.
+
+**Three routes through the same outer shape**
+
+1. **Ribbed polymer shell.** Compare thin ribs against uniform walls using equal outside dimensions. For a 12 g shell and spine allowance, an illustrative 1.2 g/cm³ polymer permits 10 cm³ of solid material. Export actual solid volume from CAD and multiply by the selected grade density. Print test sections and measure twisting and creep under a representative load.
+2. **Hybrid frame.** Try a narrow spring strip for retention with rigid polymer islands. Keep the optical datum rigid and keep metal away from the antenna and charging field. Test slip, sweat, fatigue, fastener pull-out and electrical isolation. A metal spine earns its mass only if it replaces other structure or improves measured alignment.
+3. **Shorten the load arm.** Keep the tip visually identical. Move drivers or source mass toward the junction only if optical throughput and alignment survive. Moving 3 g from 100 mm to 25 mm forward of a nominal ear pivot reduces static gravitational moment by 2.21 mN·m with the arm horizontal. Actual pressure depends on all pad reactions. Measure before adding any counterweight.
+
+**Comfort trial.** Build inert C1 and C2 fixtures at 60 and 65 g. Use the existing [fit protocol](engineering/prototype-1/comfort.md) at 145, 155 and 165 mm widths. Record mass, centre of mass, clamp force, pressure map, tip drift after turning, repeated placement, pad slip and interference with hair. Compare equal-mass layouts before judging weight alone. For later supervised fit trials, include different head and ear shapes, stop on discomfort and record removal reasons. A comfortable 65 g unit may outperform a front-heavy 58 g one. No single mass proves comfort.
+
+### Dual processors without a larger board
+
+[![The SG2002 RTC controller filters wake events before the main Linux domain starts](engineering/prototype-1/wake/wake.svg)](engineering/prototype-1/wake/wake.svg)
+
+**First choice** · Use the RTC-powered 8051 inside the SG2002 as supervisor and the Linux application domain for vision and Glass OS. The [Milk-V 8051 guide](https://milkv.io/docs/duo/getting-started/8051core) describes timers, interrupts and mailbox communication. The [SG2002 documentation](https://stm32world.com/images/3/39/SG2002_Datasheet_V1.0_EN.pdf#page=30) describes RTC supply sequencing. Retaining the RTC domain differs from disconnecting the entire chip. Verify accessible pins and rail states on the exact board.
+
+| Supervisor | Footprint change | Published reference and decision |
+|---|---|---|
+| SG2002 RTC 8051 | None inside the existing 9 × 9 × 0.9 mm package | Measure RTC, DDR retention and regulator losses together. No verified ARIS sleep current or wake latency. |
+| [ESP32-C3](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf) | Reuse planned 5 × 5 mm radio | Typical 5 µA deep sleep with timer and RTC memory. Use a separately powered C3 to request a sequenced cold start if retained sleep fails. Check boot pins, firmware ownership, wake signalling and back-power through SPI. |
+| [STM32U031](https://www.st.com/resource/en/datasheet/stm32u031g8.pdf) | Extra [2.55 × 2.34 mm WLCSP27](https://www.st.com/resource/en/datasheet/stm32u031f8.pdf#page=106) plus support parts | 630 nA Stop 2 with RTC. Independent wired supervisor if the C3 cannot arbitrate startup. No board space credited. |
+| [Nordic nRF54L15](https://www.nordicsemi.com/products/nrf54l15) | Extra [2.4 × 2.2 mm CSP47](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/chapters/ordering_info.nrf54l15/doc/ordering_info.html-unique_1263007261) | About 0.8 µA system off with timer wake. Consider only if BLE is useful. Connected BLE draws separately and this cannot replace Wi-Fi. |
+
+Sleep numbers refer to different retained functions and exclude external loads. Even 5 µA at 3.3 V for 16 hours is only 0.264 mWh. The bigger question is whether the main system really sleeps.
+
+1. **Quiet.** Treat the display as off. Keep the physical wake control, privacy switch, RTC and selected [IMU interrupt](https://www.st.com/resource/en/application_note/an5763-lsm6dsv16x-alwayson-3axis-accelerometer-and-3axis-gyroscope-with-embedded-machine-learning-core-and-qvar-detection-stmicroelectronics.pdf#page=49). Gate cameras and microphones. A tap can arm voice capture. Continuous wake-word detection needs its own measured audio budget.
+2. **Filter.** Reject routine walking motion. Latch reason and timestamp before waking Linux. Coalesce repeat interrupts. Give deliberate button presses priority. A [Duo 256M developer](https://community.milkv.io/t/duo256m-wakeup-from-deep-sleep/3543) reported unintended wakes after enabling deep sleep. Treat that as a test case.
+3. **Assist.** Resume, verify tracking and permissions and show only a current cue. Navigation time counts as active until tested otherwise. Keep optical enable inhibited during reset, lost tracking and faults through independent hardware.
+4. **Return.** Blank first, finish storage writes, quiesce DMA and peripherals, acknowledge the supervisor and enter sleep. On missing acknowledgement keep optics off and follow the board's fault sequence. Compare idle suspend, suspend-to-RAM and sequenced cold boot. If deeper sleep saves 50 mW but adds 1.5 J per transition, its energy break-even is 30 seconds. Measure both numbers and UI delay.
+
+**Connected option.** [Espressif's shielded test](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-guides/low-power-mode/low-power-mode-wifi.html) reports 0.62 mA at DTIM3 with automatic light sleep, about 2.05 mW at 3.3 V. Deep sleep disconnects. Real access points, retries and application traffic matter. Hosted Wi-Fi alone does not guarantee notification delivery while Linux sleeps. Validate an independent notification client and wake line or sync on request. Do not promise instant messages in offline mode.
+
+### The 16-hour energy test
+
+[![A mixed day and four changes that break the reserve target](engineering/prototype-1/wake/day.svg)](engineering/prototype-1/wake/day.svg)
+
+[Interactive calculator source](engineering/prototype-1/wake/index.html) · Open the file locally with [model.js](engineering/prototype-1/wake/model.js) beside it. [Scenario results](engineering/prototype-1/wake/cases.csv) · [Reproduce with Node](engineering/prototype-1/wake/study.cjs)
+
+**All inputs below are battery-side design assumptions.** 800 mAh × 3.85 V gives 3,080 mWh nominal. Assume 80% usable and separately test 80% remaining capacity after ageing. Holding 10% of usable energy in reserve gives 2,217.6 mWh fresh and 1,774.08 mWh aged. Count conversion losses once. No solar or accessory energy is included.
+
+| Mixed day | Assumed battery draw | Energy |
+|---|---:|---:|
+| 14 hours quiet | 25 mW | 350 mWh |
+| 60 minutes guidance | 650 mW | 650 mWh |
+| 30 minutes voice and vision | 850 mW | 425 mWh |
+| 30 minutes quick cues | 480 mW | 240 mWh |
+| 120 transitions | 1.5 J extra per wake and return above quiet baseline | 50 mWh |
+| **16 hours** | **107.2 mW average** | **1,715 mWh** |
+
+Only **59.08 mWh** remains above the aged reserve. Quiet power must stay below **29.22 mW** for this trace. Trial ceilings within 25 mW are 10 for RTC and retained memory, 4 for radio, 2 for motion and button logic, 5 for regulation and leakage and 4 unassigned. At 40 mW quiet the reserve fails. At 25 mW quiet, 142 extra 1.5 J wakes also exhaust the margin. Three active hours under the same task mix need about 2,348 mWh and exceed even the fresh reserve target. Continuous 480 mW operation gives only 5 h 08 min fresh before the extra reserve.
+
+**Decision tests.** On an off-body fixture, log battery input through 1,000 wake cycles per mode and repeat the day trace with the radio disconnected, associated and reconnecting. Measure quiet average, false and missed wakes, excess transition joules, p50/p95/p99 button-to-first-valid-cue time, rail dips, storage integrity and temperatures. Initial interaction goal is p95 under 500 ms for a resumed local cue. Check cold boot separately. Use the complete trace integral to validate the model. Accept all-day operation only after repeatable 16-hour tests with reserve, no lost deliberate wake or unsafe output and a documented workload.
+
+### Standards and release evidence
+
+Ask a qualified lab to determine editions and applicability for each market and final architecture. These are engineering references. ARIS has no certification or exposure clearance.
+
+- [ISO 9241-210](https://www.iso.org/standard/9241-210) guides iterative user testing. Measure recognition time, misread cues, interruption rate, physical comfort and successful dismissal under varied lighting.
+- [IEC 63145-22-10](https://webstore.iec.ch/en/publication/62258) informs see-through AR optical measurements. Map field, contrast and uniformity over pupil positions, daylight and repeated fitting. Resolve applicability for the proposed guided optical system.
+- Evaluate [IEC 60825-1](https://webstore.iec.ch/en/publication/3587) for a laser design and [IEC 62471](https://webstore.iec.ch/en/publication/7076) for relevant LED and other incoherent sources. Include eye-tracking illumination and scan faults. Keep powered optical tests on instruments and artificial eyes until independent assessment.
+- Review [IEC 62133-2](https://webstore.iec.ch/en/publication/32662) for portable lithium cells and packs and [IEC 62368-1](https://webstore.iec.ch/en/publication/69308) for equipment safeguards. Verify charging, thermal faults, accessible surfaces, drop, sweat and flex fatigue. Arrange separate market-specific RF, exposure and EMC assessment with the actual antenna.
 
 ## Standalone power heat and storage
 
