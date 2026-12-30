@@ -1,0 +1,1 @@
+form_id,side,seat_id,refit,ear_root_span_mm,ear_to_outer_corner_mm,monocular_pd_mm,pupil_X_mm,pupil_Y_mm,pupil_Z_mm,head_pitch_deg,head_yaw_deg,head_roll_deg,leaf_centre_X_mm,leaf_centre_Y_mm,leaf_centre_Z_mm,position_uncertainty_mm,minimum_clearance_mm,applied_jig_dx_mm,applied_jig_dy_mm,applied_jig_dz_mm,contact_notes,photo_id,decision

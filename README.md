@@ -10,11 +10,66 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Fit study** · [Position the C2 tip for one eye](#position-the-c2-tip-for-one-eye) · [Headform worksheet](engineering/prototype-1/cad/fit-register.csv) · [Calculated fit map](engineering/prototype-1/cad/fit-map.csv)
+
 **Start with the latest decision** · [Three combiners and two bends](#three-combiners-and-two-bends) · [Design review](#design-review) · [Progress tracker](#progress-toward-a-working-aris)
 
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Position the C2 tip for one eye
+
+**Keep the C2 exterior fixed for the next trial.** Register the eye first, adjust where the whole device sits and only then consider an internal liner. Test a single peripheral point. The five-dot forward trail remains outside the current optical path.
+
+![Study measurements and the difference between an anatomical landmark and the CAD origin](engineering/prototype-1/cad/fit-anatomy.png)
+
+### What to measure
+
+The [Indian spectacle-frame study, Tables 1–2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230005/) reports 455 adults aged 20–40. About 72% came from South India. Values below are mean ± standard deviation in mm. They describe variation in that sample. They do not specify size limits, children, older adults or population coverage.
+
+| Dimension | Reference in mm | Use in ARIS |
+|---|---:|---|
+| Between the two roots of the helix, where the outer ear attaches | 150.3 ± 10.0 | Choose headform widths and test band contact. Maximum skull breadth is a different measure |
+| Outer eye corner to ear root, two sides reported | 70.4 ± 5.3 and 70.9 ± 5.1 | Check arm reach. The outer corner is not the pupil |
+| Between pupils, IPD | 61.6 ± 3.8 | Cross-check the front view. Halving IPD assumes symmetry |
+| Monocular pupil distance from facial midline | Right 30.7 ± 2.1, left 30.8 ± 1.9 | Measure the eye on the device side independently |
+
+Use 140, 150 and 160 mm ear-root spans and 65, 70 and 75 mm corner-to-root distances as rounded fixture trials. Keep those measurements independent. Include long/narrow and short/wide shapes as suggested by the [NIOSH headform families](https://archive.cdc.gov/www_cdc_gov/niosh/npptl/topics/respirators/headforms/default.html). Their respirator headforms are shape references only. Verify ear landmarks and add a pupil target before use.
+
+**Why the old eye position needs measuring.** The CAD outer exit face centre is (−123, 22.5, −8) mm. The previous assumed pupil is (−104.67, 30.5, −0.67). Subtracting gives 18.33 mm forward, 8 mm toward −Y and 7.33 mm down. The 20 mm value is horizontal distance to that face centre, not minimum eye clearance. The CAD origin is not a measured ear root. The published temple length cannot be subtracted from 123 mm to calculate a required arm length.
+
+### How much can positioning help?
+
+![Clearance after translating the complete fixture, for 27 artificial pupil positions](engineering/prototype-1/cad/fit-grid.png)
+
+We moved the assumed pupil by −5, 0 or +5 mm along X and −3, 0 or +3 mm along each of Y and Z. These are **synthetic sensitivity cases**, independent of the anatomical table. The whole C2 fixture was translated from −2 to +2 mm in 0.25 mm steps along each axis. That gives 4,913 positions per case, without rotation, deformation or a change to the arm.
+
+| Test for one cue | Cases with geometric clearance | Meaning |
+|---|---:|---|
+| Fixed seat and direction | 1 / 27 | The original pose has only 0.006 mm predicted edge margin |
+| Translate the fixture, same direction | 15 / 27 | Best nominal margin 0.131 mm. The chart shows this test |
+| Translate and aim at leaf centre within ±5° yaw and pitch from nominal | 18 / 27 | Hypothetical capability. Nine cases still lack a passing solution in this search |
+
+These counts are not percentages of people. The third test assumes an engine capable of producing the requested directions. Moving a symbol in software can only select rays the optics deliver. A re-aimed cue must behave like a turn indicator, not a registered ground position. No mechanical clearances, pressure, slippage, eyelash envelope or real eyebox have been verified.
+
+<details><summary>Engineering derivation and sensitivity</summary>
+
+The single cue points 23.58° toward the leaf and 19.80° down (slope 0.36). Use the earlier 1 mm circular sampling pupil plus independent ±0.5 mm horizontal and vertical reseating errors in the vertical plane facing the cue azimuth. This mathematical sample does not represent all biological pupil sizes. The leaf has clear half-width 5.7 and half-height 1.7 after borders.
+
+For yaw a and slope s let k = s cot(a). A lateral displacement u and vertical displacement v move the intercept by −u/sin(a) along X and v − ku along Z. The worst absolute excursion over the square refit range plus the entire sampling disk is 1/sin(a) along X and 0.5 × (1 + |k| + √(1 + k²)) along Z. These are 2.500 and 1.561 mm. Only 0.139 mm of vertical centring error remains. The nominal ray is already 0.133 mm off centre. This explains how the earlier 45 discrete samples could all pass while leaving almost no tolerance.
+
+For the nominal eye, the fixed-direction search selects device translation (0, −1.25, −1.00) mm. This is one bench setting, not pad thickness. The nominal re-aimed solution requires almost the full assumed angular range. Unmodelled pitch matters: a 1° rotation around the CAD origin moves a point 123 mm away by roughly 2.15 mm along its arc. Measure the actual pivot and angles before using any result. The script optimises ray margin only. It cannot tell whether the band will hold that pose.
+
+</details>
+
+### Headform fitting procedure
+
+1. **Define the frame.** Use an inert replica with a soft tip. Place three non-collinear fiducials at known CAD coordinates on a rigid fixture. Register the headform in that frame using a calibrated 3D digitiser, or scaled orthogonal views for a coarse check. X runs rearward, +Y toward the head at the ear and +Z up. Record the pupil target, ear root, outer eye corner, forward axis and physical leaf centre. Use a separate registration for the opposite side.
+2. **Measure repeatability.** Take three independent refits per form and liner with the same head pose. Record signed coordinates, rotation, minimum physical gap and measurement uncertainty in the [blank worksheet](engineering/prototype-1/cad/fit-register.csv). Do not infer sub-millimetre performance from a ruler or uncalibrated photographs.
+3. **Calculate a candidate.** In the CAD folder, run the [Python model](engineering/prototype-1/cad/fit_map.py) with NumPy and Matplotlib. Example: `python fit_map.py -104.6697 30.5 -0.66667`. Supply absolute pupil coordinates in the unshifted C2 frame, not offsets. Valid only for the registered orientation used here. No arguments regenerates [the grid and CSV](engineering/prototype-1/cad/fit-map.csv). Positive translation moves the whole device along that CAD axis. Negative margin means clipping. NaN means no centre-directed candidate met the angle bounds.
+4. **Reproduce on a jig.** Move the unpowered replica with an XYZ stage. Try removable inner ear saddles for height and fore/aft location, then interchangeable rear contact pads for lateral position and stability. Start with 0.5 and 1 mm shim stock on the headform. Change one contact at a time. Measure actual motion at the leaf, including tilt. A 1 mm shim does not necessarily move the leaf by 1 mm.
+5. **Decide.** Keep a single seat setting through all refits. Record contact, movement and any obstruction. Reject contact near the eye, unstable positioning or clipping. If projected measurement uncertainty reaches the remaining margin, mark the test inconclusive. Verify the actual ray with a camera pupil on a bench. If a safe stable seat cannot be found, log the unsupported geometry instead of increasing clamp force. A fixture pass alone cannot establish wearable safety or comfort.
 
 ## Three combiners and two bends
 
