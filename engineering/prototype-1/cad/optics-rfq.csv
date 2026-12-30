@@ -1,0 +1,7 @@
+supplier,model,eye_side,revision,stock_and_lead_time,projector_LWH_mm,guide_LWH_mm,driver_LWH_mm,assembled_mass_g,expansion_axes,output_area_mm,exit_pupil_3D_map_link,eye_relief_mm,vertical_FOV_deg,active_mW,duty_cycle,STEP_link,includes_driver,transmission_and_ghost_data,exposure_and_fault_report,unit_currency,sample,1000_units,10000_units,tooling,alignment_minutes,yield_pct,terms_and_freight,decision
+JBD,Mini III monochrome kit,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Lumus,Maximus,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Lumus,Z-Lens,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DigiLens,Crystal30 G4 InsightKit,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DisplayModule,DMGTX0023WGNA,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DisplayModule,DMGTX0068WUNA,,,,,,,,,,,,,,,,,,,,,,,,,,,

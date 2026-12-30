@@ -1,0 +1,8 @@
+supplier,variant,scope,guide_mm,projector_mm3,eyebox_mm,relief_mm,listing_USD,source,snapshot_INR,listing_over_cap_x,guide_over_leaf_x,projector_over_relay_x
+Lumus,Maximus,integrated 2D expansion,1.7,3600,12 x 12,18,,https://lumus.com/products,,,3.4,40.0
+Lumus,Z-Lens,2D guide with projector,1.3,1700,11 x 11,18,,https://lumus.com/products,,,2.6,18.89
+DigiLens,Crystal30 G4 InsightKit,guide with Avegant projector,1.2,,12 x 10,17,,https://www.digilens.com/wp-content/uploads/2025/07/DL-Crystal30-G4-v2.35.pdf,,,2.4,
+JBD,Mini III kit,third-party guide plus projector,,100,15 x 10 kit,,,https://www.jb-display.com/product_des/13.html,,,,1.11
+JBD,Mini II kit,third-party guide plus projector,,150,15 x 10 kit,,,https://www.jb-display.com/product_des/13.html,,,,1.67
+DisplayModule,DMGTX0023WGNA,left glasses variant,1.5,,10.8 x 5.4,15,499,https://www.displaymodule.com/products/dmgtx0023wgna-0-23-micro-oled-optical-waveguide-module-ar-smart-glasse?variant=50078870962369,46327.16,5.45,3.0,
+DisplayModule,DMGTX0068WUNA,left module,1.5,,9 x 10,22,899,https://www.displaymodule.com/products/dmgtx0068wuna-0-68-micro-oled-optical-waveguide-module-ar-smart-glasses,83463.16,9.83,3.0,

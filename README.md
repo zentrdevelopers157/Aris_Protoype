@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Sourcing** · [Waveguide supplier comparison](#waveguide-supplier-comparison) · [Quote worksheet](engineering/prototype-1/cad/optics-rfq.csv)
+
 **Latest optical decision** · [Eyebox and pupil expansion](#eyebox-and-pupil-expansion) · [221-position test sheet](engineering/prototype-1/cad/eyebox-bench.csv)
 
 **Fit study** · [Position the C2 tip for one eye](#position-the-c2-tip-for-one-eye) · [Headform worksheet](engineering/prototype-1/cad/fit-register.csv) · [Calculated fit map](engineering/prototype-1/cad/fit-map.csv)
@@ -19,6 +21,41 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Waveguide supplier comparison
+
+**Decision: no confirmed drop-in optical module under ₹8,495.** Keep C2 unchanged and defer a purchase. First ask JBD for a Mini III reference module drawing and Lumus for a 2D expansion reference. The first tests miniature packaging, the second tests expansion. Neither is approved for the wearable. No supplier has been contacted. Prices are listings, not quotations or confirmed Indian stock.
+
+[![C2 versus published guide thickness and single-eye catalogue prices](engineering/prototype-1/cad/supplier-screen.png)](engineering/prototype-1/cad/supplier-screen.png)
+
+**What counts as a match?** A projector creates an image. The waveguide carries it and the output coupler directs light to the eye. A large quoted eyebox alone does not establish two-axis pupil expansion. Require the matched projector, driver, guide, couplers, relay and mounts within the price ceiling, with verified C2 packaging and a usable optical path.
+
+| Supplier and product | Published mechanical data | Reported eyebox and relief | Price and interpretation |
+|---|---|---|---|
+| [Lumus Maximus](https://lumus.com/products) | 1.7 mm guide, 3.6 cc projector, 20 g optical engine | 12 × 12 mm at 18 mm | Quote required. Explicit 2D pupil expansion with projector. Guide 3.4× the C2 thickness |
+| [Lumus Z-Lens](https://lumus.com/products) | 1.3 mm guide, 1.7 cc projector, 12 g optical engine | 11 × 11 mm at 18 mm | Quote required. Integrated 2D waveguide and projector. Guide 2.6× too thick relative to allowance |
+| [DigiLens Crystal30 G4 InsightKit, v2.35](https://www.digilens.com/wp-content/uploads/2025/07/DL-Crystal30-G4-v2.35.pdf) | Guide drawing 61 × 38 mm, 1.2 mm thick, 6 g guide alone | 12 × 10 mm at 17 mm | Quote required via sales@digilens.com. Avegant LCoS kit. Monocular kit is right-eye. Confirm expansion axes. Guide alone is 2.4× the thickness allowance |
+| [JBD monochrome development kit](https://www.jb-display.com/product_des/13.html) | Mini III 0.10 cc or Mini II 0.15 cc projector, third-party diffractive guide, control board and USB adapter | Kit lists 15 × 10 mm. Relief unspecified | Quote required. Most compact published projector volume here. Confirm actual guide partner, axes and full dimensions |
+| [DisplayModule DMGTX0023WGNA](https://www.displaymodule.com/products/dmgtx0023wgna-0-23-micro-oled-optical-waveguide-module-ar-smart-glasse?variant=50078870962369) | Max engine 23.5 × 14.8 × 9.5 mm, 1.5 mm guide, ~12 g overall | 10.8 × 5.4 mm at 15 mm | Left glasses option $499 ≈ ₹46,327, adapter separate. Array splitter reported. Its 13.26° vertical field also misses the 16.76° trail span |
+| [DisplayModule DMGTX0068WUNA](https://www.displaymodule.com/products/dmgtx0068wuna-0-68-micro-oled-optical-waveguide-module-ar-smart-glasses) | Engine 47 × 22 × 19 mm, 1.5 mm guide, ~25 g overall | 9 × 10 mm at 22 mm | Left module $899 ≈ ₹83,463. Confirm driver and expansion architecture. Too large and costly for C2 |
+
+**Keep revisions separate.** The [JBD standalone module page](https://www.jb-display.com/product_des/7.html) describes Mini II in the body and gives 12.5 × 8 mm, while the kit lists 15 × 10 mm. Do not mix the two. The [Mini III projector](https://www.jb-display.com/product_des/19.html) is 500 × 380 green, 25.5° FOV, 0.3 g and advertised at 30 mW. Those figures are not complete kit specifications. Request the exact full-field eyebox definition, reference pupil, eye relief and orientation.
+
+**Avoid a misleading low price.** [Shanghai Top Display's marketplace listing](https://www.alibaba.com/product-detail/0-3-Inch-10000-Nits-RGB_1601805129123.html) displayed ₹7,679.30–16,030.54 for display and driver variants. It describes compatibility with an array guide. Neither the matched guide nor a measured expanded pupil is confirmed at the low price. Do not order it as a complete engine.
+
+### Three checks before buying
+
+1. **Physical space.** C2 has an 18 × 8 × 7 mm outer tip, a 14 × 5 × 4 mm internal cutout and a 10 × 3 × 3 mm relay reservation. The latter is 90 mm³ and already allocated. Mini III alone is 100 mm³. It cannot replace that reservation directly. The 280 mm³ gross cavity could still be studied for internal repacking. Volume alone does not establish clearance, connector access, cooling or room for the eye camera. Reject any proposed guide that needs more than the 12 × 4 × 0.5 mm leaf without a separate design decision.
+2. **Output geometry.** Ask for the optical axis and the exit-pupil map in the same coordinate system as the housing. A catalogue eyebox is measured behind the vendor's guide. It cannot be assumed to survive trimming or side mounting. Verify [the peripheral cue](#eyebox-and-pupil-expansion) with the full image at all four ±0.5 mm corners. The [forward path](#three-combiners-and-two-bends) is still unresolved.
+3. **Price.** The chart uses ₹92.84 per USD, a [FRED DEXINUS reference for 24 December 2026](https://fred.stlouisfed.org/series/DEXINUS/), excluding conversion fees, freight, duty and taxes. The approximate ₹8,495 ceiling equals $91.50 at that rate. The two listed retail options are 5.45× and 9.83× the planning ceiling. Do not extrapolate a 10,000-unit price from either. At the planned ₹4,200 engine and driver allocation, only ₹4,294 remains for the rest. Recheck [yield and assembly](#commercial-cost-in-inr) against written quotes.
+
+### Supplier enquiry ready for review
+
+> We are evaluating a single-eye peripheral indicator for a wearable. Could you provide a dimensioned STEP model and optical drawing for the smallest matched projector, expanding guide and driver you offer? Please identify the expansion axes, exit location, usable pupil map versus field angle, eye relief, distortion, transmission, power at stated brightness, safety documentation and supported eye side. Can your standard module operate with a 12 × 4 × 0.5 mm side output region? If custom work is necessary, please quote it separately. Please separate evaluation-kit, 1,000-unit and 10,000-unit prices, tooling, alignment, yield, MOQ, lead time and shipping to India.
+
+Use the [quote worksheet](engineering/prototype-1/cad/optics-rfq.csv) for responses. Request a loan unit before buying a bench reference. Do not disclose the full CAD or internal cost target in the initial request.
+
+[Source and price table](engineering/prototype-1/cad/supplier-screen.csv) · [Rebuild the comparison](engineering/prototype-1/cad/suppliers.py)
 
 ## Eyebox and pupil expansion
 
