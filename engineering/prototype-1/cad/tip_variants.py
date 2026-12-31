@@ -39,7 +39,7 @@ with open('tip-checks.csv','w',newline='') as f:
       'Camera_proxy':(block(14.675,6.65,-.325,.65,1.158,.65),'6755a5'),
       'Camera_land':(block(14.55,6.55,-.55,.9,.1,1.1),'bf946c'),
       'Heat_interface':(block(3.5,2,1.85,L-.3,4,.15),'8b9aab'),
-      'Flex_route':(flex([(2.4,-1.9),(15.2,-1.9),(18,-.55),(18,-.45),(15.2,-1.8),(2.4,-1.8)],2),'c35624'),
+      'Flex_route':(flex([(2.4,-1.94),(15.2,-1.94),(18,-.77),(18,-.63),(15.2,-1.8),(2.4,-1.8)],2),'c35624'),
       'Camera_branch_keepout':(block(15.0,4.9,-1.8,.1,1.5,1.4).union(block(15.0,6.3,-.55,.4,.25,.15)),'a36743')}
     assert L*B*H>=vol
     asm=cq.Assembly(name='C2_'+str(i))
@@ -52,6 +52,25 @@ with open('tip-checks.csv','w',newline='') as f:
         out.writerow([name,a,b,round(overlap,7),round(u.distance(v),5)])
         assert overlap<1e-6,(a,b,overlap)
     path='C2-'+('mini' if not i else 'road')+'.step'
+    # C2 arm coordinates, from build.py. Reserve the relay even for a local projector.
+    def armbeam(w,h,offset=0,taper=1):
+        return W('YZ',origin=(-31,0,-2+offset)).rect(w,h).workplane(offset=-82).center(18,-6).rect(w-taper,h).loft()
+    arm=armbeam(6,4).cut(armbeam(4,2))
+    relay=armbeam(2,1)
+    cable=armbeam(2,.14,-.70,0)
+    extension={'Arm':(arm,'cfdbdf'),'Relay':(relay,'55ced2'),'Arm_flex':(cable,'c35624')}
+    for n,(b,c) in extension.items():
+        assert b.val().isValid()
+        asm.add(b,name=n,color=cq.Color(*[int(c[j:j+2],16)/255 for j in [0,2,4]]))
+    for n,b in [('Arm',arm),('Relay',relay)]:
+        gap=cable.val().distance(b.val())
+        assert gap>.12,(n,gap)
+        print(n,'gap',gap)
+    tipflex=parts['Flex_route'][0].translate((-131,14,-8)).val()
+    assert tipflex.distance(cable.val())<1e-7
+    asm.export(path.replace('.step','-arm.step'))
+    assert len(cq.importers.importStep(path.replace('.step','-arm.step')).solids().vals())==13
+    for n in extension:asm.remove(n)
     asm.export(path)
     solids=cq.importers.importStep(path).solids().vals()
     assert len(solids)==len(parts) and all(s.isValid() for s in solids)
@@ -69,7 +88,7 @@ with open('tip-checks.csv','w',newline='') as f:
             if j and n=='Heat_interface' or not j and n!='Heat_interface' or j and n not in ['Heat_interface','Flex_route']:
                 b,c=parts[n];box=b.val().BoundingBox()
                 rect(box.xmin,box.zmin if j else box.ymin,box.xlen,box.zlen if j else box.ylen,'#'+c)
-        if j:ax.plot([2.4,15.2,18],[-1.85,-1.85,-.5],color=orange,lw=2)
+        if j:ax.plot([2.4,15.2,18],[-1.87,-1.87,-.7],color=orange,lw=2)
         ax.text(3.35+L/2,0 if j else 4,f'{vol} mm³ target',ha='center',va='center',color='white',weight='bold')
 fig.text(.05,.102,'TEAL   Projector limit       GOLD   Coupling space       PURPLE   Camera       ORANGE   Flex route       BLUE GREY   Thermal interface',color=ink,weight='bold')
 fig.text(.05,.048,'Projected envelopes overlap in view. Shell openings and fillets omitted in this diagram. See STEP for the split and cutouts.',color=ink)

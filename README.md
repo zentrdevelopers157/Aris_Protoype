@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Electrical integration** · [2 mm flex study](#connecting-the-tip-over-2-mm) · [Mini III arm STEP](engineering/prototype-1/cad/C2-mini-arm.step) · [Roadrunner II arm STEP](engineering/prototype-1/cad/C2-road-arm.step)
+
 **Latest CAD** · [Two internal tip layouts](#two-internal-tip-layouts) · [Mini III study](engineering/prototype-1/cad/C2-mini.step) · [Roadrunner II study](engineering/prototype-1/cad/C2-road.step)
 
 **Sourcing** · [Waveguide supplier comparison](#waveguide-supplier-comparison) · [Quote worksheet](engineering/prototype-1/cad/optics-rfq.csv)
@@ -23,6 +25,52 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Connecting the tip over 2 mm
+
+**Prototype decision.** Keep the 18 × 8 × 7 mm housing and 2 mm cable width. Test Mini III on a bench first. Compare a serial display link against a separate analogue camera return. The width arithmetic works for some assumed interfaces. A verified pin map, controlled impedance, component land patterns, camera capture and working firmware are still open. No fabrication files are released.
+
+![Display, power, clock and analogue return paths on the C2 arm](engineering/prototype-1/cad/flex-links.png)
+
+### Which ends can talk to each other?
+
+* **Host.** [Milk-V’s SG2002 overview](https://milkv.io/docs/duo/overview) describes two MIPI DSI display lanes and four or two pairs of CSI camera lanes at chip level. Its Duo 256M comparison lists no display connector. Use the [Sipeed LicheeRV Nano](https://wiki.sipeed.com/hardware/zh/lichee/RV_Nano/1_intro.html) as a candidate host fixture. It exposes two-lane DSI and CSI on different connectors. Verify board revision and custom adapter mapping. A connector with the same name is insufficient.
+* **Green projector.** [JBD Mini III](https://www.jb-display.com/product_des/19.html) lists MIPI/QSPI. Request the MIPI protocol, physical layer, lane modes, packet format, commands, rails, RESET, timing and reference schematic. If JBD supports DSI, test that path first on the exposed host connector. Quad SPI remains an alternative only if the SG2002 exposes an independent quad-data host suitable for this display. Flash boot support does not establish that capability.
+* **Colour projector.** [JBD Roadrunner II](https://www.jb-display.com/product_des/18.html) lists MIPI + I²C. The diagrams assume clocked DSI with one or two data pairs. JBD must confirm protocol, lane count, lane rate, control address, pull-up voltage, driver IC and boot sequence. If the device requires a different link, repeat the width study with the real interface. A USB development kit can test imagery without proving direct SG2002 compatibility.
+* **Eye camera.** [OVM6948](https://www.ovt.com/products/ovm6948/) sends proprietary AntLinx analogue video. Reserve camera power, ground plane, clock and video using the [OV6948 sensor brief](https://www.ovt.com/wp-content/uploads/2023/02/OV6948-PB-v1.7-WEB.pdf) as a starting point. Confirm module-specific pads and reference termination. No direct connection to CSI. It remains a camera size reference pending gaze testing.
+* **Rear capture.** Ask OMNIVISION to confirm the [OV426 companion](https://www.ovt.com/wp-content/uploads/2024/07/OV426-PB-v1.2-WEB.pdf) with the exact module. Its 6 × 6 mm package provides 10-bit parallel video (DVP) with SCCB control. Keep that wide bus near the host. First establish whether the chosen SG2002 package and SDK can receive it alongside the scene camera and display. Otherwise evaluate [Toshiba TC358746AXBG](https://toshiba.semicon-storage.com/info/TC358746AXBG_datasheet_en_20260512.pdf?did=30612&prodName=TC358746AXBG) for parallel-to-CSI-2 conversion. Check low pixel-clock limits, sync polarity, format, rails, simultaneous CSI use and driver support. Neither chip is allocated on the rear PCB. OV426 alone takes 36 of 294 mm², about 12.2% of one face before routing.
+
+### Track count and clearance
+
+![Illustrative top copper allocation at 55 micrometre trace and spacing](engineering/prototype-1/cad/flex-screen.png)
+
+One layer carries signals and two assumed 150 µm power feeds. The other is a continuous ground reference. Reserve 150 µm per edge and a ground guard next to video. The six common tracks are reset, display feed, camera clock, camera feed, guard and video. Ground still needs pads and stitching. All widths include margins. Neither a wider bond region nor extra rails, clocks, enables or interrupts are accounted for.
+
+| Illustrative link | Extra conductors | Total L1 tracks | 75/75 µm | 60/60 µm | 55/55 µm |
+|---|---|---:|---:|---:|---:|
+| Mini III quad SPI | CS, clock, four data | 12 | 2.175 mm | 1.860 mm | 1.755 mm |
+| Roadrunner one-lane DSI | Clock pair, data pair, I²C | 12 | 2.175 mm | 1.860 mm | 1.755 mm |
+| Roadrunner two-lane DSI | Clock pair, two data pairs, I²C | 14 | 2.475 mm | 2.100 mm | 1.975 mm |
+
+The 14-track case leaves **25 µm total** at 55/55. One extra narrow track with spacing costs 110 µm. The 12-track case leaves 140 µm at 60/60. Pair spacing may need to increase. [PCBWay's flex capabilities](https://www.pcbway.com/fpc-rigid-flex-pcb/flex-pcb.html) list 2 mil (50.8 µm) outer trace/space. That process limit does not guarantee the impedance, supply current or return path here. Obtain the actual stack-up, tolerance, copper weight and bend rating. Simulate pair impedance, skew, return discontinuities, clock-to-video coupling and coverlay before routing. Keep bends free of vias and stiffeners. Use a bonded tail only after pad fan-out is checked.
+
+### Data and power sanity checks
+
+* 500 × 380 × 10 bits × 60 images/s = **114 Mb/s** if Mini III accepts packed 10-bit frames. Ideal quad SDR needs 28.5 MHz before overhead. With 16-bit packing it needs 45.6 MHz. The advertised internal refresh does not establish host update rate.
+* 800 × 600 × 24 bits × 60 images/s = **691.2 Mb/s** for assumed RGB888. Two lanes would carry at least 345.6 Mb/s each before blanking and packets. These are workload assumptions. Verify actual timing and modes on both ends.
+* The 200 × 200 × 30 × 10-bit camera example represents 12 Mb/s of active digitised payload after conversion. It does not specify the analogue cable bandwidth.
+* For an illustrative 100 mm, 150 µm wide, 18 µm copper supply at 0.0172 Ω·mm²/m, R ≈ 0.637 Ω one way. At 100 mA that loses 64 mV before ground, joints and any rear extension. Verify peak loads and voltage at the tip with both channels active. Extra regulators or independent supplies invalidate the present allowance.
+
+### CAD change and bench sequence
+
+The former 0.10 mm flex crossed the arm entry at Z = −0.50 mm relative to the arm centre, sharing 0.05 mm of the relay height at that face. The revised vertical reservation is 0.14 mm centred at −0.70 mm. The centreline through the arm measures 84.17 mm. The tip ramp and floor bring the path to about 100 mm before rear routing. CAD finds minimum separations of 0.130 mm to the relay and 0.229 mm to the arm wall. The floor has only 0.06 mm beneath the reservation. The sloping ramp and arm use projected sections, not a constant-thickness developed flex. The bend profile, strain relief, electrical joints and rear continuation have yet to be designed.
+
+1. Get projector and camera pin tables, power sequencing, kit schematics and host pin mux. Reconcile eMMC, Wi-Fi, scene camera, control buses and display simultaneously. Do not power an inferred pinout.
+2. Verify both JBD reference systems independently. On the SG2002 fixture send colour bars or grey ramps to a known compatible display, then test the selected JBD interface through a validated adapter. Record startup, frame drops, lane rate and measured rails.
+3. Capture a static target using a supported camera decoder. Record baseline noise and frame stability. Repeat over a 100 mm coupon with the projector toggling worst-case patterns. Compare noise, dropped frames, supply ripple and thermal rise against the short connection.
+4. Add the actual rear route and repeat under representative bending. Release the cable only after the fab confirms the stack and the combined system passes. Keep powered optical tests on a fixture.
+
+[Mini III with arm](engineering/prototype-1/cad/C2-mini-arm.step) · [Roadrunner with arm](engineering/prototype-1/cad/C2-road-arm.step) · [Nine width cases](engineering/prototype-1/cad/flex-screen.csv) · [Diagram generator](engineering/prototype-1/cad/flex_screen.py) · [Mechanical generator](engineering/prototype-1/cad/tip_variants.py)
 
 ## Two internal tip layouts
 
@@ -50,7 +98,7 @@ The volume difference is arithmetic headroom only. The Roadrunner bay is only 1.
 1. **Replace the tip relay placeholder.** The earlier 10 × 3 × 3 mm block was too small for either projector. Both variants use the existing 14 × 5 × 4 mm cavity with local wall recesses. The local origin is the nose at the outer side and mid-height, CAD (−131, 14, −8) mm. X increases toward the arm. The bay begins 3.35 mm from the nose. Its top meets a 0.15 mm thermal interface reservation beneath the lid. Heat dissipation remains untested.
 2. **Keep the light exit.** A 1 × 3.5 × 1.4 mm coupling reservation passes through an eye-side slot to the existing leaf. The block marks space only. An actual projector may emit from another face. Require output axis, pupil location, coupling efficiency and alignment tolerances before designing a prism or grating. The previous [forward sightline limitation](#three-combiners-and-two-bends) still applies.
 3. **Separate the camera from the guide.** The guide ends at local X = 14 mm. The camera axis sits at X = 15 mm, facing +Y through a 1.2 × 1.1 mm opening. The [OVM6948](https://www.ovt.com/products/ovm6948/) supplies a 0.65 × 0.65 × 1.158 mm size reference. It is a 200 × 200, up-to-30-fps analogue medical camera. Gaze accuracy, pupil contrast, off-axis clipping, interface electronics and illumination remain unresolved. The 0.9 × 0.1 × 1.1 mm land is provisional.
-4. **Route the wiring.** The orange main flex reservation is 2 mm wide with a 0.10 mm vertical allowance along the floor. It rises over the last 2.8 mm through a 2.4 × 2.05 mm rear opening. A separate branch reaches the camera land. The initial branch intruded 0.017 mm³ into the wall. Repositioning the branch and ramp removed that interference. The angular bends are routing boundaries. Copper traces, bend radii, strain relief, projector pinout, driver location and continuation through the arm still need electrical and mechanical design.
+4. **Route the wiring.** The orange main flex reservation is 2 mm wide with a revised 0.14 mm vertical allowance along the floor. It rises over the last 2.8 mm through a 2.4 × 2.05 mm rear opening. A separate branch reaches the camera land. The initial branch intruded 0.017 mm³ into the wall. Repositioning the branch and ramp removed that interference. See the [arm study](#connecting-the-tip-over-2-mm) for the updated route and electrical limits.
 5. **Check assembly access.** The provisional lid splits at local Z = +2 mm. Trial the camera insertion first, then flex, coupler, projector and thermal interface. Verify insertion paths, sealing, retention and servicing on a physical mock-up before adding fasteners. A static clearance check cannot verify that assembly sequence.
 
 ### CAD verification and handoff

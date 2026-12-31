@@ -1,0 +1,10 @@
+case,trace_and_gap_um,tracks,required_width_um,spare_um,order_across_width
+Mini III  ·  hypothetical quad SPI,75,12,2175,-175,CS SCK IO0 IO1 IO2 IO3 RST Vdisp XCLK Vcam GND VIDEO
+Mini III  ·  hypothetical quad SPI,60,12,1860,140,CS SCK IO0 IO1 IO2 IO3 RST Vdisp XCLK Vcam GND VIDEO
+Mini III  ·  hypothetical quad SPI,55,12,1755,245,CS SCK IO0 IO1 IO2 IO3 RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical one-lane DSI,75,12,2175,-175,CK+ CK− D0+ D0− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical one-lane DSI,60,12,1860,140,CK+ CK− D0+ D0− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical one-lane DSI,55,12,1755,245,CK+ CK− D0+ D0− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical two-lane DSI,75,14,2475,-475,CK+ CK− D0+ D0− D1+ D1− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical two-lane DSI,60,14,2100,-100,CK+ CK− D0+ D0− D1+ D1− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
+Roadrunner II  ·  hypothetical two-lane DSI,55,14,1975,25,CK+ CK− D0+ D0− D1+ D1− SCL SDA RST Vdisp XCLK Vcam GND VIDEO
