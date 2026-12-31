@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**[Lightweight shell trial](#lightweight-shell-trial)** · A 2.155 g modeled saving, sensor case STEP and antenna checks
+
 **[Rear band antennas](#rear-band-antennas)** · Scaled layout, flex vs ceramic vs housing traces, mass and radio tests
 
 **[Standalone outdoors](#standalone-outdoors)** · Indian networks, eSIM, satellite navigation, board fit and 16-hour battery budget
@@ -33,6 +35,46 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Lightweight shell trial
+
+**Try selective polypropylene first.** The C2 model drops from 64.263 to **62.108 g** with the same outer surfaces. That leaves **2.892 g** for all net additions up to 65 g, including antennas and cellular hardware. No physical weight or radio performance has been measured.
+
+![C2 mass by material and the original and proposed ear sensor cavity sections](engineering/prototype-1/cad/shell_trial.png)
+
+[Trial STEP](engineering/prototype-1/cad/sensor_trial.step) · [Results CSV](engineering/prototype-1/cad/shell_trial.csv) · [Rebuild with CadQuery and matplotlib](engineering/prototype-1/cad/shell_trial.py) · [Original part volumes](engineering/prototype-1/cad/parts.csv)
+
+### Why the lightest metal loses here
+
+The seven shell parts occupy 13.965 cm³. The mass model holds 49.600 g fixed including a 3 g assembly allowance. Multiply volume by density to get shell mass. The first comparison changes only density. Fibre examples represent composites with a polymer binder. Grade, fibre direction, processing and wall thickness matter.
+
+| Material reference | Density g/cm³ | Whole device at unchanged volume | Design implication |
+|---|---:|---:|---|
+| [AZ91D magnesium](https://www.matweb.com/search/DataSheet.aspx?MatGUID=2ab3ecbb63da45e0924b67dae6095472) | 1.80 | 74.737 g | Needs 41.7% less shell volume just to break even. Consider only a local bracket replacing a heavier part. Keep metal away from radiators. |
+| [Carbon-filled PEEK example](https://www.ensingerplastics.com/en-us/shapes/peek-tecapeek-cf30-black) | 1.40 assumed for screening | 69.151 g | Investigate stiffness along the optical arm separately. Treat carbon paths as potentially conductive near antennas. |
+| [Glass-filled PA66 GF30](https://www.ensingerplastics.com/en-us/shapes/pa66-tecamid-66-gf30-black) | 1.36 | 68.592 g | Consider short reinforcing ribs only if they replace enough wall material. Check moulding distortion and dielectric loading. |
+| Existing model | 1.05 | 64.263 g | Assumed density, no specified resin |
+| [Unfilled PA12](https://www.ensingerplastics.com/en-gb/shapes/pa12-tecamid-12-natural) | 1.02 | 63.844 g | Modest 0.419 g saving. Compare fit and durability against PP. |
+| [Moplen EP500N polypropylene](https://www.lyondellbasell.com/en/polymers/p/Moplen-EP500N/9daa6c85-b80e-41d9-8637-78527ad07fcc) | 0.90 | 62.169 g | Meets the mass target on paper. Check creep and alignment before changing any optical support. |
+
+### Five parts, two changes
+
+1. Change the two battery bay shells, rear case, ear rim and sensor case to PP. Their 12.052 cm³ saves **1.808 g**. Keep the optical arm, tip, spring sections, liner, heat spreader and cells unchanged.
+2. Keep the 9 × 14 × 24 mm sensor case exterior. Enlarge its centred cavity from 5 × 10 × 20 to 6 × 11 × 21 mm. Removing 386 mm³ saves **0.347 g** in PP. The separate STEP checks the closed envelope only. Production needs a split, fasteners, sensor openings and PCB supports. The original assembly remains intact.
+
+**Where the estimate can fail.** Only 0.155 g of extra material can return before savings fall below 2 g. Reducing a flat wall from 2 to 1.5 mm leaves roughly 42% of its original bending stiffness at equal modulus, using the thickness-cubed approximation. Test the assembled case. If stiffness or Wi-Fi suffers, restore the original cavity and accept the smaller saving. A 4 g saving needs another 2.05 cm³ of PP removal or equivalent savings elsewhere. No credible cut of that size is established.
+
+### Preserve radio performance
+
+The [LTE and GNSS spring windows](#rear-band-antennas) stay unchanged. The ear case sits directly around the Wi-Fi board, and [plastic can shift antenna tuning](https://www.antenova.com/the-importance-of-integrating-the-right-antenna-into-your-product-design). Avoid conductive finishes around all three locations. Check actual coloured resin, adhesives and moisture exposure.
+
+| Compare in order | What it isolates |
+|---|---|
+| Original geometry and reference resin, then PP with original cavity | Resin effects on fit, temperature and antenna tuning |
+| PP with enlarged cavity, same board, feeds, cells and matching | Wall and air gap effects |
+| Finished assembly after flex, sweat and warm storage tests | Mass, retention, seam integrity, cell clearance and optical alignment |
+
+For each build repeat on the same head phantom and fit positions. Compare antenna match, radiated efficiency, LTE transmit and receive performance, Wi-Fi/Bluetooth packet loss and GNSS signal quality during upload. Establish measurement repeatability first. Investigate any degradation beyond that uncertainty and rerun after retuning. Require at least 2 g measured savings with equivalent hardware and a final complete mass at or below 65 g before accepting the change.
 
 ## Rear band antennas
 
