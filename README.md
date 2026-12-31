@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Host connector audit** · [SG2002 and camera trade-off](#host-connector-audit-and-camera-choice) · [53-contact bench sheet](engineering/prototype-1/cad/host-70415.csv) · [20 width cases](engineering/prototype-1/cad/link-widths.csv)
+
 **Electrical integration** · [2 mm flex study](#connecting-the-tip-over-2-mm) · [Mini III arm STEP](engineering/prototype-1/cad/C2-mini-arm.step) · [Roadrunner II arm STEP](engineering/prototype-1/cad/C2-road-arm.step)
 
 **Latest CAD** · [Two internal tip layouts](#two-internal-tip-layouts) · [Mini III study](engineering/prototype-1/cad/C2-mini.step) · [Roadrunner II study](engineering/prototype-1/cad/C2-road.step)
@@ -25,6 +27,48 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Host connector audit and camera choice
+
+**Next build: an unpowered 100 mm test coupon for the 12-track case.** Keep the 2 mm width, C2 arm and camera recess. Use 60 µm lines and gaps as a starting width study (1.860 mm total). Confirm the fab stack and real signal requirements before ordering. Each test uses one projector. The Mini III and Roadrunner II are alternatives.
+
+![Four flex budgets showing the cost of moving from analogue to digital gaze sensing](engineering/prototype-1/cad/link-widths.png)
+
+### Identify the board before wiring
+
+These are contacts on the **Sipeed LicheeRV Nano 70415 development board**, read from [Sipeed schematic sheet 4, revision 1.3](https://dl.sipeed.com/fileList/LICHEE/LicheeRV_Nano/02_Schematic/LicheeRV_Nano-70415_Schematic.pdf#page=4). They are not SG2002 package pads or JBD pin numbers. The [host worksheet](engineering/prototype-1/cad/host-70415.csv) lists 31 display and 22 camera signal contacts, excluding connector mounting tabs. Endpoint and continuity columns are deliberately blank.
+
+| Host port | Contacts in listed order | Schematic assignment | Use |
+|---|---|---|---|
+| FPC2 | 14/15, 17/18, 20/21 | TX2 +/−, TX1 +/−, TX0 +/− | Three physical pairs. Confirm which carries clock and lane order in the selected panel driver |
+| FPC2 | 27 | LCD0_RESET | Confirm voltage, timing and polarity before reuse |
+| FPC2 | 1–3, 5–8 | LCD backlight connections | Leave isolated. Do not feed the MicroLED projector from these |
+| FPC3 | 2/3, 5/6, 8/9, 11/12, 14/15 | RX4, RX3, RX2, RX1, RX0, each **−/+** | Check receiver mapping. The board schematic shows different mappings for different camera adapters |
+| FPC3 | 17/18, 20/21 | CAM_IO0/1, CAM_SCL/SDA marked 1.8 V | Verify reset, clock and control voltage before attaching a sensor |
+| FPC3 | 22 | 3.3 V system rail | Isolate until regulation and sequencing are verified |
+
+**R72 matters.** The drawing shows a zero-ohm path between RX0_N (14) and CAM_IO1 (18). Inspect actual population and test continuity with all power disconnected. A fitted link prevents treating them as independent nets. Confirm connector contact side and pin 1 before mapping the interposer. The 70405 camera routing differs. Do not copy a cable by appearance.
+
+FPC2 is the DSI candidate only. The [Mini III](https://www.jb-display.com/product_des/19.html) quad SPI scenario would require a separately proven host and breakout. [Roadrunner II](https://www.jb-display.com/product_des/18.html) needs a control bus as well as MIPI. FPC2 does not expose that I²C pair. Bring it to the adapter separately after confirming pin mux, voltage and pull-ups. FPC3 cannot decode the analogue camera directly.
+
+### What changes with a digital camera?
+
+The [OMNIVISION OC0TB](https://www.ovt.com/products/oc0tb/) is a 400 × 400 global-shutter camera candidate. Its [product brief](https://www.ovt.com/wp-content/uploads/2026/04/OC0TB-PB-v1.1-WEB.pdf) lists one-lane MIPI or two-lane SPI, SCCB control, nominal 2.8 V analogue and 1.1 V core. Check package, lens focus, actual PHY, clock, I/O rail and drivers before considering a substitution. No camera footprint change is approved. The [OVM6948](https://www.ovt.com/products/ovm6948/) keeps analogue video on the flex, with [OV426](https://www.ovt.com/wp-content/uploads/2024/07/OV426-PB-v1.2-WEB.pdf) a rear decoder candidate pending module confirmation.
+
+| One display + one camera | Tracks | At 55 µm line and gap | Width left | Maximum equal line/gap |
+|---|---:|---:|---:|---:|
+| Mini III quad SPI + analogue | 12 | 1.755 mm | +245 µm | 66.67 µm |
+| Roadrunner two-lane DSI + analogue | 14 | 1.975 mm | +25 µm | 56.00 µm |
+| Mini III quad SPI + digital | 17 | 2.400 mm | −400 µm | 41.67 µm |
+| Roadrunner two-lane DSI + digital | 19 | 2.620 mm | −620 µm | 36.76 µm |
+
+Use a continuous L2 ground. L1 includes one display feed and reset. Analogue adds four tracks for camera supply, clock, video and guard. Digital replaces these with nine for two feeds, assumed XCLK, two differential pairs and separate SCCB. Assumes clocked one-lane CSI-2, not a confirmed OC0TB host mode. A dedicated camera reset or other supplies would need additional space. For N tracks, R power feeds and equal line/gap g in µm, width = 300 + 150R + (2N − R − 1)g. No impedance, crosstalk, voltage-drop or bend qualification is implied.
+
+**What would change the decision?** At 55 µm, removing the guard alone cannot recover the digital deficit. Even sharing both control wires on the colour option would save only 220 µm and requires protocol compatibility. Evaluate a different stack only after receiving a controlled-impedance cross-section within the 0.14 mm vertical reservation. The rear area saving from removing the decoder is conditional on native capture alongside the scene camera.
+
+**Bench acceptance.** Mark the actual board revision, R72 state and pin 1 on the worksheet. Check every conductor for continuity and adjacent shorts on an isolated coupon. After vendor electrical sign-off, record a static camera image over the short reference harness and the 100 mm coupon with display off, then with alternating test patterns. Log rail minima, dropped frames, noise, reset behaviour and temperature. Verify a moving host-generated image as well as panel test bars. A passing width calculation alone is insufficient for fabrication.
+
+[Regenerate the diagram and blank templates](engineering/prototype-1/cad/link_audit.py) · [Width matrix](engineering/prototype-1/cad/link-widths.csv). Save completed bench records separately before regeneration.
 
 ## Connecting the tip over 2 mm
 
