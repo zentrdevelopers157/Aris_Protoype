@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**[Standalone outdoors](#standalone-outdoors)** · Indian networks, eSIM, satellite navigation, board fit and 16-hour battery budget
+
 **Digital gaze and connectivity** · [Layer and bus decision](#digital-gaze-in-the-c2-arm) · [Network map](#how-aris-connects) · [42 routing cases](engineering/prototype-1/cad/digital-flex.csv)
 
 **Host connector audit** · [SG2002 and camera trade-off](#host-connector-audit-and-camera-choice) · [53-contact bench sheet](engineering/prototype-1/cad/host-70415.csv) · [20 width cases](engineering/prototype-1/cad/link-widths.csv)
@@ -29,6 +31,70 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Standalone outdoors
+
+**Prototype decision — test phone-free navigation with scheduled data first.** Keep the C2 exterior and batteries fixed. Immediate messages, voice calls and continuous tracking remain separate requirements. We have no confirmed production fit or operator contract.
+
+![Both occupied board faces beside a same-scale modem and four energy scenarios](engineering/prototype-1/cad/outdoor.png)
+
+Dark blocks include reserved space. White gaps are disconnected. The [reproducible layout and energy check](engineering/prototype-1/cad/outdoor.py) tests the [current placements](engineering/prototype-1/field/placement.csv) in both right-angle orientations. Even with zero clearance the orange module cannot drop onto either face.
+
+```mermaid
+flowchart LR
+  S[Satellites] --> G[GNSS antenna and receiver]
+  G --> P[SG2002 with offline maps]
+  I[Motion and local scene tracking] --> P
+  P --> D[Ground dots or turn cue]
+  P <-->|UART and flow control| M[Rear LTE modem]
+  E[Embedded SIM with carrier profile] --- M
+  M <-->|LTE antenna| C[Carrier data]
+  W[Existing Wi-Fi] --> P
+```
+
+**What eSIM buys us.** The eUICC stores operator credentials and removes the removable card tray. The modem still searches, registers and transmits. Give eSIM zero assumed energy savings. Verify profile download, bootstrap connectivity, recovery and transfer with the operator using [GSMA IoT provisioning](https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/06/SGP.32-v1.2.pdf). A phone QR plan or integrated SIM feature alone cannot establish compatibility.
+
+### India pilot shortlist
+
+| Operator | Public evidence | Decision before buying |
+|---|---|---|
+| [Airtel Business](https://www.airtel.in/b2b/iot-connectivity) | Lists LTE-M, NB-IoT, 4G and eSIM options | First LTE-M enquiry. Require a live attach on the intended route and exact module. |
+| [Vi Business](https://www.myvi.in/business/internet-of-things/iot-esims) | Enterprise IoT eSIM management | Request ordinary LTE Cat 1 data and separate written LTE-M availability. |
+| [Jio LTE](https://www.jio.com/help/faq/mobile/services/high-speed-internet/what-is-4g-lte-service-provided-by-jio/) | 4G and [NB-IoT metering](https://www.jio.com/business/services/iot/smart-electricity-metering/) | Trial Cat 1. Metering service does not establish wearable roaming, LTE-M or interactive data. |
+
+Ask each for bands by city, mobility, APN, power saving mode (PSM), extended paging intervals (eDRX), SIM minimum order, activation, monthly data and overage. Confirm SMS and VoLTE separately. None of these links guarantees a retail ARIS subscription. Compare first-year cost as hardware + activation + 12 monthly fees + overage. Rates remain quote-only in this model.
+
+### Hardware and cost in INR
+
+| Candidate | Package in mm | Role and cost evidence |
+|---|---|---|
+| [SIMCom A7672S](https://www.simcom.com/product/A7672.html) | 24 × 24 × 2.4 | Cat 1 with B1/3/5/8/40/41 among supported bands. [KTRON GNSS variant](https://capi.ktron.in/product/simcom-a7672s-ic-with-gnss-and-ble/) ₹1,380 including GST at small quantity. Bench only. |
+| [Quectel EG800K](https://www.quectel.com/product/lte-cat-1-eg800k/) | 17.7 × 15.8 × 2.4 | Cat 1 bis exceeds 14 mm even on an empty board. Quote exact regional SKU and position receiver separately. |
+| [Nordic nRF91M1](https://docs.nordicsemi.com/r/bundle/ps_nrf91m1/page/nrf91m1_html5_keyfeatures.html) | 12.1 × 11.1 × 1.2 | Preferred power trial with AT commands, LTE-M/NB-IoT and GPS/QZSS. Get a quote. Requires compatible service. |
+| [Nordic nRF9151](https://www.nordicsemi.com/Products/nRF9151) | 11 × 12 × 1 nominal | Programmable LTE-M/NB-IoT + GNSS alternative. [DigiKey India](https://www.digikey.in/en/products/detail/nordic-semiconductor-asa/NRF9151-LACA-R7/24713453) about ₹1,713 each at 100. No B40. |
+
+These are component price snapshots at different quantities, excluding integration. Both listed prices exceed the existing ₹794.42 parts allowance left after planned optics. Obtain production quotes including eUICC, antennas, matching, rails, assembly and compliance before revising ₹39,999 pricing. Only 0.737 g remains against 65 g at the modeled 64.263 g. A new rear layout must displace existing mass, reserve antenna clearance away from cells and prove peak supply stability, head detuning, RF exposure and applicable Indian approvals. Keep RF off the 2 mm optical arm. Check spare host pins and logic levels before routing.
+
+### Can we keep 16 hours?
+
+The [mixed day](engineering/prototype-1/wake/cases.csv) uses 1,715 mWh including wakes. Two 400 mAh cells at 3.85 V give 3,080 mWh nominal. With 80% usable energy and 10% reserve, fresh headroom is 502.60 mWh. At 80% capacity retention only **59.08 mWh** remains.
+
+[Nordic lab values](https://docs.nordicsemi.com/r/bundle/ps_nrf91m1/page/power_management.html-current_consumption) at 3.7 V underpin this screen. Assume 14 h asleep at 2.7 µA, 2 h of assisted fixes every two minutes averaging 0.5 mA or continuous tracking at 43.1 mA with LTE off. Add 12 short sync events at assumed incremental 5 or 20 joules each including connection and tail. Divide total by 90% rail efficiency. Schedule radio windows between fixes. These are sensitivity cases, with no Wi-Fi savings credited. Real assistance downloads, retries, host wakes and SIM sleep behavior need measurement.
+
+| Mode | Added mWh | Aged margin in mWh |
+|---|---:|---:|
+| Assisted + 5 J sync | 22.79 | +36.29 |
+| Assisted + 20 J sync | 78.34 | −19.26 |
+| Assisted + 5 J sync with another 1 mA for 14 h | 80.34 | −21.26 |
+| Continuous for 2 h + 5 J sync | 373.05 | −313.97 |
+
+**Keeping identical battery drain** requires saving 22.79 mWh elsewhere even in the first case, equivalent to 1.63 mW across 14 quiet hours. PSM delays incoming messages. Test eDRX for faster replies and measure the price in energy. Continuous mode exceeds the aged budget even though it fits the fresh one.
+
+### First outdoor experiment
+
+1. Cache routes on Wi-Fi. Use GNSS for broad position and camera plus motion tracking for local ground alignment. Two-minute fixes alone miss turns. Increase fixes near junctions, count that energy separately and hide drifting dots when tracking fails. Keep location local by default.
+2. Use external development boards before changing C2. Repeat the same walk with radio off, scheduled LTE-M, paging enabled and Cat 1. Include poor coverage, cold starts and reconnects. Log battery-side energy, peak voltage drop, delayed messages, missed turns and position error. Limit retries and fall back to offline guidance.
+3. Approve the next layout only after confirming operator access, acceptable navigation and message delays, and ≤59.08 mWh net extra on the aged mixed day. Require ≤0 net extra for the stronger unchanged-runtime claim. Recheck in a worn enclosure before release.
 
 ## Digital gaze in the C2 arm
 
