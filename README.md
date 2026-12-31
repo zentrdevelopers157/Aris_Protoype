@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Latest CAD** · [Two internal tip layouts](#two-internal-tip-layouts) · [Mini III study](engineering/prototype-1/cad/C2-mini.step) · [Roadrunner II study](engineering/prototype-1/cad/C2-road.step)
+
 **Sourcing** · [Waveguide supplier comparison](#waveguide-supplier-comparison) · [Quote worksheet](engineering/prototype-1/cad/optics-rfq.csv)
 
 **Latest optical decision** · [Eyebox and pupil expansion](#eyebox-and-pupil-expansion) · [221-position test sheet](engineering/prototype-1/cad/eyebox-bench.csv)
@@ -21,6 +23,43 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Two internal tip layouts
+
+**Advance Mini III to a supplier drawing check. Keep Roadrunner II as a colour comparison.** Both STEP assemblies preserve the C2 shell's 18 × 8 × 7 mm outer bounds, 1.3 mm corner fillets and existing external 12 × 0.5 × 4 mm leaf. They change the inside, add apertures and introduce a lid seam. They are alternative tip studies, separate from the baseline full wearable.
+
+![Dimensioned top and side packaging studies for Mini III and Roadrunner II](engineering/prototype-1/cad/tip-layouts.png)
+
+**Read the teal boxes as limits.** JBD gives [Mini III](https://www.jb-display.com/product_des/19.html) as 0.10 cc and [Roadrunner II](https://www.jb-display.com/product_des/14.html) as 0.18 cc. One cc is 1,000 mm³. No verified projector outline, mounting datum or output port drawing was available in these sources. A short, wide part of equal volume could fail both bays. The boxes are targets for a supplier drawing overlay.
+
+| Measurement | Mini III concept | Roadrunner II concept |
+|---|---:|---:|
+| Published projector volume | 100 mm³ | 180 mm³ |
+| Proposed bay, X × Y × Z | 7.40 × 4.50 × 3.20 mm | 11.40 × 4.50 × 3.55 mm |
+| Rectangular bay volume | 106.56 mm³ | 182.115 mm³ |
+| Difference from published volume | 6.56 mm³ | 2.115 mm³ |
+| Projector bay to main flex | 0.45 mm | 0.10 mm |
+| Projector bay to camera branch | 4.25 mm | 0.25 mm |
+| Bay to coupling reservation | 0.15 mm | 0.15 mm |
+| Bay to camera body | 3.945 mm | 0.40 mm |
+
+The volume difference is arithmetic headroom only. The Roadrunner bay is only 1.2% larger than the published volume. Its lower gap must still accommodate manufacturing variation. No adhesive, connector or assembly tolerance is implicit in the gap.
+
+### Follow the assembly from nose to arm
+
+1. **Replace the tip relay placeholder.** The earlier 10 × 3 × 3 mm block was too small for either projector. Both variants use the existing 14 × 5 × 4 mm cavity with local wall recesses. The local origin is the nose at the outer side and mid-height, CAD (−131, 14, −8) mm. X increases toward the arm. The bay begins 3.35 mm from the nose. Its top meets a 0.15 mm thermal interface reservation beneath the lid. Heat dissipation remains untested.
+2. **Keep the light exit.** A 1 × 3.5 × 1.4 mm coupling reservation passes through an eye-side slot to the existing leaf. The block marks space only. An actual projector may emit from another face. Require output axis, pupil location, coupling efficiency and alignment tolerances before designing a prism or grating. The previous [forward sightline limitation](#three-combiners-and-two-bends) still applies.
+3. **Separate the camera from the guide.** The guide ends at local X = 14 mm. The camera axis sits at X = 15 mm, facing +Y through a 1.2 × 1.1 mm opening. The [OVM6948](https://www.ovt.com/products/ovm6948/) supplies a 0.65 × 0.65 × 1.158 mm size reference. It is a 200 × 200, up-to-30-fps analogue medical camera. Gaze accuracy, pupil contrast, off-axis clipping, interface electronics and illumination remain unresolved. The 0.9 × 0.1 × 1.1 mm land is provisional.
+4. **Route the wiring.** The orange main flex reservation is 2 mm wide with a 0.10 mm vertical allowance along the floor. It rises over the last 2.8 mm through a 2.4 × 2.05 mm rear opening. A separate branch reaches the camera land. The initial branch intruded 0.017 mm³ into the wall. Repositioning the branch and ramp removed that interference. The angular bends are routing boundaries. Copper traces, bend radii, strain relief, projector pinout, driver location and continuation through the arm still need electrical and mechanical design.
+5. **Check assembly access.** The provisional lid splits at local Z = +2 mm. Trial the camera insertion first, then flex, coupler, projector and thermal interface. Verify insertion paths, sealing, retention and servicing on a physical mock-up before adding fasteners. A static clearance check cannot verify that assembly sequence.
+
+### CAD verification and handoff
+
+Both assemblies contain ten solids each. The generator checks all 45 pairs per variant for overlap above 0.000001 mm³ and reopens each exported STEP to check solid count and validity. All 90 checks passed for these envelopes. Zero distance can mean intended face contact. The earlier 64.26 g estimate and ₹8,495 optical ceiling have not been validated for these variants.
+
+* [Mini III STEP](engineering/prototype-1/cad/C2-mini.step) · [Roadrunner II STEP](engineering/prototype-1/cad/C2-road.step) · [All 90 clearances](engineering/prototype-1/cad/tip-checks.csv)
+* [Rebuild both variants](engineering/prototype-1/cad/tip_variants.py) with Python 3.12, CadQuery 2.6.1 and Matplotlib. Open each assembly separately in the original C2 frame. Suppress the old Tip, Relay_space, Eye_camera and Exit before overlay. Review the arm relay and new flex together at the joint.
+* **Release gate:** replace the teal box with the supplier STEP including optical port, cable tail and connector keep-outs. Check the camera cone against the measured pupil, add a routable flex stack, confirm the optical path and rerun collision and tolerance checks. [Quote worksheet](engineering/prototype-1/cad/optics-rfq.csv).
 
 ## Waveguide supplier comparison
 
