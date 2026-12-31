@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**Digital gaze and connectivity** · [Layer and bus decision](#digital-gaze-in-the-c2-arm) · [Network map](#how-aris-connects) · [42 routing cases](engineering/prototype-1/cad/digital-flex.csv)
+
 **Host connector audit** · [SG2002 and camera trade-off](#host-connector-audit-and-camera-choice) · [53-contact bench sheet](engineering/prototype-1/cad/host-70415.csv) · [20 width cases](engineering/prototype-1/cad/link-widths.csv)
 
 **Electrical integration** · [2 mm flex study](#connecting-the-tip-over-2-mm) · [Mini III arm STEP](engineering/prototype-1/cad/C2-mini-arm.step) · [Roadrunner II arm STEP](engineering/prototype-1/cad/C2-road-arm.step)
@@ -27,6 +29,60 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Digital gaze in the C2 arm
+
+**Proposed experiment.** Request two fabricator reviews in parallel. Compare a very fine two-layer coupon with a custom three-layer coupon that gives the display and camera opposite sides of a ground plane. Keep both control buses independent initially. No electrical release, camera substitution or change to the C2 shell has been made. The analogue sample remains the simpler baseline.
+
+![Measured against the ramp, with separate display and digital camera layers](engineering/prototype-1/cad/digital-flex.png)
+
+### The smallest opening controls the fit
+
+The CAD reserves 2.00 mm across Y and 0.14 mm vertically. A cable's thickness is measured perpendicular to its surface. On the tip ramp, 1.17 mm rise over 2.8 mm run leaves **129.18 µm** normal to the straight slope (140 × 2.8 / √(2.8² + 1.17²)). The oblique arm projects the 2 mm width to **1.9535 mm** in a top view perpendicular to its direction. This is a conservative routing screen for the existing CAD reservation. It is not a formed cable model. Trim tolerance, actual strip edges, twist, bend transitions and installation space must also fit. Require a dimensioned finished cable outline, not just a copper width.
+
+| Stack | Nominal total | Spare at ramp | What the number means |
+|---|---:|---:|---|
+| [PCBA Store two-layer example](https://www.pcbastore.com/flexible-pcb-thickness.html) | 104 µm | +25.2 µm | Supplier-listed total. Reconcile plated thickness and finished coverlay with fabricator |
+| [TXS three-layer example](https://txs-pcb.com/product/3-layer-flexible-pcb-with-fr4-stiffener-for-control-modules.html) | 150 µm | −20.8 µm | Flexible region alone exceeds the ramp |
+| [AlteraFlex four-layer example](https://www.alteraflex.com/flex-stackup) | 204 µm | −74.8 µm | Reject this construction |
+| ARIS custom three-layer request | 117 µm | +12.2 µm | Hypothesis only. A +10 µm excursion leaves 2.2 µm before bend and placement allowances |
+
+The proposed 117 µm stack uses two 20 µm outer protection packages, three 9 µm finished copper layers and two 25 µm insulation packages. All adhesives must be included in those figures. No supplier has verified the combination. A 2 mm finished strip cannot simply be assumed to fit the angled 1.9535 mm reservation. Request a narrower finished outline or demonstrate a different internal sweep before release. Keep stiffeners and connectors outside the thin run.
+
+### Width versus shared control
+
+Assume the same [digital-camera track list](#host-connector-audit-and-camera-choice) with 150 µm edge margins, 150 µm feeds and a continuous return plane. One projector at a time. The [OC0TB brief](https://www.ovt.com/wp-content/uploads/2026/04/OC0TB-PB-v1.1-WEB.pdf) gives nominal 2.8 V analogue and 1.1 V core supplies and SCCB control. Confirm the I/O rail, XCLK, reset, actual PHY, lens and module drawing before assigning pins.
+
+| Layout | Mini III + OC0TB | Roadrunner II + OC0TB | Roadrunner with shared control |
+|---|---:|---:|---:|
+| Two layers, one signal face at 55/55 µm | 2.400 mm | 2.620 mm | 2.400 mm |
+| Two layers, one signal face at 35/35 µm | 1.800 mm | 1.940 mm | 1.800 mm |
+| Three layers, widest signal face at 75/75 µm | 1.725 mm | 1.800 mm | 1.800 mm |
+
+The two-layer colour option at 35/35 leaves just 13.5 µm in the projected arm. [Fujikura shows fine-pitch processes](https://www.fpcl-global.com/eng/technology/single/). Pitch means line plus gap. This does not confirm our two-sided stack or its impedance. The 3L design carries display on L1, ground on L2 and camera on L3. Sharing control leaves the widest face unchanged because the pair must still exist on L1. An actual branch would require a connection between faces outside the bend.
+
+* **Control only.** [Roadrunner II](https://www.jb-display.com/product_des/18.html) lists MIPI and I²C. Sharing its control pair with camera SCCB could remove two tracks. Prove voltage compatibility, addresses, ACK behaviour, rise times, pull-ups, power-off leakage, sequencing and recovery first. A rear bus switch cannot isolate two devices already wired together at the tip. A tip switch adds area, power and possibly another control line.
+* **Keep video separate.** The display is a sink and the camera is a source. Do not tie DSI output to CSI input. The [Mini III](https://www.jb-display.com/product_des/19.html) quad SPI scenario has no separate I²C pair to remove. The camera's two-lane SPI mode does not establish a compatible bus role or framing. Keep camera clocks and independent voltage domains distinct.
+* **Power check.** At 9 µm copper and 100 mm length, a 150 µm supply has about 1.27 Ω resistance. At a hypothetical 100 mA that consumes 127 mV before return and connectors. Widen the display feed to 250 µm and each camera feed to 225 µm for a second 3L trial. The colour display side becomes 1.900 mm, camera 1.875 mm. At 100 mA the camera feed still loses ~85 mV. Use measured peak currents and allowable rail minima before choosing copper. Do not credit the elimination of OV426 until native capture works.
+
+**Supplier request.** Quote a 100 mm sample with maximum finished thickness, edge and width tolerances, achievable differential impedance with continuous ground, plated copper after processing, minimum static bend radius, stiffness and test coupons. Provide an as-built cross-section. Obtain sample and production prices separately. Compare resistance, both video links under simultaneous traffic, rail minima, interference and image dropouts against a short harness. Reject a stack that fits only at nominal dimensions. A passing strip does not establish that the digital camera fits the existing analogue recess.
+
+[Layer calculator](engineering/prototype-1/cad/digital_flex.py) · [42 width cases](engineering/prototype-1/cad/digital-flex.csv) · [Ramp and height limits](engineering/prototype-1/cad/flex-height.csv) · [Supply loss cases](engineering/prototype-1/cad/feed-screen.csv)
+
+## How ARIS connects
+
+![SG2002, display, camera and ESP32-C3 wireless paths](engineering/prototype-1/cad/connection-map.png)
+
+Keep the arm dedicated to display, sensing and power. The rear SG2002 runs Glass OS. Reserve a separate host connection to the ear-side ESP32-C3. [Espressif's Linux hardware matrix](https://github.com/espressif/esp-hosted-linux/blob/master/docs/reference/supported-hardware.md) lists SPI transport, 2.4 GHz Wi-Fi and Bluetooth LE for C3. Verify Linux driver support on SG2002, chip-selects, interrupts, antenna clearance and simultaneous display, Wi-Fi and scene-camera operation. If a separate SPI controller is unavailable, evaluate a verified DSI display path before multiplexing the radio.
+
+| Situation | Proposed behaviour |
+|---|---|
+| No network or phone | Local UI, saved directions and cached content. Live traffic, cloud AI and live messaging require a connection. A position fix still needs a validated source |
+| Home, office or hotspot | Wi-Fi for sync, software updates and optional online assistance. A phone hotspot is one option |
+| Nearby accessories | BLE for pairing, a remote or dock status. No Bluetooth Classic or stereo audio commitment |
+| Privacy | Keep gaze frames local by default. Request explicit permission for any image upload. Show connectivity and capture status separately |
+
+No onboard cellular service, 5 GHz radio or independent GNSS fix is established by this design. BLE does not deliver charging power. [Network diagram and power calculator](engineering/prototype-1/cad/connection_map.py).
 
 ## Host connector audit and camera choice
 
