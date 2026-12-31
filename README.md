@@ -10,6 +10,8 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 
 ## Contents
 
+**[Rear band antennas](#rear-band-antennas)** · Scaled layout, flex vs ceramic vs housing traces, mass and radio tests
+
 **[Standalone outdoors](#standalone-outdoors)** · Indian networks, eSIM, satellite navigation, board fit and 16-hour battery budget
 
 **Digital gaze and connectivity** · [Layer and bus decision](#digital-gaze-in-the-c2-arm) · [Network map](#how-aris-connects) · [42 routing cases](engineering/prototype-1/cad/digital-flex.csv)
@@ -31,6 +33,42 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Rear band antennas
+
+**Build a removable flex test first.** Keep the exterior fixed. Try LTE on the long spring and satellite reception on the end section. Keep Wi-Fi and Bluetooth close to their existing ear radio. These are proposed test locations. The 65 g standalone assembly remains unproven.
+
+![Unrolled C2 showing both batteries, spring sections, LTE and GPS test windows, and mass remaining](engineering/prototype-1/cad/band_rf.png)
+
+[CAD dimensions](engineering/prototype-1/cad/build.py) · [Mass cases](engineering/prototype-1/cad/balance.csv) · [Recreate the figure](engineering/prototype-1/cad/band_rf.py)
+
+### Three ways to make an antenna
+
+| Approach | What radiates | Evidence and C2 decision |
+|---|---|---|
+| Flexible printed circuit | A patterned metal film bends around a surface. | [Antenova Lutosa SRFL061](https://www.antenova.com/storage/media/documents/Lutosa-SRFL061-PS-1.01_69988e7204ba87.14268665.pdf) measures 95 × 15 × 0.15 mm and lists under 0.5 g. Use as a reference on a separate fixture. At 90 mm radius it spans 89.7 mm of the R85 drawing, crossing a recessed joint and both metal-backed cell regions. Do not trim it to fit. |
+| Ceramic chip | The chip and conductive board beneath or beside it work together. | [Taoglas WLA.01](https://www.taoglas.com/datasheets/WLA.01.pdf) is just 3.2 × 1.6 × 0.5 mm for 2.4 GHz, but recommends a 31 × 25 mm ground plane and 2.4 mm clearance. Neither the 19 × 9 ear board nor 21 × 14 rear board matches. Reject this reference layout for C2. |
+| Antenna on housing | Laser direct structuring (LDS) activates selected paths on compatible molded plastic for metal plating. | [Molex 3D antennas](https://supplychain.molex.com/content/molex/molex-dot-com/language-masters/en/products/antennas/internal-antennas.html) illustrate the process. Investigate a stationary plastic end piece after flex tests. Changing resin, adding contacts and plating a flexing spring could erase mass savings or cause cracks. |
+
+### Where to test
+
+Distances run along the band from the first battery bay. Grey means spring material, not empty space. Confirm its conductivity, coating and strain before bonding anything. If conductive, test an isolated carrier or stop this placement. A matching circuit can reduce reflected power while the head or metal still absorbs energy.
+
+* **LTE, 160–207 mm.** Reserve 47 × 12 mm inside the 53 × 18 mm spring outline for a custom sample. Free-space quarter wavelength is roughly 83 mm at 900 MHz and 42 mm at 1,800 MHz. Folding the trace may help length but cannot guarantee efficiency across bands. Test the pilot carrier's lowest band first.
+* **GNSS, 214–236 mm.** Reserve 22 × 10 mm on the 30 × 14 mm end section. [Antenova Sinica](https://www.antenova.com/storage/media/documents/Sinica-SR4G008-PS-3.01_69988e93ea8de4.75070115.pdf) is a 7 × 5.8 × 0.4 mm on-ground SMD antenna under 0.2 g. Its body fits the outline. A rigid support, suitable ground and outward sky view still need proof. The 7 mm gap between test windows provides no guaranteed isolation.
+* **Wi-Fi and Bluetooth.** Trial one shared 2.4 GHz path at the ear with a custom printed pattern. Compare against a remote feed only if ear performance fails. Keep separate LTE and GNSS feeds with strain relief, matching pads and accessible measurement points. Verify actual modem port requirements before routing.
+
+### What the scale must show
+
+Start at 64.263 g. Reserve 0.50 g for LTE flex, 0.20 g for GNSS and 0.10 g for a ceramic reference. This conservative comparison totals **65.063 g** before extra electronics. These allowances are neither measured masses nor a minimum. At 1.10 g/cm³ shell density only 0.038 g remains before adding anything.
+
+For a custom alternative set a **0.30 g design target** for all antenna patterns, supports, feeds, matching and attachment combined. That leaves **0.437 g** for the modem, eUICC and other net additions. If those weigh 1 g, remove at least 0.563 g elsewhere. Weigh the complete replacement assembly and subtract displaced parts only once. Do not reduce cell protection or structural margins to balance the spreadsheet.
+
+### Prototype acceptance tests
+
+1. Weigh each candidate and the finished band. Verify original profile, comfort and spring travel. Compare flat, curved and repeatedly flexed samples for continuity and tuning drift.
+2. Use a network analyzer to measure reflected signal and coupling between ports with cells and spreader installed. Repeat on a head phantom and across fit sizes. Measure radiated efficiency, transmit power and receiver sensitivity in a chamber before choosing a material.
+3. Compare satellite signal quality and time to first fix with LTE idle and uploading, then with Wi-Fi active. Log missed fixes, retries and battery energy over the same route. Reject layouts that fail the [outdoor budget](#standalone-outdoors), exceed 65 g or lose route guidance. Require appropriate RF exposure evaluation before powered wear trials.
 
 ## Standalone outdoors
 
