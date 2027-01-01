@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS • Glass OS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#342923;--accent:#e95613;--fog:rgba(255,252,246,.86);background:#75a5b5}
+button,input,textarea{color:inherit;font:inherit}button{cursor:pointer;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;transition:.18s}button:hover{filter:brightness(1.06);transform:translateY(-2px)}button:focus-visible{outline:3px solid #763611;outline-offset:3px}button:disabled{opacity:.55;cursor:default}svg{width:23px;height:23px;flex:none}#world,video,#trail{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}video{background:#132733}
+[hidden]{display:none!important}.glass{border:1px solid #ffffffd9;background:linear-gradient(140deg,#ffffff85,#fff5e83d),#fff8ed6b;backdrop-filter:blur(23px) saturate(155%);box-shadow:inset 0 1px 4px #ffffffd1,0 6px 26px #38210d24,0 1px 2px #77350918}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#hud nav,#hud input,#hud section,#hud textarea{pointer-events:auto}
+#skyline{position:absolute;width:100%;height:100px;top:0;left:0}
+#weather{position:absolute;left:3%;top:30px;border-radius:24px;padding:11px 19px 11px 13px;text-align:left;gap:13px}
+#weather svg{width:40px;height:40px;color:#ff7b1d}#weather strong{font-size:23px;letter-spacing:-1px;line-height:1.1}small,.hint{font-size:12px;opacity:.78;display:block}#time{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;color:white;text-shadow:0 1px 9px #22374c55}#clock{font-size:40px;letter-spacing:-1.8px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}#date{font-size:13px;font-weight:500;letter-spacing:.4px;margin-top:4px}
+#status{position:absolute;right:3%;top:30px;border-radius:30px;padding:11px 16px;font-size:13px;gap:12px;font-weight:600}#status svg{width:19px;height:19px}
+#route{position:absolute;top:17%;left:50%;transform:translateX(-50%);border-radius:40px;padding:7px 21px 7px 7px;white-space:nowrap;text-align:left;gap:12px}
+#route:hover{transform:translateX(-50%) scale(1.03)}.badge{display:grid;place-items:center;height:44px;width:44px;flex:none;border-radius:50%;background:linear-gradient(145deg,#ffb050,#f45d13);color:white;box-shadow:inset 0 2px 3px #ffffff80,0 4px 11px #de5a1633}
+#dock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;border-radius:52px;padding:9px 12px;background-color:#fff8eb88}
+#dock button,.bubble{position:relative;border-radius:50%;width:52px;height:52px;flex:none;color:#844125;background:linear-gradient(145deg,#ffffffed,#fff4e58f);border:1px solid #fff;box-shadow:0 3px 8px #6433121a,inset 0 1px 5px white}
+#dock button.active,#dock button:hover{background:linear-gradient(145deg,#ffa43d,#ef5413);color:white;box-shadow:0 5px 14px #ef641550,inset 0 1px 3px #ffe1c4}
+#dock button:hover:after,#dock button:focus-visible:after{content:attr(aria-label);position:absolute;bottom:65px;background:#3a261ddd;color:white;padding:5px 12px;border-radius:20px;white-space:nowrap;font-size:13px}
+#dock button:nth-child(3){width:62px;height:62px;color:white;background:linear-gradient(140deg,#ffca72,#ff7423 60%,#ff5814);box-shadow:inset 0 2px 5px white,0 5px 25px #ff7d2880}
+#dock button:nth-child(3) svg{width:30px;height:30px}
+#dock i{position:absolute;top:0;right:2px;background:#ff671e;width:12px;height:12px;border:2px solid white;border-radius:100%}
+#fairy{position:absolute;right:13%;top:44%;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 3px 11px #ffcc82);touch-action:none}
+#fairy svg{width:clamp(105px,12vw,178px);height:auto;overflow:visible}
+@keyframes float{50%{translate:-16px -23px;rotate:4deg}}.wing{animation:flutter .7s ease-in-out infinite alternate;transform-origin:75px 74px}@keyframes flutter{to{transform:scaleX(.76)}}
+#quiet,#mode{position:absolute;bottom:5.7%;color:white;font-weight:500;text-shadow:0 1px 5px #30180a88;font-size:13px;gap:8px;padding:9px 15px;background:#23302f60;border:1px solid #ffffff60;backdrop-filter:blur(14px);border-radius:28px}#quiet{right:3%}#mode{left:3%}#mode svg,#quiet svg{width:18px}
+#panel{position:absolute;right:3%;bottom:calc(4% + 100px);max-height:calc(92% - 200px);overflow:auto;width:min(390px,94%);border-radius:32px;padding:23px;background-color:var(--fog);scrollbar-width:thin}
+header,.row,form{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{margin-bottom:17px}h2,h3,p{margin:0}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:16px}p{margin:10px 0}header button,.chip,.primary{padding:9px 14px;border-radius:25px;background:#ffffffc9;border:1px solid #fff;font-weight:600;font-size:13px}header button{padding:7px}.primary{background:#e95311;color:white;border:0}
+.row{padding:11px 0;border-top:1px solid #a5653429;text-align:left;width:100%}.row span:nth-child(2){flex:1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.grid button{flex-direction:column;font-size:13px;font-weight:500}.grid .bubble,.row .bubble{display:grid;place-items:center;color:#e9631b}
+input,textarea{background:white;border:1px solid #f2d9c5;min-width:0;border-radius:20px;padding:12px;flex:1;width:100%}textarea{resize:vertical}.msg{background:#fff;border-radius:18px 18px 18px 4px;margin:7px 0;padding:10px 14px;width:fit-content;max-width:89%;overflow-wrap:anywhere}.mine{background:#ffe1c7;margin-left:auto;border-radius:18px 18px 4px 18px}form{margin:14px 0 6px}
+#toast{position:absolute;top:30%;left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:22px;background:#35261de8;color:white;max-width:90%;text-align:center}
+body.silent #hud>:not(#quiet){display:none!important}body.still *{animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:730px),(max-height:590px){
+#weather{padding:9px;gap:5px;top:14px}#weather strong{font-size:17px}#weather svg{width:26px}#weather small,#status span,#mode span,#quiet span,#skyline{display:none}#status{padding:10px;gap:5px;top:16px}#clock{font-size:27px}#time{top:15px}#date{font-size:11px}
+#dock{gap:4px;padding:5px;bottom:15px}#dock button{width:39px;height:39px}#dock button:nth-child(3){width:45px;height:45px}#dock svg{width:19px}
+#quiet,#mode{padding:8px;bottom:25px}#route{top:19%}#panel{bottom:83px;max-height:calc(100% - 161px);padding:16px}#fairy{right:4%}
+}
+@media(max-width:338px){#mode,#quiet{bottom:87px}}
+</style>
+<canvas id="world"></canvas><video id="live" muted playsinline hidden></video><canvas id="trail"></canvas>
+<div id="hud">
+<svg id="skyline" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M180 54 Q345 85 515 86 M685 86 Q855 85 1020 54" stroke="#ffffff98" fill="none"/></svg>
+<button id="weather" class="glass" data-app="Weather"></button>
+<div id="time"><div id="clock"></div><div id="date"></div></div>
+<button id="status" class="glass" data-app="Settings" aria-label="Settings"></button>
+<button id="route" class="glass" data-app="Navigate"></button>
+<button id="fairy" aria-label="Ask Aris" data-app="Aris">
+<svg viewBox="0 0 150 155">
+<defs><linearGradient id="silk" x2="0" y2="1"><stop stop-color="#fffbd9"/><stop offset="1" stop-color="#ff9e37"/></linearGradient><radialGradient id="hair"><stop stop-color="#b86536"/><stop offset="1" stop-color="#66301e"/></radialGradient>
+<g id="w"><path d="M64 85Q7 91 4 24Q53 36 64 85M60 85Q11 72 14 113Q46 119 60 85" fill="url(#silk)" fill-opacity=".85" stroke="white" stroke-width="2"/><path d="M55 80Q29 70 13 41M54 89L23 106" fill="none" stroke="white"/></g>
+<path id="glint" d="M0 -6L1 -1 5 0 1 1 0 6 -1 1 -5 0 -1 -1Z" fill="#fff6be"/></defs>
+<g class="wing"><use href="#w"/><use href="#w" transform="translate(150) scale(-1 1)"/></g>
+<path d="M37 56Q32 8 77 11Q114 9 112 65Q110 89 127 103Q106 137 76 112Q43 138 22 106Q43 92 37 56" fill="url(#hair)"/>
+<path d="M66 117L62 137M81 118L86 133M65 83L40 98M85 84L110 93" stroke="#ffe2c0" stroke-width="9" stroke-linecap="round"/>
+<path d="M62 78Q75 74 88 78Q84 96 104 113Q75 133 46 113Q66 92 62 78" fill="url(#silk)" stroke="#fff0bf" stroke-width="2"/>
+<ellipse cx="75" cy="55" rx="32" ry="27" fill="#ffe0c6"/>
+<path d="M40 60Q30 15 74 14Q119 14 109 64Q84 51 76 30Q61 52 40 60" fill="url(#hair)"/>
+<path d="M48 43Q52 26 66 24M84 22Q100 29 102 39" stroke="#dc8e58" fill="none" stroke-width="3" stroke-linecap="round"/>
+<g fill="#224e40"><ellipse cx="61" cy="60" rx="5" ry="7"/><ellipse cx="89" cy="60" rx="5" ry="7"/></g>
+<g fill="white"><circle cx="60" cy="58" r="2"/><circle cx="88" cy="58" r="2"/></g>
+<path d="M71 69Q75 73 79 69" stroke="#c76142" stroke-width="1.7" fill="none"/>
+<g fill="#ff9c80" opacity=".6"><ellipse cx="52" cy="67" rx="5" ry="3"/><ellipse cx="98" cy="67" rx="5" ry="3"/></g>
+<use href="#glint" transform="translate(103 30) scale(1.8)"/><use href="#glint" x="21" y="15"/><use href="#glint" x="134" y="119"/><use href="#glint" x="20" y="139"/><use href="#glint" x="96" y="144"/><use href="#glint" x="69" y="94"/>
+</svg></button>
+<nav id="dock" class="glass"></nav><button id="mode" data-app="Scene"></button><button id="quiet"></button>
+<section id="panel" aria-label="App window" class="glass" hidden></section><div id="toast" role="status" hidden></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let W,H;
+function sizeCanvas(id){
+ const c=$(id); W=innerWidth;H=innerHeight;
+ const r=Math.min(1.6,1600/W,1000/H);
+ c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.scale(c.width/1400,c.height/850);return g
+}
+function scene(){
+ const g=sizeCanvas('world');let seed=35;
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ function grad(y,h,...cols){let q=g.createLinearGradient(0,y,0,h);cols.forEach((c,i)=>q.addColorStop(i/(cols.length-1),c));return q}
+ function path(s,c){g.fillStyle=c;g.fill(new Path2D(s))}
+ function dot(x,y,r,c,h=r){g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,h,0,0,7);g.fill()}
+ g.fillStyle=grad(0,460,'#437db2','#a7d3e8','#ffedc7');g.fillRect(0,0,1400,850)
+ let sun=g.createRadialGradient(1030,262,10,1030,262,361);sun.addColorStop(0,'#fffce0');sun.addColorStop(.35,'#ffeba6a0');sun.addColorStop(1,'#ffdc9300');dot(1030,262,362,sun);dot(1030,262,34,'#fffee4')
+ for(let j=0;j<16;j++){let x=rnd()*1400,y=105+rnd()*200;for(let i=0;i<22;i++)dot(x+rnd()*150,y+rnd()*10,rnd()*47,'#ffffff13',rnd()*10)}
+ function ridge(xs,c,jag){let s='M-10 520';for(let i=1;i<xs.length;i++){let [a,b]=xs[i-1],[d,e]=xs[i];for(let x=a;x<d;x+=3)s+='L'+x+' '+(b+(x-a)/(d-a)*(e-b)+rnd()*jag)}path(s+'L1410 520Z',c)}
+ ridge([[0,242],[220,316],[395,194],[514,290],[562,235],[704,340],[856,246],[910,271],[972,228],[1140,340],[1400,148]],grad(200,450,'#8398ac','#f1ddbb'),8)
+ path('M276 284L396 195 489 270 433 244 445 260 391 221 369 254 375 229 340 267 346 250Z M512 289L562 236 619 283 565 257 547 279 551 258Z M819 281L856 247 903 275 854 262Z','#fff4df')
+ ridge([[0,130],[140,240],[245,267],[345,333],[470,295],[670,410],[907,314],[1010,355],[1180,262],[1400,172]],grad(220,440,'#4b738c','#b8c6ba'),7)
+ ridge([[0,200],[160,300],[321,346],[448,405],[620,430],[890,399],[1000,375],[1200,302],[1400,255]],grad(260,455,'#20485b','#739789'),10)
+ g.fillStyle=grad(430,760,'#c6dcd0','#58a6b0','#205e70');g.fillRect(0,430,1400,420)
+ for(let i=0;i<1700;i++){let x=rnd()*1400,y=430+rnd()*300;g.fillStyle=Math.abs(x-1020)<(y-390)*rnd()?'#fff8ceae':'#fffddd33';g.fillRect(x,y,3+rnd()*42,rnd()*2)}
+ function pine(x,y,h,col){
+ g.fillStyle=col;g.fillRect(x-h*.013,y-h,h*.026,h)
+ for(let i=1;i<14;i++){let v=y-h+h*i/15,w=h*(.021+i*.009)*(.75+rnd()*.46);path('M'+x+' '+(v-h*.14)+'l'+(-w)+' '+(h*.185)+'l'+w+' '+(-h*.035)+'l'+w+' '+(h*.035)+'Z',col)}
+ }
+ for(let i=0;i<320;i++){let x=rnd()*1400;pine(x,432,10+Math.abs(700-x)*rnd()*.14,'#315861')}
+ for(let [x,y,r] of [[893,492,1],[945,460,.48],[384,525,.7]]){
+ g.save();g.translate(x,y);g.scale(r,r);path('M-23 0H22L15 6H-16Z','#244458');path('M0 -64L-22 -4H0ZM4 -51V-4H20Z','#fff8e6');g.restore()}
+ path('M0 390Q180 560 715 520Q910 545 1400 415V850H0Z',grad(470,850,'#a2af54','#536a39','#223d32'))
+ for(let i=0;i<16000;i++){let x=rnd()*1400,y=474+ rnd()*376;if(y<547-Math.abs(x-700)*.13)continue;dot(x,y,1+rnd()*3,['#ffe69860','#bfd35b80','#263f3733','#f9ac3680'][i%4],rnd()*2.5)}
+ for(let i=0;i<55;i++){let x=rnd()*1400;if(x<430||x>1060)pine(x,515+rnd()*65,40+Math.pow(Math.abs(720-x)/720,4)*rnd()*410,['#22554c','#30594a','#183e39','#547044'][i%4])}
+ path('M240 850C350 688 768 636 770 586C772 556 672 559 692 528L709 528C706 544 857 549 856 587C855 654 1032 733 1140 850Z',grad(526,850,'#ffdc9a','#ce965f','#946347'))
+ for(let i=0;i<2100;i++){let y=550+rnd()*300,x=786+(rnd()-.5)*(y-540)*1.65;dot(x,y,rnd()*3,'#fff5cc36',rnd()*1.4)}
+ for(let i=0;i<900;i++){let x=rnd()*1400,y=580+rnd()*270;if(Math.abs(x-700)<240+(y-570)*1.1)continue;dot(x,y,1+rnd()*4,['#ffbd44','#ffedd3','#ffd270'][i%3],rnd()*3)}
+ for(let x of [248,272,295])path('M'+x+' '+(160+rnd()*38)+'q6 -3 11 2q5 -6 12 -6q-8 3 -12 10Z','#3f6175')
+}
+const paths={
+Navigate:'M3 11L21 3 13 21 11 13Z',Messages:'M21 11Q21 19 12 19H9L4 22 5 16Q2 14 3 10Q3 3 12 3T21 11 M8 11h.1M12 11h.1M16 11h.1',
+Aris:'M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3ZM19 2V8M16 5H22',
+Apps:'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z',
+Store:'M4 7H20L21 21H3ZM8 9V6a4 4 0 0 1 8 0V9',
+Weather:'M17 12a5 5 0 1 0-10 0a5 5 0 1 0 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1 1M19 19l1 1M4 20l1 -1M19 5l1 -1',
+Settings:'M3 7H9M13 7H21M3 17H14M18 17H21M9 5h4v4H9ZM14 15h4v4h-4Z',
+Scene:'M3 6H8L10 3H14L16 6H21V20H3ZM16 13a4 4 0 1 0-8 0a4 4 0 1 0 8 0',
+Hide:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0M3 3L21 21',
+Close:'M5 5L19 19M19 5L5 19',Notes:'M5 3H19V21H5ZM9 9H15M9 14H14',Focus:'M11 3h2M12 3v3M20 14a8 8 0 1 0-16 0a8 8 0 1 0 16 0M12 10v4l3 2',Counter:'M7 3L5 21M17 3L15 21M2 9H22M2 15H22',Turn:'M6 21V12Q6 7 11 7H20M14 2L20 7 14 12'}
+function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="'+paths[k]+'"/></svg>'}
+const catalog={
+ Notes:{name:'Notes',type:'text',description:'Keep a short thought.',limit:2000,placeholder:'Write something to remember…'},
+ Focus:{name:'Focus',type:'timer',description:'Take a quiet five minutes.',seconds:300},
+ Counter:{name:'Counter',type:'number',description:'Count steps, laps or ideas.',increment:1,min:0,max:9999}
+}
+const key='aris.glass.v1',json=JSON.stringify,bytes=o=>new TextEncoder().encode(typeof o==='string'?o:json(o)).length;
+let db={},session=false;
+try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{session=true}
+let app='',timer,feed,notifyTimer,selection=false;
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function save(){
+ try{localStorage.setItem(key,json(db))}catch{session=true;toast('Storage unavailable • session only')}
+}
+const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const apps=()=>Object.keys(db.installed||{}).filter(k=>Object.hasOwn(catalog,k))
+const dest=['Lake pier','Pine lookout','Garden café'],distance=[120,240,80]
+let chat=[],thread=0,manual=[],routeIndex=0,step=0,nav=true;
+function clock(){
+ let d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour12:false,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ $('date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric'})
+ let left=Math.max(0,Math.ceil(((db.end||0)-Date.now())/1000))
+ if(db.end&&!left){delete db.end;save();toast('Focus complete')}
+ if($('remaining'))$('remaining').textContent=db.end?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'05:00'
+}
+function trail(){
+ let g=sizeCanvas('trail')
+ if(!nav||document.body.classList.contains('silent'))return
+ let coords=manual.length?manual:[[619,778],[681,707],[750,651],[798,603],[790,568],[742,549],[703,532]]
+ let rs=manual.length?[15,12,10,8,6]:[26,21,17,13,10,7,5]
+ coords.forEach(([x,y],i)=>{
+ let r=rs[i];g.save();g.translate(x,y);g.scale(Math.min(1.45,H/W*1.62),.54)
+ g.shadowColor='#ff8b12';g.shadowBlur=18;g.fillStyle='#ff751b';g.strokeStyle='#fff5ce';g.lineWidth=3
+ g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();g.stroke()
+ g.fillStyle='#fff4b3';g.beginPath();g.arc(0,0,r*.51,0,Math.PI*2);g.fill();g.restore()
+ })
+}
+function hud(){
+ $('weather').innerHTML=icon('Weather')+'<span><strong>23°</strong><small>Sunny · Demo</small></span>'
+ $('status').innerHTML='<span>ARIS</span>'+icon('Settings')
+ $('route').hidden=!nav||selection
+ $('route').innerHTML='<span class="badge">'+icon('Turn')+'</span><span><b>'+dest[routeIndex]+'</b><small>'+Math.max(0,distance[routeIndex]-step*40)+' m · Demo route</small></span>'
+ $('dock').innerHTML=['Navigate','Messages','Aris','Apps','Store'].map(k=>'<button aria-label="'+k+'" class="'+(app===k||(!app&&k==='Navigate'&&nav)?'active':'')+'" data-app="'+k+'">'+icon(k)+(k==='Messages'&&!db.read?'<i></i>':'')+'</button>').join('')
+ $('fairy').hidden=!!app||db.fairy===false||selection
+ $('mode').innerHTML=icon('Scene')+'<span>'+(feed?'Camera':'Alpine walk')+'</span>'
+ $('quiet').innerHTML=icon('Hide')+'<span>'+(document.body.classList.contains('silent')?'Show OS':'Quiet')+'</span>'
+ document.body.classList.toggle('still',!!db.still)
+ trail()
+}
+const btn=(s,a,style='chip')=>'<button class="'+style+'" data-action="'+a+'">'+s+'</button>'
+const launch=k=>'<button data-app="'+k+'"><span class="bubble">'+icon(k)+'</span>'+k+'</button>'
+const row=(title,desc,act)=>'<div class="row"><div><b>'+title+'</b><small>'+desc+'</small></div>'+act+'</div>'
+const contacts=['Mira','Kabir'],samples=['Meet you by the lake?','How was the walk?']
+function talk(){
+ let ai=app==='Aris', msgs=ai?chat:(db['m'+thread]||[])
+ return (ai?'<p>Hi, I’m Aris. Ask me about this walk, the time, weather or apps.</p><small>Offline guide · preset answers</small>':'<p>'+contacts.map((t,i)=>btn(t,'thread'+i,thread===i?'primary':'chip')).join(' ')+'</p><small>Local demo · no messages leave this device</small><div class="msg">'+samples[thread]+'</div>')+
+ '<div style="max-height:150px;overflow:auto" id="history">'+msgs.map(m=>'<div class="msg '+(m.me?'mine':'')+'">'+safe(m.text)+'</div>').join('')+'</div>'+
+ '<form><input aria-label="Message" placeholder="'+(ai?'Ask Aris…':'Write to '+contacts[thread]+'…')+'" required maxlength="240"><button class="primary">'+(ai?'Ask':'Send')+'</button></form>'+
+ (ai?'<p>'+btn('Guide me','guide')+' '+btn('Weather','forecast')+'</p>':'<small>Last 20 entries saved locally.</small>')
+}
+function settings(){
+ return '<small>Local prototype · '+(session?'Session only':'Browser storage')+'</small><p></p>'+
+ row('Aris companion','Show the fairy on the home view',btn(db.fairy===false?'Show':'Hide','fairy'))+
+ row('Motion','Fairy flight',btn(db.still?'Resume':'Reduce','motion'))+
+ row('Scene',feed?'Live camera':'Alpine walk',btn('Change','scene'))+
+ row('App storage',apps().length+' installed',btn('Store','shop'))+
+ row('Local data','Remove apps, messages and notes',btn('Reset…','clear'))+
+ '<small>Clock uses laptop time. Weather, routes and contacts are examples. Esc closes a panel. Q toggles Quiet.</small>'
+}
+function storeView(){
+ let {installed,...rest}=db,total=bytes(db),used=total-bytes(rest)
+ return '<p class="hint">Shared controls and icons keep these three apps small. Sizes show added local data.</p>'+
+ Object.entries(catalog).map(([k,p])=>{
+ let next={...db,installed:{...db.installed,[k]:p}}
+ return row(k,p.description+'<br>'+(apps().includes(k)?bytes(p)+' B app record':'+'+(bytes(next)-total)+' B to install'),apps().includes(k)?btn('Open','open'+k):btn('Get','get'+k,'primary'))
+ }).join('')+
+ '<p><b>Storage on this browser</b></p>'+row('Installed app records',used+' B including container','')+row('Data and settings',(total-used)+' B including JSON structure','')+
+ '<small>UTF-8 JSON estimate · excludes browser overhead. Core file includes the catalogue and shared runtime. Open an installed app to remove it.</small><p class="hint">Hardware goal · 128 MB RAM / 8 GB storage. No cloud sync.</p>'
+}
+function installed(k){
+ const p=db.installed[k];let s=''
+ if(p.type==='text')s='<textarea id="note" rows="5" maxlength="'+p.limit+'" placeholder="'+p.placeholder+'">'+safe(db.note||'')+'</textarea><small>Autosaved locally · max '+p.limit+' characters</small>'
+ if(p.type==='number')s='<h2 style="font-size:48px">'+(db.count||0)+'</h2>'+btn('−1','dec')+' '+btn('+1','inc','primary')+' '+btn('Zero','zero')
+ if(p.type==='timer')s='<h2 id="remaining" style="font-size:48px"></h2>'+btn(db.end?'Stop':'Start','timer','primary')
+ return s+'<p>'+btn('Uninstall…','remove')+'</p>'
+}
+function render(){
+ const panel=$('panel');panel.hidden=!app;hud();if(!app){panel.innerHTML='';return}
+ let s=''
+ switch(app){
+ case 'Apps':s='<div class="grid">'+['Navigate','Weather','Messages','Aris','Scene','Settings','Store',...apps()].map(launch).join('')+'</div>';break
+ case 'Weather':s='<span class="badge">'+icon('Weather')+'</span><h2>23°C · Sunny</h2><p>Alpine walk · Sample forecast</p>'+[['Morning','18° · Clear'],['Afternoon','23° · Sunny'],['Evening','16° · Breezy']].map(v=>row(...v,'')).join('')+'<small>Offline example. No live weather service.</small>';break
+ case 'Navigate':s='<p>Choose a simulated destination.</p>'+dest.map((d,i)=>row(d,distance[i]+' m',btn(nav&&i===routeIndex?'Restart':'Start','route'+i))).join('')+(nav?'<p>'+btn('Advance 40 m','walk','primary')+' '+btn('End','end')+'</p>':'')+btn('Plot five dots','plot')+'<p class="hint">Screen positions only. No GPS or obstacle detection. Use a stationary scene.</p>';break
+ case 'Messages':case 'Aris':s=talk();break
+ case 'Scene':s='<p>Use a private scene. No microphone, uploads or recordings.</p>'+btn(feed?'Stop camera':'Use camera','cam','primary')+' '+btn('Alpine walk','alpine')+'<p>'+btn('Plot five dots','plot')+'</p>';break
+ case 'Store':s=storeView();break
+ case 'Settings':s=settings();break
+ default:if(apps().includes(app))s=installed(app)
+ }
+ panel.innerHTML='<header><h2>'+app+'</h2>'+btn(icon('Close'),'close')+'</header>'+s
+ panel.querySelector('header button').setAttribute('aria-label','Close')
+ if($('history'))$('history').scrollTop=9999
+ if($('note'))$('note').oninput=()=>{db.note=$('note').value;save()}
+ clock()
+}
+function openApp(k){selection=false;app=k;if(k==='Messages'){db.read=true;save()} render()}
+function quiet(){openApp('');document.body.classList.toggle('silent');hud()}
+$('quiet').onclick=quiet
+function stop(){if(feed)feed.getTracks().forEach(t=>t.stop());feed=null;$('live').srcObject=null;$('live').hidden=true}
+window.onpagehide=stop
+document.addEventListener('click',async e=>{
+ let b=e.target.closest('button')
+ if(!b){
+ if(selection&&!e.target.closest('#panel')){
+ manual.push([1400*e.clientX/W,850*e.clientY/H]);if(manual.length===5){selection=false;toast('Path placed');hud()}else{trail();toast('Place dot '+(manual.length+1)+' of 5')}
+ }else if(!e.target.closest('#panel')&&app)openApp('')
+ return}
+ if(b.dataset.app){openApp(app===b.dataset.app?'':b.dataset.app);return}
+ let a=b.dataset.action;if(!a)return
+ if(a.startsWith('route')){routeIndex=+a.slice(-1);nav=true;step=0;manual=[];openApp('');return}
+ if(a.startsWith('get')){let k=a.slice(3);db.installed={...db.installed,[k]:catalog[k]};save();toast(k+' installed in Apps');render();return}
+ if(a.startsWith('open'))return openApp(a.slice(4))
+ if(a.startsWith('thread'))thread=+a.slice(-1)
+ switch(a){
+ case 'close':return openApp('')
+ case 'guide':return openApp('Navigate')
+ case 'forecast':return openApp('Weather')
+ case 'shop':return openApp('Store')
+ case 'scene':return openApp('Scene')
+ case 'end':nav=false;return openApp('')
+ case 'walk':step++;if(step*40>=distance[routeIndex]){nav=false;toast('Arrived at '+dest[routeIndex])}return openApp('')
+ case 'plot':openApp('');nav=true;manual=[];selection=true;hud();toast('Click five points, nearest first');return
+ case 'cam':
+ if(feed)stop();else try{feed=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('live').srcObject=feed;await $('live').play();$('live').hidden=false}catch{stop();toast('Camera unavailable. Alpine walk is still available.');return}
+ return openApp('')
+ case 'alpine':stop();return openApp('')
+ case 'fairy':db.fairy=db.fairy===false;break
+ case 'motion':db.still=!db.still;break
+ case 'clear':if(confirm('Erase all Glass demo data on this browser?')){db={};chat=[];stop();save();return openApp('')}break
+ case 'remove':if(confirm('Remove '+app+' and its local data?')){delete db.installed[app];if(!apps().length)delete db.installed;delete db[{Notes:'note',Focus:'end',Counter:'count'}[app]];save();return openApp('Store')}break
+ case 'timer':if(db.end)delete db.end;else db.end=Date.now()+db.installed.Focus.seconds*1000;break
+ case 'inc':case 'dec':case 'zero':{let p=db.installed.Counter;db.count=a==='zero'?0:Math.min(p.max,Math.max(p.min,(db.count||0)+(a==='inc'?1:-1)*p.increment));break}
+ }
+ save();render()
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault();let t=e.target.querySelector('input').value.trim();if(!t)return
+ let m={me:true,text:t}
+ if(app==='Aris'){
+ let reply=/weather|sun|rain/i.test(t)?'The sample forecast is sunny, 23°C.':/time|clock/i.test(t)?$('clock').textContent:/where|walk|route|lake|guide/i.test(t)?(nav?'Heading to '+dest[routeIndex]+'. Follow the demo dots.':'Choose Guide me to start a route.'):/app|install|store/i.test(t)?'Open Store, choose Get, then look in Apps.':'I’m the offline demo. Try “What time is it?” or “Where are we going?”'
+ chat.push(m,{text:reply});chat=chat.slice(-12)
+ }else{let k='m'+thread;db[k]=[...db[k]||[],m].slice(-20);save()}
+ render();$('panel').querySelector('input').focus()
+})
+document.onkeydown=e=>{if(e.key==='Escape'){if(document.body.classList.contains('silent'))quiet();else openApp('')}else if(!/INPUT|TEXTAREA/.test(e.target.tagName)&&e.key.toLowerCase()==='q')quiet()}
+window.onresize=()=>{scene();trail()};scene();hud();clock();setInterval(clock,1000)
+</script></html>

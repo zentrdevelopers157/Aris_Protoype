@@ -2,6 +2,52 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+## Glass OS · orange and white
+
+**[Get the single-file laptop prototype](glass/index.html)** · On GitHub choose Download raw file, save as index.html and open in Chrome. No account, server, paid API or package installation. The screenshots below are from the running software. The panoramic illustration explores the interface beyond the narrow optical window.
+
+![Glass OS with a clock, a simulated route, a weather button, Aris and a five-button floating launcher](glass/home.png)
+
+| Try this | What happens |
+|---|---|
+| Open the route or compass | Choose a sample walk, advance 40 m per click, end it or plot five points. Navigation is manual and screen-fixed. |
+| Tap the weather icon | See an offline sample forecast. The clock uses local laptop time. |
+| Open Messages | Switch between sample contacts and type local messages. The last 20 entries per thread stay in this browser when storage is available. Nothing is sent. |
+| Tap the fairy or centre sparkle | Ask about time, weather, navigation or apps. Aris uses preset replies. The conversation resets on reload. |
+| Open the four squares | Launch a built-in or installed tool. Use Settings for reduced motion, hiding the fairy or resetting local data. |
+| Select Alpine walk | Optionally use a stationary webcam scene with permission. Stop it in Scene. No microphone, recordings or uploads. |
+| Press Q or choose Quiet | Hide overlays. Show OS or Escape brings them back. Quiet leaves an active camera running. |
+
+![Two local sample message threads with the orange-and-white interface](glass/messages.png)
+
+### Small apps by design
+
+![Store showing the incremental local size before installation](glass/store.png)
+
+**Goal.** Give people more usable space for the same work. Compare identical features and content across devices. A 50 MB versus 130 MB example illustrates a concern, not a general platform ratio.
+
+Open Store → Get → Apps. Install Notes, Focus and Counter in that order. Type in Notes, reload on the same device and reopen it. Uninstall to delete its saved note. Focus runs a five-minute timer. Counter persists a bounded count. This is a closed offline catalogue. The three feature implementations ship with Glass. Each install saves a compact configuration, and the common interface, text rendering, icons, timer and storage functions are shared.
+
+| Measured in a fresh Chrome test | Added UTF-8 JSON bytes |
+|---|---:|
+| Notes first, including the installed-app container | 150 |
+| Focus second | 97 |
+| Counter third | 122 |
+| Total increase from an empty object | 369 |
+
+The HTML including all three tools and the scene is about 26 kB. The screenshots and tests are separate. Installation numbers are incremental serialized state, not full app binaries or physical disk usage. Order changes the first-install overhead. The store calculates the difference before each install. Browser storage may be cleared, disabled or isolated by file path. Keep sensitive information out of the demo.
+
+### Device target and release checks
+
+Use **128 MB RAM and 8 GB local storage** as planning assumptions. Storage holds files while RAM holds running work. A tiny file can still consume substantial memory. Two 1600 × 1000 RGBA surfaces alone would take 12.8 MB before extra buffers, blur, video, the browser or OS. The desktop prototype does not prove fit on the embedded processor.
+
+* **Share core capabilities.** Provide one versioned runtime for common controls, messaging, navigation, fonts and permission prompts. Install only each app's unique logic, strings and assets. On the device render a transparent cue layer over reality and omit the illustrated scenery.
+* **Separate download, install and growth.** Report compressed transfer, installed code, shared dependencies charged once, user files, removable cache, peak RAM and upgrade scratch space. Start with a proposed 1 MB unique-code target for simple utilities. Deliver map regions, languages and media separately on demand.
+* **Capacity example.** A hypothetical 2 GB app partition holds 40 packages of 50 MB or 400 of 5 MB before data and updates. This is arithmetic, not a measured compression ratio. Reserve space for the OS, recovery, user data and updates before committing to a partition layout.
+* **Before opening the store.** Test real packages on target hardware, including cold launch and peak memory with camera active. Require authenticated packages, explicit permissions, isolation, rollback and data removal tests. Keep core apps local. Future optional cloud sync still needs local boot, credentials and offline state.
+
+[Reproduce the smoke tests](glass/verify.py) with Python Playwright and Chrome. Tests cover installation size, Unicode notes across reload, uninstall cleanup, timer, counter, local chat, guide replies, route progression, weather, a fake camera, Quiet mode and reset at phone width.
+
 **Start here for ₹0** · [Try the navigation concept](#zero-cost-navigation-demo) · [Watch the nine-second software demo](engineering/prototype-1/cad/p1c/software-demo.mp4)
 
 **[Build P1-C](#electronic-overlay-bench)** · [Offline screen source](engineering/prototype-1/cad/p1c/source.html) · [Pico firmware](engineering/prototype-1/cad/p1c/main.py)
