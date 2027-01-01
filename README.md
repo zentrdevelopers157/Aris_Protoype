@@ -2,6 +2,8 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+**[Build P1-C](#electronic-overlay-bench)** · [Offline screen source](engineering/prototype-1/cad/p1c/source.html) · [Pico firmware](engineering/prototype-1/cad/p1c/main.py)
+
 **[Build P1-B](#p1-b--the-artificial-eye)** · [Print four A4 sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1B.pdf) · [Download the experiment plan](engineering/prototype-1/cad/p1b-plan.csv)
 
 **[Build P1-A on a headform](#build-p1-a-on-a-headform)** · [Print the three A4 workshop sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1A.pdf)
@@ -41,6 +43,67 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Electronic overlay bench
+
+**P1-C asks whether one camera exposure can show a real landmark and a switchable electronic direction cue.** This is a desktop optical experiment. The physical build and photographs are pending. The cue is fixed to the apparatus. Ground tracking, outdoor contrast and wearable fit are separate experiments.
+
+![Side view with the display below a lens and a tilted plate that reflects the cue into a camera](engineering/prototype-1/cad/p1c/bench.png)
+
+### Start with the parts you have
+
+Download [source.html](engineering/prototype-1/cad/p1c/source.html) and open locally in a browser on a spare phone. It works offline. Adjust the ruler pattern until its white line physically measures 22.4 mm. Hide controls, tap the pattern to restore them, and switch between OFF, alignment, trail and arrows. Use a separate camera. With the P1-B lens and clean flat transparent packaging, this can cost ₹0 in new parts. A phone with an LCD may show a faint background. Keep auto-brightness off.
+
+### India sourcing and trade-offs
+
+Listing snapshots, not supplier quotations. Verify stock, delivery, exact controller and connector before ordering.
+
+| Choice | INR | Decision |
+|---|---:|---|
+| [Robu Fermion 0.91 inch white OLED](https://robu.in/product/dfrobot-fermion-monochrome-0-91-128x32-i2c-oled-display-with-chip-pad-breakout/) | 899 | Recommended 128 × 32 SSD1306 bench panel. [DFRobot](https://www.dfrobot.com/product-2019.html) lists 41 × 12 mm versus 33 × 20 mm in retailer copy. Confirm DFR0647 and use sliding clips. Neither fits the 18 × 8 × 7 mm tip. |
+| [Imported 0.39 inch 1024 × 768 OLED viewfinder listing](https://www.desertcart.in/products/900061322-oled-display-viewfinder-0-39-inch-1024x-768-for-fpv) | Quote required | A true microdisplay candidate. Require active dimensions, luminance, compatible driver, input format, optics and landed price. No confirmed local stock or Pico compatibility. |
+| [Pico H with headers](https://robu.in/product/raspberry-pi-pico-with-headers/) | 467 | Drives the Fermion over two signal wires. No phone needed as the source. A computer advances the patterns. |
+| [ERH India 50 mm focal length, 50 mm diameter](https://erhindia.com/1-Pc-Convex-Lens--Focal-Length-5cm--/catalogue/oTHMD18K/g380NNDL) | 310 or reuse | Start here. Adjust spacing for actual focus and check blur at the edges. |
+| [Edmund 30 mm diameter, 100 mm focal length double convex](https://www.edmundoptics.in/p/30mm-dia-x-100mm-fl-uncoated-double-convex-lens/18193/) | 3,709 each at 25–99 only | About half the angular width at twice the nominal gap. Obtain single-unit price. Would require a taller stand. |
+| Clear flat packaging or local acrylic offcut, 60 × 60 mm | 0–100 allowance | Weak reflection and a possible second image from the back surface. [Polymercrafts](https://polymercrafts.com/products/acrylic-clear-sheet-cut-to-size-transparent-cast-acrylic-sheet-diy-craft-projects-2mm) shows ₹75 for a 6 inch square but a ten-unit minimum. Borrow an offcut first. |
+| [Edmund 25 mm 50R/50T visible wedged plate](https://www.edmundoptics.in/p/25mm-diameter-50r-50t-vis-wedged-plate-beamsplitter/3784/) | 22,398 each at 1–5 | Lab comparison only. A controlled split trades scene brightness for cue brightness. A smaller clear aperture can crop the cue. Check coating angle and orientation with the supplier. |
+
+**Pico build total** = ₹899 + ₹467 + ₹310 + ₹0–100 plate + ₹150–270 for jumpers, data cable, tape and supports = **₹1,826–2,046**, or **₹1,516–1,736** reusing the lens. Excludes freight, soldering service, host computer, camera and borrowed tools. This is a demonstrator cost, not a production bill of materials.
+
+### Build and run
+
+![Four labelled wiring connections and five source frames generated from the Pico firmware](engineering/prototype-1/cad/p1c/wiring.png)
+
+1. **Test the electronics first.** Borrow a ruler, square, protractor, clips, phone stand, computer and USB data cable. Have a lab technician fit the OLED header if supplied loose. Disconnect USB. Wire Pico physical pin 36 (3V3 OUT) to VCC, 3 to GND, 1 (GP0) to SDA, 2 (GP1) to SCL. Follow labels on the actual module. [Display specification](https://wiki.dfrobot.com/dfr0647/) and [RP2 pin reference](https://docs.micropython.org/en/v1.23.0/micropython-docs.pdf#page=489).
+2. **Load the cue.** On a dedicated Pico H install [MicroPython using BOOTSEL and Thonny](https://magazine.raspberrypi.com/articles/raspberry-pi-pico-with-micropython-a-quick-start-guide). Select the Pico interpreter. Open [main.py](engineering/prototype-1/cad/p1c/main.py) from the computer and press F5. In the Shell press Enter once per pattern. The first OFF screen is intentional. Final Enter blanks the panel. If address 0x3C is absent, disconnect and verify the wiring, solder and controller. No extra display library is needed.
+3. **Make the stand.** Use a 300 × 160 mm scrap board. Mark its centreline 80 mm from the side. Measure x from the scene end and height z from the board. Place the upward-facing light-emitting surface at x = 120, z = 30 mm. Secure only the edges. Use opaque card side walls to support the lens and block stray light.
+4. **Collimate.** Put the lens horizontally above the pixels, centred at x = 120, z ≈ 80 mm. Start with the flat face toward the source for a plano-convex lens. A pixel spreads light in many directions. A lens about one focal length away makes that bundle nearly parallel so the camera can focus on a distant scene and still see the cue. Remove the P1-B pupil mask and tracing paper for this build.
+5. **Combine.** Centre the clear plate at x = 120, z = 120 mm. Raise its camera-side edge to 45° from horizontal. For a 60 mm plate, opposite edges sit about 21.2 mm above and below centre. Support it at the sides. The scene passes through while part of the upward light turns toward the camera. Use indoor diffuse light, an ordinary display and a camera only. Keep the lens away from sun. No lasers, direct viewing or head mounting.
+6. **Focus and orient.** Put the rear camera lens at x ≈ 166, z = 120 mm looking toward decreasing x. Start with a target at least 1 m away, preferably several metres. Lock focus and exposure on the scene. Move the source vertically in 1 mm steps through 45–55 mm lens gaps. Refine around the sharpest result. Turn the panel in its own plane if sideways. Use the alignment mark to correct reflections with FLIP_X or FLIP_Y, then rerun. A second arrow suggests two reflecting surfaces. An absent cue warrants checking plate tilt and camera centring before increasing brightness.
+7. **Record evidence.** Copy the [blank log](engineering/prototype-1/cad/p1c/bench.csv). Film one continuous take including OFF, alignment, trail, right, left and OFF. Keep the landmark readable and record ghosting. Repeat at centre and ±2 mm camera translation, moving the camera only. Count the dots and record arrow direction before checking the source. A centre pass requires all five distinct dots, both correct directions, a legible landmark and disappearance on OFF. Report lateral failures separately. Preserve original clips without compositing.
+
+### The commercial question
+
+Assuming a 0.91 inch active diagonal and square pixels, a 4:1 source is about 22.42 × 5.61 mm. The ideal full angular span is 2 × atan(active dimension / (2 × focal length)). At 50 mm that gives **25.3° horizontal but only 6.4° vertical** before cropping. Five dots squeezed into this screen cannot demonstrate the original 16.8° downward span. For a separate vertical test rotate the source 90° clockwise and select portrait dots in the browser or set PORTRAIT = True in main.py. Score the trail only. The outer centres are 84 pixel pitches apart, about 16.74° at nominal scale. This checks angular spread around the optical axis, not placement below the horizon. Calibrate against a ruler of known distance and measure the field actually captured. Neither orientation establishes a wearable eyebox.
+
+Before custom optics spend, request one powered microdisplay evaluation kit, optical drawing, driver and sample quote. Compare image contrast against measured backgrounds, power, heat, focus, usable camera positions and alignment tolerance. The current bench has no waveguide or eye safety validation. Keep the existing C2 exterior as a constraint until the optical path is measured.
+
+**Reproduce the software checks.** From [the P1-C folder](engineering/prototype-1/cad/p1c), run desktop Python scripts `demo.py` for framebuffer tests and HTML export, `check.py` for simulated I²C transactions and `diagram.py` with matplotlib for the diagrams. The checks do not exercise real electronics.
+
+### Research and learning timebox
+
+Plan six focused sessions of 60–90 minutes over three weeks at two sessions per week, plus procurement and bench time. One prompt can start each session. Missing evidence or repeat experiments can add sessions.
+
+| Session | Evidence to finish | Founder lesson |
+|---|---|---|
+| 1 | P1-A refits and clearance | Force, balance and uncertainty |
+| 2 | P1-B controls and mask results | Focus and light paths |
+| 3 | P1-C source and wiring check | Pixels, memory and I²C |
+| 4 | P1-C camera footage and field measurement | Collimation, reflection and clipping |
+| 5 | Supplier replies, energy budget and cost range | Integration, trade-offs and unit economics |
+| 6 | Mentor demonstration, evidence gaps and next decision | Product validation and pitching |
+
+This closes a first mentor-review cycle if the evidence is available. Further product engineering depends on the results. Use the founder learning sequence below for the next study phase.
 
 ## P1-B · The artificial eye
 

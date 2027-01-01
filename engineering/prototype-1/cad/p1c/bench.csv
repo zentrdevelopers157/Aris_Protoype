@@ -1,0 +1,5 @@
+run,camera_offset_mm,lens_gap_mm,plate_deg,target_distance_mm,exposure,landmark_readable,off_blank,alignment_corner,trail_count,right_seen,left_seen,ghosting,clip_path,notes
+centre,0,,,,,,,,,,,,,
+left,-2,,,,,,,,,,,,,
+right,2,,,,,,,,,,,,,
+portrait,0,,,,,,,,,,,,,
