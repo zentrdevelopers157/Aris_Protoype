@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {controller,fit} from './hands.mjs';
+const first={x:10,y:20,w:420,h:300,z:1};
+const front={x:120,y:65,w:360,h:240,z:2};
+const boxes=[first,front], bounds={w:1000,h:700};
+const open=x=>({x,y:155,gap:.8}), pinch=x=>({...open(x),gap:.15});
+const update=controller();
+function send(...points){
+ const out=update(points,boxes,bounds);
+ if(out.next)Object.assign(out.box,out.next);
+ return out;
+}
+assert.equal(send(pinch(200)).mode,'aim');
+assert.equal(send(open(200),open(380)).box,front);
+assert.equal(send(pinch(200),open(380)).mode,'move');
+assert.equal(send(pinch(380),pinch(200)).mode,'resize');
+assert.equal(front.w,360);
+send(pinch(160),pinch(420));
+assert.ok(front.w>450);
+const wide=front.w;
+send(pinch(225),pinch(350));
+assert.ok(front.w<wide);
+assert.equal(front.w/front.h,1.5);
+const previous={...front};
+assert.equal(send(pinch(225),open(350)).mode,'move');
+assert.deepEqual(front,previous);
+assert.equal(send(open(225),open(350)).mode,'released');
+assert.deepEqual(front,previous);
+send();
+send(open(80),open(300));
+assert.equal(send(pinch(80),pinch(300)).mode,'move');
+assert.equal(send().mode,'lost');
+assert.equal(send(pinch(80)).mode,'aim');
+send(open(200),open(300));
+assert.equal(send(pinch(200),pinch(300)).mode,'resize');
+assert.equal(send(pinch(200)).mode,'lost');
+assert.deepEqual(fit({x:-500,y:1500,w:1800,h:900},bounds),{x:8,y:200,w:984,h:492});
+console.log('PASS: topmost panel, order swaps, grow, shrink, no jump, drop, separate panels, loss, bounds');

@@ -2,6 +2,56 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+## Workspace · Glass OS 0.0.2
+
+**One pinch moves. Two pinches resize.** The clock shows local time, Motion displays a wire sculpture and Walk shows an illustrative route. Each panel has its own position and size. The camera view is mirrored. This prototype works in screen coordinates, so moving the laptop will move the view relative to the room.
+
+![Three independent floating windows on the ARIS practice surface with the camera off](pinch/v2/workspace.png)
+
+### Try it on your laptop
+
+1. Stop the 0.0.1 camera first. In your local checkout double-click [Start Workspace.cmd](pinch/Start%20Workspace.cmd) or run `node pinch/server.cjs --workspace` from the repository root. Open [Workspace on port 8742](http://127.0.0.1:8742/). The [original lesson](#pinch-lab--glass-os-001) stays on 8741. Both share the local MediaPipe cache and first-run requirements below.
+2. Select **Start camera**. Keep both palms facing the webcam, with a little space between them. Start with fingers open. Aim one ring inside the middle panel, near its left edge. Pinch and hold. The orange border means you have control.
+3. Bring the other open hand into view. Place its ring near the right edge **inside the same window**, then pinch. Look for the line between the two rings. Move the hands apart to grow the window or together to shrink it. Move both in the same direction to translate it.
+4. Open one hand to go back to moving. Open both to drop. If a tracked hand disappears during a resize, the operation cancels. Show both hands open before retrying. If the second pinch misses, reopen just that hand and try again. Keep hands separated and avoid crossing fingers.
+5. Mouse or touch alternatives: drag the body or pull the bottom-right corner horizontally. Keyboard: Tab to a panel, then use arrows and +/−. Reset layout restores all three panels. Escape or hiding the tab stops the camera. Local processing only, no microphone, recording or cloud account.
+
+### Write it yourself
+
+Start with [hands.mjs](pinch/v2/hands.mjs) for the maths, [app.mjs](pinch/v2/app.mjs) for browser input, and [index.html](pinch/v2/index.html) and [style.css](pinch/v2/style.css) for the panels. To experiment safely, make a working copy or use a separate Git branch. Refresh the browser after edits.
+
+**1 · Give each window a box.** A rectangle needs x and y for the top-left corner, width w, height h and a stacking number z. The panel with the largest z under the ring wins. Starting a grab brings it to the front. Try moving the clock halfway over Motion and selecting the exposed part of Motion.
+
+**2 · Find two hands.** The detector now uses `numHands:2`. For each hand, reuse [measure](pinch/gesture.mjs) from the first lesson. It divides the thumb–index gap by palm width. Open at 0.55 or above to arm the gesture, pinch at 0.40 or below to grab. A new pinch must start on a panel. The space between thresholds helps prevent flicker.
+
+**3 · Keep track of ownership.** Detection order can change. The match function compares the two possible pairings and picks the one with less total cursor travel. This is a proximity estimate, so fast motion or crossing hands can confuse it. The first grab owns the panel. A second pinch on another panel cannot resize it.
+
+**4 · Measure the stretch.** Imagine stretching a photo between two fingertips. When the second hand grabs, remember the starting rectangle and distance. Each frame compares the new span with that original span.
+
+```js
+const span = Math.hypot(right.x - left.x, right.y - left.y);
+const scale = span / startSpan;
+const width = startWidth * scale;
+const height = startHeight * scale;
+```
+
+Going from 200 to 300 pixels gives 1.5×. A 320 × 230 window becomes 480 × 345 before bounds. Multiplying the previous frame's size each time would make it grow uncontrollably. The code requires at least 36 pixels of separation on entry and limits the resulting rectangle to the workspace.
+
+**5 · Keep the grip under the fingers.** The midpoint is the average of the two cursor positions. Subtract the scaled offset from that midpoint to get the new top-left corner. For example, if the midpoint started 80 pixels from the left edge and the scale is 1.5, keep that edge 120 pixels left of the new midpoint.
+
+```js
+const x = centre.x - (anchor.x - start.x) * scale;
+const y = centre.y - (anchor.y - start.y) * scale;
+```
+
+**6 · Switch modes without jumping.** When one hand opens, use the current panel as the new starting box and the remaining hand as the anchor. With both hands open there is no owner, so the last position stays. If a hand vanishes unexpectedly the controller cancels the grip.
+
+**First exercise.** In fit, change the minimum width from 180 to 220 pixels. Refresh and shrink the panel. Observe what changes and restore 180. Run `node pinch/v2/test.mjs` for [repeatable tests](pinch/v2/test.mjs). Experiment next with smoothing in match's caller: lower 0.65 to 0.40 and compare lag versus shake.
+
+### Evidence
+
+The founder reported a successful live one-hand grab in 0.0.1. For 0.0.2, Chrome detected two hands from a sample image supplied through a simulated webcam. Separately, scripted landmarks enlarged Motion from approximately 376 to 559 pixels. Controller tests covered overlap, reversed detector order, growth, shrinkage, one-hand handoff, release, bounds and tracking loss. A live two-hand test is pending. Try five cycles and count successful grabs, accidental drops and visible jumps. No personal webcam image is included.
+
 ## Pinch Lab · Glass OS 0.0.1
 
 **One window. One hand.** A laptop webcam estimates thumb and index positions. Touch the fingertips to grab the panel and separate them to leave it where it is. This first version tracks screen coordinates. It cannot pin a window to a real wall or measure depth.

@@ -1,0 +1,40 @@
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 95%,#75473855,transparent 52%),radial-gradient(ellipse at 28% 24%,#285056,#111f28 52%,#10171c);color:white;font:15px/1.4 "Segoe UI",system-ui,sans-serif;height:100dvh;overflow:hidden}
+video,#grid,#pointer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}video{transform:scaleX(-1);object-fit:cover}
+#grid{background:radial-gradient(#cee3e944 1px,transparent 1.2px) center/34px 34px;mask-image:radial-gradient(ellipse,#000,transparent 84%)}
+header,.brand,.actions,button,.bar,.caption,.steps,.bar b{display:flex;align-items:center;gap:14px}header,.bar,.caption{justify-content:space-between}
+header{position:fixed;inset:0 0 auto;padding:24px 4vw;z-index:3;background:linear-gradient(#0b151c66,transparent)}
+.brand strong{font-weight:500;letter-spacing:7px;font-size:25px}.brand span{padding-left:16px;border-left:1px solid #fff6;font-weight:600;line-height:1.25}
+small,.foot{font-size:12px;font-weight:400;opacity:.79}
+button{font:inherit;border:1px solid #fff6;border-radius:100px;color:#fff;padding:11px 18px;cursor:pointer;background:#15232988;gap:8px}
+button:hover{filter:brightness(1.15)}button svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#camera{color:#462310;background:linear-gradient(120deg,#ffc473,#ff9457);font-weight:600;border-color:#fff6}
+main{position:absolute;inset:96px 0 140px}
+article{position:absolute;left:0;top:0;width:min(385px,90vw);height:min(289px,100%);border-radius:34px;background:linear-gradient(130deg,#ffffffef,#fff5e7cc 65%,#ffbc9077);box-shadow:0 25px 75px #0003,inset 0 1px 8px white;border:1.5px solid white;backdrop-filter:blur(18px);color:#42332a;touch-action:none;cursor:grab;user-select:none;display:flex;flex-direction:column;padding:19px 24px}
+article[data-state=ready]{outline:3px solid white;outline-offset:5px}
+article[data-state=held]{box-shadow:0 0 38px #ff8e4588,inset 0 1px 8px white;outline:3px solid #ff8131;outline-offset:5px;cursor:grabbing}
+.bar i{width:10px;height:10px;background:#fa7833;border-radius:100%;box-shadow:0 0 12px #ff943baa}.bar b{gap:8px}.bar span{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+#orb{min-height:0;flex:1;width:100%;object-fit:contain}.caption small{font-variant-numeric:tabular-nums}.caption strong{font-weight:600}
+footer{position:fixed;bottom:0;width:100%;padding:20px 8px;text-align:center;background:linear-gradient(transparent,#0812149c);pointer-events:none;text-shadow:0 1px 4px #0008}
+#prompt{font-size:17px;font-weight:500}.steps{justify-content:center;margin:12px auto;font-size:13px;color:#ffebd2}.steps b{opacity:.5}.steps .active{color:#ffb365;font-weight:bold}
+@media(max-width:540px){.brand span{display:none}.brand strong{font-size:19px;letter-spacing:3px}button{padding:10px;font-size:13px}.actions{gap:6px}.steps{gap:7px}#prompt{font-size:14px}.caption{font-size:13px}}
+@media(max-height:460px){header{padding:6px 3vw}main{inset:60px 0 72px}footer{padding:6px}.steps{display:none}article{padding:10px 18px}}
+main{isolation:isolate}
+article{container-type:inline-size;padding:0;overflow:hidden;border-radius:26px}
+article .bar{padding:5cqw 6cqw 0;font-size:5cqw}
+.bar span{font-size:3.6cqw}
+.bar i{height:3cqw;width:3cqw}
+article[data-state=resize]{box-shadow:0 0 50px #ff8e45aa;outline:3px solid #ff8131;outline-offset:4px}
+.content{display:grid;justify-items:center;align-content:center;flex:1;padding-bottom:7cqw;font-size:5cqw}
+.content svg{width:75cqw}
+#time{font-size:24cqw;letter-spacing:-1.5cqw;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums}
+#trail{background:linear-gradient(135deg,#ffffffec,#c8f7e6c9)}
+#clock{background:linear-gradient(130deg,#ffffffef,#ffddbbde)}
+#orb{padding:1cqw 5cqw 9cqw}
+.handle{position:absolute;right:0;bottom:0;width:44px;height:44px;cursor:nwse-resize}
+.handle:after{content:"";position:absolute;right:12px;bottom:12px;width:12px;height:12px;border:solid #73543b99;border-width:0 3px 3px 0;border-radius:0 0 12px 0}
+output{position:absolute;left:6cqw;bottom:4cqw;font-size:3.8cqw;font-variant-numeric:tabular-nums}
+#pointer{z-index:2}
+footer{line-height:1.25}
+#prompt{display:inline-block;background:#0e1c25a1;border-radius:18px;padding:5px 13px}
+@media(max-width:540px){.steps{font-size:11px}.brand strong{font-size:16px}button{font-size:12px;padding:9px}.steps{gap:4px}}
+@media(max-height:460px){article{padding:0}}
