@@ -2,6 +2,8 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+**[Build P1-A on a headform](#build-p1-a-on-a-headform)** · [Print the three A4 workshop sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1A.pdf)
+
 **[Eight-week research plan](#eight-week-research-plan)** · [Mentor brief, budget and demonstration](engineering/prototype-1/cad/poc-brief.md) · [Ear loop experiment](#ear-loop-experiment)
 
 Imagine repairing a bicycle. You ask which fastener comes next. A short cue appears beside the part, then disappears as you return to work. ARIS aims to bring digital assistance into the scene while you keep your eyes and hands on the task.
@@ -37,6 +39,54 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Build P1-A on a headform
+
+**First question:** When the same model is removed and replaced, how far does the tip move? Use a fixed mannequin head with an ear. This is an inert shape and balance study. No wearable, live cells, sharp tip, light source or human eye testing. Foam cannot validate production clamping force, comfort or optics.
+
+[![Six CAD views of the P1-A assembly sequence](engineering/prototype-1/cad/p1a.png)](engineering/prototype-1/cad/output/pdf/ARIS-P1A.pdf)
+
+### Buy or borrow
+
+| Item | Quantity | INR |
+|---|---|---:|
+| [JustKraft black 2 mm EVA](https://justkraft.com/product/eva-foam-sheets--black--a4-83x117-inch--2mm--pack-of-10---craft-8198bk) | 10 A4 sheets, one pack | 100 |
+| [Kores modelling clay](https://www.bigbasket.com/pd/40272745/kores-kool-clay-6-shades-with-3-moulds-in-a-cup-100-g/) | 100 g | 50 |
+| Paper tape and foam-compatible glue | One small roll and tube | 60–110 |
+| Thin cereal-box card, grid paper and sealed packet film | Reuse scraps | 0–20 |
+| **Materials** | **Before printing and shipping** | **210–280** |
+| Three A4 prints | Local allowance | 15–30 |
+| **Workshop total** | **With borrowed tools** | **225–310** |
+
+First two lines are retailer snapshots. Other prices are estimates. This itemised P1-A list updates the earlier combined kit allowance. Borrow a 300 mm ruler, fine pen, scissors, cutting mat, clips, headform, 0.1 g scale, calipers and a fixed camera stand. A phone on books works. Without a scale record shape only.
+
+### Assembly sequence
+
+Print [the workshop PDF](engineering/prototype-1/cad/output/pdf/ARIS-P1A.pdf) A4 landscape at actual size. Disable fit-to-page. Verify the 50 mm line and the 20 mm bay height with a ruler. Trace page 2 onto scrap card before cutting. Keep page 3 whole.
+
+1. **Spine.** Cut one stepped strip, 240 mm along its centre. Mark distances 0, 44, 56, 100, 115, 157, 210 and 240 mm from the ear end. Segment heights in order are 20, 18, 20, 18, 20, 18 and 14 mm. Curve gradually around a 170 mm diameter form or trace the page 3 centreline on a card jig. Tape tabs to hold the curve while assembling.
+2. **Bays.** Cut eight 44 × 20 and four 42 × 20 mm foam pieces. With the spine curved, add two layers per face at 0–44, 56–100 and 115–157 mm. Trim the inner layers at the marks. Leave gaps free to flex. Thickness is about 8 mm plus card and tape versus 10 mm CAD. If matching the envelope, shim with scrap card measured to suit.
+3. **Ear loop.** Trace the CAD silhouette three times, remove the inner openings and align the layers before bonding. Foam is 6 mm versus 5.2 mm CAD. Put the notch forward. Stack seven 9 × 24 mm pieces for the 14 mm deep sensor block. Join the rear shoulder to station 0 with tape tabs. Compare with the [full-size side view](engineering/prototype-1/cad/fit-sheet.pdf).
+4. **Arm and tip.** Stack two 2 mm strips, tapering from 6 to 5 mm wide. The straight centreline is √(82² + 18² + 6²) = 84.17 mm. Start at the centre of the sensor block's front face. Use the top guide for 82 mm forward and 18 mm inward. Set the end 6 mm lower using a temporary spacer. Stack four 18 × 7 mm pieces to make the 8 mm wide tip. Centre its rear face on the arm end. Round the edges and mark the centre of its forward face. Measure sag after removing the spacer.
+5. **Ballast.** First photograph the unweighted shape. Seal two dummy packs at 8 g each including wrap. Aim for 38 × 15 × 5 mm. Centre at stations 22 and 78 mm. If necessary tape them outside for a separate balance run and record the thickness change. Weigh each zone including foam, packets and tape, then add only the deficit. Keep all ballast secured. If the arm buckles, stop and record the failure.
+6. **Refit.** Set the headform and camera on fixed marks. Place a scale at the marker depth perpendicular to the camera. Record the starting mark, remove the model and replace it three times without nudging the arm. Measure inward and downward displacement from zero and minimum clearance. Use a second view for forward movement. Enter signed values and uncertainty in [fit trial notes](engineering/prototype-1/fit-trials.csv). Stop on contact. A coarse grid cannot prove sub-millimetre repeatability.
+
+### Baseline balance targets
+
+Use the [original C2 mass model](engineering/prototype-1/cad/parts.csv) at 1.05 g/cm³ for a repeatable first run. Each row includes the structure itself. The two 8 g packs are already counted.
+
+| Zone | Target g |
+|---|---:|
+| Both battery bays with packets | 20.17 |
+| Rear case and electronics | 10.70 |
+| Springs and liner distributed along spine | 7.90 |
+| Ear rim, sensor housing, electronics and audio | 13.48 |
+| Arm and relay | 2.29 |
+| Tip assembly | 6.72 |
+| Assembly allowance near station zero | 3.00 |
+| **Total** | **64.26** |
+
+Keep the lighter shell experiment separate. Save top and side photos, zone masses, all three refits and failure notes. Replay measured offsets in [P1-B](#two-experiments-one-question) before judging whether the shift is acceptable. [Regenerate the sheets from mesh.json](engineering/prototype-1/cad/p1a.py).
 
 ## Eight-week research plan
 
