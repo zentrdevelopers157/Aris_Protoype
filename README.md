@@ -2,6 +2,8 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+**Start here for ₹0** · [Try the navigation concept](#zero-cost-navigation-demo) · [Watch the nine-second software demo](engineering/prototype-1/cad/p1c/software-demo.mp4)
+
 **[Build P1-C](#electronic-overlay-bench)** · [Offline screen source](engineering/prototype-1/cad/p1c/source.html) · [Pico firmware](engineering/prototype-1/cad/p1c/main.py)
 
 **[Build P1-B](#p1-b--the-artificial-eye)** · [Print four A4 sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1B.pdf) · [Download the experiment plan](engineering/prototype-1/cad/p1b-plan.csv)
@@ -43,6 +45,30 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Zero-cost navigation demo
+
+**Can someone tell where the path bends without losing sight of the landmark?** Try the interaction before buying optics. The image and recording below are software illustrations. No physical optical capture has been recorded.
+
+[![Five simulated dots leading toward a garden sign](engineering/prototype-1/cad/p1c/zero.png)](engineering/prototype-1/cad/p1c/software-demo.mp4)
+
+1. Download [zero.html](engineering/prototype-1/cad/p1c/zero.html) using GitHub's **Download raw file** button. Open the saved file in Chrome. The illustrated path works offline without a camera or sign-in.
+2. Hide and show the dots. To change the route choose **Place five dots**, then click from nearest to farthest. **Reset path** restores the example.
+3. Optionally choose **Use camera** on a computer with a webcam. Frame a private scene and keep the camera still. Manually place five points. If permission is unavailable, use the illustration. The page does not upload video or request microphone access.
+4. Choose **Record 9 s demo** and leave the tab visible. Expect about two seconds off, five on and two off. Playback timing can vary on slow devices. Check your download or use **Save PNG**. Stop the camera. [View a sample recording](engineering/prototype-1/cad/p1c/software-demo.mp4).
+5. Ask a volunteer which way the route bends and what the sign says. Record their words before explaining the idea. Repeat with a different path. This is an informal comprehension check. The screen points do not track the ground.
+
+### First optical capture when equipment can be borrowed
+
+![Six steps for the optical bench, including an illustrated expected result](engineering/prototype-1/cad/p1c/phone-guide.png)
+
+Borrow two phones or a phone and webcam, a 50 mm focal-length convex lens, a flat 60 × 60 mm transparent acrylic offcut and scrap card supports. The [33-second silent source video](engineering/prototype-1/cad/p1c/phone-source.mp4) contains only white test marks on black. It is not an overlay recording.
+
+1. Play the downloaded portrait video full screen on the spare phone. Select repeat in the player if available. The first five seconds show a bar. Measure its width and record the value. For adjustable 22.4 mm calibration use [source.html](engineering/prototype-1/cad/p1c/source.html) instead.
+2. Set the phone flat, screen up. Centre the lens 50 mm above the lit pixels. Centre the plate 40 mm above the lens at 45°, raising its camera-side edge. Support the optics independently of the phone.
+3. Place the camera 46 mm horizontally from the plate centre at the same height, looking through the plate toward a landmark at least 1 m away. Only use diffuse indoor light. Keep the lens away from sunlight. Use a camera, never a person's eye.
+4. Use the 5–13 s cross for alignment. Lock exposure and focus on the scene. Adjust the screen gap from 45 to 55 mm and shade the display sides. A second faint cross may come from the other acrylic surface. Avoid increasing brightness until the angle is correct.
+5. Film continuously through OFF (13–18 s), dots (18–28 s) and OFF (28–33 s). Save the original file privately. Check that the sign stays readable and five dots appear only during ON. Log failures and actual distances in a copy of [bench.csv](engineering/prototype-1/cad/p1c/bench.csv). No compositing. [Source generator](engineering/prototype-1/cad/p1c/phone.py).
 
 ## Electronic overlay bench
 

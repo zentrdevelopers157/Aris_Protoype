@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS • Navigation study</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1a22;color:#f4f9fa;font:16px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1160px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:18px;letter-spacing:3px}small{color:#95dfcb;font-size:12px}canvas{width:100%;border-radius:16px;display:block;background:#173240;cursor:crosshair;touch-action:manipulation}button,a{font:inherit;font-weight:600;padding:9px 15px;border-radius:12px;border:1px solid #44717a;background:#163440;color:white;cursor:pointer;text-decoration:none}
+button:focus-visible,button:hover{border-color:#94f0cd}button:first-child{background:#a2f5da;color:#11282e}nav{justify-content:flex-start;margin-top:16px}p{color:#b3cbd3;margin:14px 0}#msg{color:#f6d6a5}video{display:none}button:disabled{opacity:.5}
+</style>
+<header><b>A R I S</b><small>01   /   SOFTWARE CONCEPT</small></header>
+<canvas width="1280" height="720" id="view" aria-label="Illustrated park path or optional live camera with five simulated navigation dots"></canvas>
+<video muted playsinline id="cam"></video>
+<nav><button id="toggle">Hide dots</button><button id="layout">Place five dots</button><button id="reset">Reset path</button><button id="camera">Use camera</button><button id="take">Record 9 s demo</button><button id="still">Save PNG</button></nav>
+<p id="msg" role="status">Practice scene • no camera required.</p>
+<p>Choose Place five dots, then click from nearest to farthest. Recording shows 2 seconds off, 5 on, 2 off. The dots stay fixed on screen. Keep the camera still. Use a private scene without people.</p>
+<p>Offline • No microphone or uploads. Camera access is optional. Stop it before closing. Downloads are labelled software simulations.</p>
+<script>
+const $=id=>document.getElementById(id),c=$('view'),g=c.getContext('2d'),v=$('cam'),message=s=>$('msg').textContent=s;
+const defaults=[[535,650],[550,552],[585,479],[641,430],[707,393]];
+let points=defaults.slice(),visible=true,placing=false,stream=null,recording=false,start=0,rec=null;
+const scene=document.createElement('canvas');scene.width=1280;scene.height=720;
+const b=scene.getContext('2d');
+function poly(color,coords){b.fillStyle=color;b.beginPath();coords.forEach(([x,y])=>b.lineTo(x,y));b.closePath();b.fill()}
+let sky=b.createLinearGradient(0,0,0,380);sky.addColorStop(0,'#629dab');sky.addColorStop(1,'#ffe2af');b.fillStyle=sky;b.fillRect(0,0,1280,720);
+function circle(x,y,r,color){b.fillStyle=color;b.beginPath();b.arc(x,y,r,0,Math.PI*2);b.fill()}
+circle(813,198,65,'#fff1b9');
+poly('#759997',[[0,360],[0,220],[203,154],[497,291],[622,200],[831,313],[1077,150],[1280,250],[1280,380]]);
+poly('#47766b',[[0,332],[366,270],[757,343],[1048,248],[1280,280],[1280,395],[0,395]]);
+b.fillStyle='#729660';b.fillRect(0,354,1280,366);
+poly('#487664',[[0,380],[490,400],[0,620]]);
+poly('#355c52',[[1280,364],[904,389],[690,720],[1280,720]]);
+for(let i=0;i<26;i++){let right=i%2,scale=.23+(i/26)**2,x=right?830+scale*370:644-scale*540,y=324+scale*210;
+b.fillStyle='#463d32';b.fillRect(x-14*scale,y-280*scale,28*scale,280*scale);
+circle(x,y-290*scale,134*scale,i%3?'#174b42':'#346354');circle(x+40*scale,y-345*scale,93*scale,i%3?'#366953':'#629058')}
+let road=b.createLinearGradient(0,350,0,720);road.addColorStop(0,'#e6c590');road.addColorStop(1,'#766054');
+b.fillStyle=road;b.beginPath();b.moveTo(741,354);b.bezierCurveTo(665,405,365,416,135,720);b.lineTo(975,720);b.bezierCurveTo(756,460,727,443,795,354);b.fill();
+poly('#574a3d',[[906,293],[919,293],[919,455],[906,455]]);
+poly('#184552',[[840,300],[984,300],[1009,326],[984,352],[840,352]]);
+b.fillStyle='white';b.font='bold 21px system-ui';b.fillText('GARDEN',863,334);
+function show(on){visible=on;$('toggle').textContent=on?'Hide dots':'Show dots'}
+function draw(){
+ g.drawImage(scene,0,0);
+ if(stream&&v.videoWidth){let w=v.videoWidth,h=v.videoHeight,r=Math.max(1280/w,720/h);g.drawImage(v,(1280-w*r)/2,(720-h*r)/2,w*r,h*r)}
+ if(recording){let t=performance.now()-start;show(t>=2000&&t<7000);if(t>=9000){recording=false;rec.stop()}}
+ if(visible)points.forEach(([x,y],i)=>{g.save();g.shadowBlur=17;g.shadowColor='#5bffec';g.fillStyle='#a8ffec';g.strokeStyle='#145b5a';g.lineWidth=2;g.beginPath();g.ellipse(x,y,24-i*3.7,11-i*1.5,0,0,Math.PI*2);g.fill();g.stroke();g.restore()});
+ g.fillStyle='#09212cde';g.fillRect(20,20,690,47);g.font='bold 21px system-ui';g.fillStyle='white';g.fillText('ARIS   /   SOFTWARE SIMULATION   /   '+(stream?'CAMERA':'ILLUSTRATION')+'   /   '+(visible?'ON':'OFF'),36,51);
+ requestAnimationFrame(draw)
+}
+draw();
+$('toggle').onclick=()=>show(!visible);
+$('reset').onclick=()=>{placing=false;points=defaults.slice();show(true);message('Practice path restored.')};
+$('layout').onclick=()=>{placing=true;points=[];show(true);message('Click the closest point first.')};
+c.onclick=e=>{if(!placing||recording)return;let r=c.getBoundingClientRect();points.push([(e.clientX-r.left)*1280/r.width,(e.clientY-r.top)*720/r.height]);placing=points.length<5;message(placing?points.length+' of 5 placed.':'Five dots placed. Keep the view still.')};
+function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;$('camera').textContent='Use camera'}
+window.addEventListener('pagehide',stop);
+$('camera').onclick=async()=>{if(stream){stop();message('Camera off.');return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play();$('camera').textContent='Stop camera';message('Live background with manual software dots.')}
+catch(e){stop();message('Camera unavailable. Continue with the practice scene.')}};
+function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ARIS-software-simulation.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('still').onclick=()=>c.toBlob(blob=>save(blob,'png'));
+function lock(state){document.querySelectorAll('button').forEach(el=>el.disabled=state)}
+$('take').onclick=()=>{
+ if(points.length!==5){message('Place five points first.');return}
+ try{let pieces=[];rec=new MediaRecorder(c.captureStream(24));rec.ondataavailable=e=>{if(e.data.size)pieces.push(e.data)};
+ rec.onstop=()=>{lock(false);show(true);if(pieces.length){save(new Blob(pieces,{type:rec.mimeType}),rec.mimeType.includes('mp4')?'mp4':'webm');message('Demo recorded. Check your downloads.')}else message('No video data. Try Save PNG.')};
+ rec.start();start=performance.now();recording=true;lock(true);message('Recording • leave this window visible for 9 seconds.')}
+ catch(e){lock(false);message('Video recording unavailable. Use Save PNG.')}
+};
+</script></html>
