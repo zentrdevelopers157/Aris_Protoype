@@ -2,6 +2,8 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+**[Build P1-B](#p1-b--the-artificial-eye)** · [Print four A4 sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1B.pdf) · [Download the experiment plan](engineering/prototype-1/cad/p1b-plan.csv)
+
 **[Build P1-A on a headform](#build-p1-a-on-a-headform)** · [Print the three A4 workshop sheets](engineering/prototype-1/cad/output/pdf/ARIS-P1A.pdf)
 
 **[Eight-week research plan](#eight-week-research-plan)** · [Mentor brief, budget and demonstration](engineering/prototype-1/cad/poc-brief.md) · [Ear loop experiment](#ear-loop-experiment)
@@ -39,6 +41,69 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## P1-B · The artificial eye
+
+**Question.** Can the light from five points on a downward trail get through the same small opening as the mount moves? Think of looking at five marks through a letterbox. Light from the lowest mark crosses the opening near its bottom edge. The mask represents that opening, the tiny hole acts as a pupil, a convex lens focuses light and tracing paper catches the upside-down picture. The phone records the paper from behind.
+
+[![Side view and six assembly steps](engineering/prototype-1/cad/p1b-0.png)](engineering/prototype-1/cad/output/pdf/ARIS-P1B.pdf)
+
+**Bench only.** Use a diffusely lit white paper target indoors. Keep the lens out of sunlight. No laser, direct viewing, wearable use or exposure of a person's eyes. The camera looks at the tracing paper. This passive experiment does not establish eye safety. See [FDA laser guidance](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/frequently-asked-questions-about-lasers).
+
+### Workshop shopping list
+
+| Item | Quantity and size | INR |
+|---|---|---:|
+| [ERH India convex lens](https://erhindia.com/1-Pc-Convex-Lens--Focal-Length-5cm--/catalogue/oTHMD18K/g380NNDL) | One, **50 mm focal length** and 50 mm diameter. Check both values. | 310 |
+| Opaque black card and tracing paper | Two A4 sheets of card, one of tracing paper. Reuse a dark box as hood. | 30–65 |
+| Tape, clips and glue | One small set, reuse P1-A supplies | 25–60 |
+| Prints | Four A4 landscape pages | 20–40 |
+| Scrap rigid cardboard | 500 × 200 base, 297 × 210 backing, three 100 × 250 supports, six side braces | 0 |
+| **Total** | **Lens listing plus local estimates, excluding tools and delivery** | **385–475** |
+
+Borrow a 500 mm ruler or tape, square, pencil, scissors, cutting mat, craft knife, 1 mm punch, calipers or magnified scale, diffuse lamp, phone with exposure lock and stand. Use a verified sliding stage for half-millimetre shifts if available. Otherwise record actual positions and uncertainty. A hand-cut hole or unverified slide only supports a qualitative demonstration.
+
+### Assemble from the target toward the camera
+
+1. **Base.** Draw a lengthwise centreline 100 mm from the side. Mark stations 0, 300, 320 and 379.3 mm. Measure to optical surfaces, not stand edges. Brace each upright with scrap card triangles and keep them parallel. Centre the wider target backing with 48.5 mm overhang on each side.
+2. **Target at 0.** Print [page 2](engineering/prototype-1/cad/p1b-1.png) from the PDF at actual size, check the 50 mm bar and cross height, and stand the sheet vertically with the bottom on the base. The cross is 190 mm high. Illuminate the printed face evenly. Avoid glare.
+3. **Pupil at 320.** Use [page 3](engineering/prototype-1/cad/p1b-2.png) to make the 60 × 60 mm opaque pupil card. Centre the 1 mm round hole 190 mm above the base immediately before the lens. Mount the lens by its edge behind a 40 mm circular opening. Record the actual gap. Keep tape off the optical area.
+4. **Paper retina near 379.3.** Stretch 60 × 60 tracing paper over a 50 × 50 opening centred **210 mm** high. The screen is deliberately raised 20 mm because the image flips up. Shade the back and sides. Slide the screen until all five dark dots are sharp. Focus the phone on the paper and lock exposure. Too dim? Darken the hood and lengthen exposure. If the open control fails, stop and fix it.
+5. **Mask at 300.** Fit the mask holder with a 40 × 40 clear window centred at 190 mm. The mask is 20 mm before the pupil. Align its printed ticks with the axis. Leave the pupil card in place throughout. Test A, B and C separately with identical camera settings.
+6. **Repeat.** Copy the [33-exposure plan](engineering/prototype-1/cad/p1b-plan.csv) before entering measurements. For each mask take one open control, nine positions (right and down each −0.5, 0, +0.5 mm), then a final open control. Positive right means camera-right when facing the target. Record actual offsets, focus, filenames and observations. Repeat with measured P1-A offsets, logging any rotation and depth change separately. Repeat misses twice.
+
+### Read the results
+
+![Three predicted dot footprints at the mask](engineering/prototype-1/cad/p1b-3.png)
+
+| Mask | Clear opening W × H | Centre below axis | Model at zero shift |
+|---|---|---:|---|
+| A · original | 4 × 12 mm | 4 mm | 1–4 clear, 5 partly clipped |
+| B · short | 12 × 4 mm | 4 mm | 1 clear, 2 partly clipped, 3–5 blocked |
+| C · shifted control | 4 × 12 mm | 7.33 mm | All five clear |
+
+These predictions concern light bundles. A partly blocked bundle can still form a recognisable mark. Compare each image with its own open control. Record distinct, degraded, missing or uncertain for each dot. A dark edge alone does not count as a dot. Reject a series if either control fails. A provisional visibility pass requires five distinct marks in one frame at every measured refit. Preserve failures. If the short window fails, try the [compact cue](engineering/prototype-1/cad/compact-cue.pdf) as a different requirement.
+
+### From a sketch to optical engineering
+
+* **Focus.** With a [thin lens](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses), image distance = 50 × 320 / (320 − 50) = 59.26 mm. Measure from the lens principal plane in theory. Actual lens thickness and mounting shift best focus. The image scale is approximately 0.185, so each 8 mm dot becomes about 1.48 mm.
+* **Ray path.** At 20 mm from the pupil, a ray through the pupil centre has covered 20/320 of the target's downward offset. The five dots at 64, 89.6, 115.2, 140.8 and 170.67 mm below the cross therefore map to 4, 5.6, 7.2, 8.8 and 10.67 mm down on the mask. Their paper images land about 11.85, 16.59, 21.33, 26.07 and 31.60 mm above the axis.
+* **Finite size.** For parallel planes and a centred pupil, the footprint radius is 0.5 × (1 − 20/320) + 4 × 20/320 = 0.71875 mm. Mask A ends at 10 mm, just inside the last footprint. C splits the difference between the extreme centre rays. Its improved clearance is a bench control. A 12 mm upright aperture exceeds the C2 tip height of 7 mm. The actual side leaf lies in a different plane.
+* **Commercial decision.** Keep the current silhouette provisional. Before ordering custom optics request an engine sample, mechanical drawing, operating cost and volume quotes. Measure field of view, allowable pupil motion, contrast under controlled illumination, alignment tolerances, power and heat with an instrumented optical bench. Test manufacturing variation and obtain independent safety review before considering powered human trials. A passive aperture cannot validate a holographic coupler, image brightness, tracking or the commercial price.
+
+[Rebuild kit and predictions](engineering/prototype-1/cad/p1b.py) · The generator rewrites the blank plan. Keep lab records in separate files.
+
+### Founder learning sequence after the experiments
+
+| Topic | Question to answer from evidence |
+|---|---|
+| Industrial design and mechanics | How does the head support the mass and how much does the tip move? |
+| Optics | Which points disappear, why, and how far can the pupil move? |
+| Display and manufacturing | Can a supplier deliver the field and alignment inside our actual envelope? |
+| Electronics and software | How does a sensor reading become a stable cue, and what delay can we measure? |
+| Power, heat and radio | Which operating mode consumes the battery fastest and what changes near the head? |
+| Glass OS, AI and privacy | Does the cue help people notice their surroundings? Which data can stay local? |
+| Commercialisation | Who needs it, what will they pay, and what do assembly, yield, testing, certification and service cost? |
 
 ## Build P1-A on a headform
 
