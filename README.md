@@ -2,6 +2,8 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+**[Eight-week research plan](#eight-week-research-plan)** · [Mentor brief, budget and demonstration](engineering/prototype-1/cad/poc-brief.md) · [Ear loop experiment](#ear-loop-experiment)
+
 Imagine repairing a bicycle. You ask which fastener comes next. A short cue appears beside the part, then disappears as you return to work. ARIS aims to bring digital assistance into the scene while you keep your eyes and hands on the task.
 
 [![Revision C concept seen from the left and rear](references/aris/worn-c.png)](references/aris/worn-c.png)
@@ -35,6 +37,41 @@ Imagine repairing a bicycle. You ask which fastener comes next. A short cue appe
 [Commercial cost in INR](#commercial-cost-in-inr) · [3D ray study](#c2-ray-study)
 
 [Progress](#progress-toward-a-working-aris) · [CAD studio](#cad-studio) · [Design gallery](#design-gallery) · [Fit and heat](#fit-and-heat)
+
+## Eight-week research plan
+
+**Stage: digital concept and test preparation.** The immediate goal is a mentor review of one question. After the device is removed and put back, will a small navigation cue stay visible? The repo documents CAD, simulations and test instructions. No measured fit or optical pass is recorded. A working wearable and investment readiness remain unproven.
+
+### Before Mains · independent work
+
+Plan two 60–90 minute sessions per week, with the last week free for exam preparation. Skip new features. This is an independent research portfolio, separate from any admissions requirements.
+
+| Week | Work | Evidence to keep |
+|---|---|---|
+| 1 | Choose one unfamiliar walking route. Ask three volunteers about their last missed turn before showing ARIS. | Anonymous observations, route sketch and one reason a phone might work better |
+| 2 | Print the [templates](engineering/prototype-1/cad/fit-sheet.pdf) at actual size. Make an inert foam model with dummy weights. | Scale check, two views and actual mass with scale resolution |
+| 3 | Remove and refit on a stationary headform three times. | [Fit log](engineering/prototype-1/fit-trials.csv) with signed offsets in notes and grid photos |
+| 4 | Build the [paper-screen artificial eye](engineering/prototype-1/cad/studio.pdf) with diffuse illumination. No powered eye exposure. | One unmasked image with five distinct dots. If it fails, correct focus before scoring. |
+| 5 | Compare the 4 × 12 mm mask and taller control at measured offsets. | [Bench log](engineering/prototype-1/cad/bench-log.csv), failures included. Test a compact cue separately if the trail clips. |
+| 6 | Compare the [cue simulation](engineering/prototype-1/cue-demo.html) against phone directions on recorded routes. Request quotes for the next experiment. | Wrong turns, missed landmarks, limitations and dated estimates. A small pilot cannot establish benefit. |
+| 7 | Record a three-minute walkthrough and revise the [brief](engineering/prototype-1/cad/poc-brief.md). | One-page summary, video, failed trial, budget and one technical mentoring question |
+| 8 | Keep this week for Mains. | Freeze the evidence folder. Label missing tests pending. |
+
+The [basic materials estimate](#two-experiments-one-question) is ₹600–840 with borrowed tools. Start with the ₹220–350 fit model if optics equipment is unavailable. The separate ₹75,000 proposal covers a later lab study and needs quotations. It is neither an award nor an application requirement.
+
+### Mentorship and funding routes
+
+Checked 1 January 2027. [NID/NDBI SSIP 2.0](https://www.ndbiindia.org/ndsip.html) lists current NID students and alumni up to age 35, with prototype support up to ₹2.5 lakh. Applying for admission alone does not qualify. The listed deadline was 22 November 2026. Check for a fresh call and its rules after enrolment. [General NDBI incubation](https://www.ndbiindia.org/apply.html) lists registered Indian startups and a past 5 June 2026 deadline. No current intake is confirmed here. Use the unsent enquiry in the brief to ask whether informal feedback is available beforehand.
+
+## Ear loop experiment
+
+![Three ear loop sections and estimated mass](engineering/prototype-1/cad/poc_chart.png)
+
+**Keep the 0.9 mm skins for the first mock-up.** A deeper cavity with three 0.7 mm cross-web planes saves 0.131 g versus the selective PP case. Leaving those webs out saves only another 0.034 g. Compare tip drift and fatigue before thinning the walls. This is a parameter sweep, not a load-optimised structure.
+
+The 5.2 mm outer thickness, mount ends and rear antenna windows stay fixed. The ribbed STEP passed a solid validity check and volume comparison after export. No stiffness, mouldability or RF result follows from that. The 61.977 g estimate excludes new cellular hardware. Recheck the adjacent ear radio with the final resin.
+
+[Ribbed STEP](engineering/prototype-1/cad/rim_webs.step) · [CAD sweep](engineering/prototype-1/cad/rim_trial.py) · [Results](engineering/prototype-1/cad/rim_trial.csv) · [Chart source](engineering/prototype-1/cad/poc_chart.py)
 
 ## Lightweight shell trial
 
