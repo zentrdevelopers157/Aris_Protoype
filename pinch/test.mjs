@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {measure,handController} from './gesture.mjs';
+const box={x:100,y:100,w:200,h:180};
+const update=handController();
+const sample=(gap,x=175,y=150)=>update({gap,x,y},box);
+assert.equal(sample(.18).state,'open'); // already closed at arrival
+assert.equal(sample(.80).state,'ready');
+assert.deepEqual(sample(.24).next,{x:100,y:100});
+assert.deepEqual(sample(.45,275,250).next,{x:155,y:155});
+assert.equal(sample(.7,275,250).next,undefined);
+assert.equal(update(null).state,'lost');
+sample(.75);sample(.19);
+assert.equal(update(null).state,'lost');
+assert.equal(sample(.18).state,'open');
+update(null);
+sample(.8,0);
+assert.equal(sample(.15,0).state,'open');
+for(let i=0;i<10;i++)assert.equal(sample(.15).next,undefined);
+const p=Array.from({length:21},()=>({x:.5,y:.5}));
+p[4].x=.2;p[8].x=.3;p[5].x=.4;p[17].x=.8;
+const hand=measure(p,640,480,1280,720);
+assert.equal(hand.x,960);assert.equal(hand.y,360);
+assert.ok(Math.abs(hand.gap-.25)<1e-6);
+console.log('PASS: mirror, crop, palm ratio, aim, grab, hold, release, tracking loss and missed pinch.');

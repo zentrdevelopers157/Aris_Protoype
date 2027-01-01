@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS • Pinch Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<video hidden autoplay muted playsinline></video><div id="grid"></div>
+<header><div class="brand"><strong>ARIS</strong><span>Pinch Lab<br><small>Glass OS 0.0.1</small></span></div>
+<div class="actions"><button id="reset">Reset</button><button id="camera"><svg viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l6-3v10l-6-3"/></svg> <span>Start camera</span></button></div></header>
+<main aria-label="Practice area">
+<article tabindex="0" aria-label="Floating window, drag or use arrow keys">
+<div class="bar"><b><i></i> Aris</b><span>01 &nbsp; / &nbsp; Motion</span></div>
+<canvas id="orb" width="600" height="300"></canvas>
+<div class="caption"><strong id="title">Grab this window</strong><small id="coords"></small></div>
+</article></main>
+<canvas id="pointer"></canvas>
+<footer>
+<div id="prompt" role="status">Drag with your mouse, or start the camera.</div>
+<div class="steps"><span>01 &nbsp; Aim</span><b>→</b><span>02 &nbsp; Pinch &amp; move</span><b>→</b><span>03 &nbsp; Release</span></div>
+<div class="foot"><span id="mode">Camera off</span> · Local processing · No recording</div>
+</footer>
+<script type="module" src="app.mjs"></script></body></html>

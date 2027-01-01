@@ -2,6 +2,39 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+## Pinch Lab · Glass OS 0.0.1
+
+**One window. One hand.** A laptop webcam estimates thumb and index positions. Touch the fingertips to grab the panel and separate them to leave it where it is. This first version tracks screen coordinates. It cannot pin a window to a real wall or measure depth.
+
+![The ARIS floating window in Chrome with webcam off](pinch/lab.png)
+
+### Run the lesson
+
+1. Use the local checkout or download the repo and extract it. On Windows double-click [Start ARIS.cmd](pinch/Start%20ARIS.cmd) inside the pinch folder. Alternatively open a terminal there, run `node server.cjs` and visit [the local lab](http://127.0.0.1:8741/). Opening the HTML file directly bypasses the server and will not work. Use Chrome, Node.js 18+, curl and tar.
+2. First setup fetches the [MediaPipe 0.10.21 runtime](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21) and [Google hand model](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task). The [local server](pinch/server.cjs) checks the downloads against pinned SHA-256 digests. They stay on the laptop outside Git. After setup the lab works offline. No paid service or account is needed.
+3. Try dragging with the mouse first. Reset, click **Start camera**, then allow camera access. Face the light. Hold one open palm facing the camera with all fingers visible. Move the white ring between thumb and index over the panel. A white outline means ready.
+4. Pinch **inside** the panel. When the outline turns orange, move slowly while keeping the fingertips together. Open them to release. If recognition is lost the panel stays put. Reopen your hand before the next grab.
+5. **Stop camera** or Escape ends the camera session. Hiding the tab also stops it. The app requests no audio and has no recording or video upload path. Close the terminal or press Ctrl+C there to stop the local server. Click the panel and use arrow keys to move it without a camera.
+
+### Learn it by building it
+
+Read [gesture.mjs](pinch/gesture.mjs) first. The detector gives 21 numbered points for one hand. Imagine attaching a tiny sticker to each fingertip. Our code needs only four stickers. The [Hand Landmarker guide](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js) covers the detector. The grip behaviour is our own code.
+
+| Step | What to find in the code | Why it matters |
+|---|---|---|
+| 1. See | In [app.mjs](pinch/app.mjs), start requests video and tick calls detectForVideo | Each fresh frame gives a new hand estimate. The loop limits inference to roughly 25 calls per second at most. |
+| 2. Point | In measure, thumb = 4 and index = 8 | The cursor sits halfway between them. Mirror x and account for the cropped video so the cursor follows the preview. |
+| 3. Measure | Divide fingertip distance by the distance between knuckles 5 and 17 | This compares the gap to palm width so moving closer has less effect. A 20 px gap with a 100 px palm gives 0.20. |
+| 4. Decide | In handController, open at 0.55 or above, close at 0.32 or below | Between these thresholds keep the grip unchanged. This prevents small tremors from repeatedly grabbing and releasing. A closed hand must open first. |
+| 5. Hold | Store the cursor's offset inside the panel | If the panel starts at x = 100 and you pinch at x = 140, the grip is 40 px from its left edge. A cursor at 300 moves that edge to 260. |
+| 6. Drop | Opening clears the grip. The last position remains in move | The panel follows only while held. Bounds keep it reachable. Missing landmarks cancel the grip too. |
+
+**First coding exercise.** Make a copy of gesture.mjs. Change CLOSE from 0.32 to 0.40, save and refresh. Try five grabs at each setting. Does the larger value help, or cause false grabs? Restore 0.32. Then change the smoothing factor 0.55 on both cursor lines to 0.25. Observe lag versus steadiness. Leave OPEN unchanged. Change one idea at a time.
+
+**Checks and limitations.** Run `node test.mjs` in pinch for [repeatable controller tests](pinch/test.mjs). Chrome detected a hand from a [sample photograph](https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg) presented as a simulated webcam. Injected hand positions verified drag, release and tracking loss separately. Neither test measures performance on a real user. Record five live attempts, slips, false grabs and approximate lighting before calling it a successful hardware demo. If the cursor disappears, show the whole palm and avoid turning it sideways. If permission fails, check Chrome and Windows camera permissions and close competing camera apps.
+
+The next layer is the older multi-app concept. Pinch Lab is deliberately separate so you can understand movement before connecting it to other apps.
+
 ## Glass OS · orange and white
 
 **[Get the single-file laptop prototype](glass/index.html)** · On GitHub choose Download raw file, save as index.html and open in Chrome. No account, server, paid API or package installation. The screenshots below are from the running software. The panoramic illustration explores the interface beyond the narrow optical window.
