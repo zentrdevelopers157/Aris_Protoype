@@ -4,13 +4,55 @@
 
 ## ARIS Glass OS Design Bible
 
-**01 / Look Up** · Design proposal, first edition · [Try the laptop prototype](#glass-os-005--point-pinch-and-resize)
+**01 / Look Up** · [Our OS decisions](#glass-os-product-charter) · [Try the laptop prototype](#glass-os-005--point-pinch-and-resize)
 
 **The real world is the home screen.** Imagine walking to meet a friend. Check the time, follow a turn, put the interface away, then ask Aris about the bridge. Success means you can describe the walk and remember the conversation.
 
 ![Four wearer concepts showing a glance at the desk, a turn in Kolkata, a quiet café and Aris by Howrah Bridge](glass-design/wearer.png)
 
 *Generated concepts in reading order. These scenes illustrate intent. The apparent field of view, contrast, blur and ground alignment have yet to be demonstrated on the single-eye display.*
+
+### Glass OS product charter
+
+**Decision.** Build Glass OS as an ARIS operating system with its own interaction rules, settings, system services and native apps. Each feature must help someone finish a task and return their attention to the world. The kernel choice stays open. Embedded Linux is the first candidate to test. These are design commitments, not shipped features.
+
+**A simple test for every feature.** What did the wearer ask for? What is the smallest useful answer? How can they undo it or leave? If the feature needs the person's attention again, who gave it permission to interrupt?
+
+| ARIS owns | Responsibility |
+|---|---|
+| Home and windows | Start with a clear view. Show the dock on request. Give one app focus. Back returns one level, Home clears the view, Quiet also silences routine prompts. |
+| Input and accessibility | Translate a gesture, button or voice command into the same actions. Focus highlights. Activate commits. Cancel leaves the previous state intact. No app invents a separate gesture for Back. |
+| System services | Mediate sensor access, local files, notifications, battery state and updates. Enforce permissions even when Aris requests access on someone's behalf. |
+| Native apps | Use shared controls, storage and permission prompts. Each app supplies its content, actions and restoration state. The system decides what can appear over reality. |
+| Hardware interface | Keep device drivers behind a common interface. A new display or camera should change calibration and drivers without rewriting Notes. |
+
+**What happens when you take a note**
+
+```mermaid
+flowchart LR
+  A[Clear view] -->|Summon| B[Dock]
+  B -->|Open Notes| C[Local draft]
+  C -->|Edit| D{Write succeeded?}
+  D -->|Yes| E[Saved on device]
+  D -->|No| F[Keep draft in memory]
+  F -->|Retry| D
+  E -->|Home| A
+  A -->|Reopen Notes| G[Restore last saved entry]
+```
+
+**Runtime rules.** Boot into a clear view with sensors off until requested. Restore preferences without reopening private content. On Home, save the draft and pause hidden drawing. If saving fails, offer Retry or explicit Discard. Let Quiet hide the warning while preserving the unsaved draft in memory. A restart can lose that draft. Under memory pressure release hidden graphics before closing saved apps. If tracking fails, freeze the interaction, cancel the grip and keep a physical or keyboard exit available.
+
+**Settings belong to the wearer.** Quick controls provide Quiet, brightness and sensor status. Full Settings groups related decisions together.
+
+| Group | Controls |
+|---|---|
+| View | Text size, contrast, placement, reduced motion and calibration preview with Revert |
+| Controls | Preferred hand, pointing time, pinch practice and alternative inputs |
+| Privacy | Per-app sensor access, permission history, local data removal and cloud consent |
+| Attention and Aris | Allowed interruptions, companion visibility, spoken replies and memory controls |
+| Device | Battery, connections, storage by app, software updates and recovery |
+
+**First release exercise.** Build Home, Clock, Notes and Settings together. Use the laptop to test one complete journey before expanding the catalogue. Ask five first-time testers to open Notes, enter a line, return Home, reopen it, enlarge the text and enter Quiet. Watch without coaching. Record missed gestures, accidental commands, time to clear the view and whether the exact text survives a restart. Repeat offline, with a failed save and with tracking interrupted. Any silent data loss, unintended activation or inability to exit blocks expansion. Five sessions are an early usability check, not proof of universal accessibility.
 
 ### 02 / What deserves space
 
