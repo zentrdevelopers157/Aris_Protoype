@@ -1,0 +1,22 @@
+/* Keep the camera out of three expensive full-time blur filters. */
+article{backdrop-filter:none;will-change:transform}
+article.selected{outline:3px solid #ff8a3a;outline-offset:3px}
+article[data-state=held],article[data-state=resize]{box-shadow:0 10px 36px #36180542;outline-color:#ff731b}
+
+.handle{display:none}
+.selected .handle{display:grid;place-items:center;width:14cqw;height:14cqw;max-width:55px;max-height:55px;background:#fc7029;color:white;border:2px solid white;border-radius:50%;font-size:6cqw;z-index:2}
+.handle:after{display:none}
+.handle:nth-last-child(4){left:2px;top:2px}
+.handle:nth-last-child(3){right:2px;top:2px;cursor:nesw-resize}
+.handle:nth-last-child(2){left:2px;bottom:2px;cursor:nesw-resize}
+.handle:last-child{right:2px;bottom:2px}
+.selected .bar{padding-inline:16cqw}
+.selected output{left:20cqw}
+.handle.target{background:#047663;box-shadow:0 0 13px #52ffcc}
+.ring{position:fixed;left:0;top:0;z-index:5;width:36px;height:36px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 2px #12212f88;will-change:transform;pointer-events:none}
+.ring.closed{background:#ff7828cc}
+.ring.corner{background:#10ad8eaa}
+video:not([hidden])+#grid{display:none}
+@media(max-width:500px){.steps{font-size:10px}}
+[data-state=move],[data-state=resize]{transition:transform var(--ease,65ms) linear,width var(--ease,65ms) linear,height var(--ease,65ms) linear}
+.ring{transition:transform var(--ease,65ms) linear}

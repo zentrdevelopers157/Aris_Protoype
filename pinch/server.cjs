@@ -3,7 +3,8 @@ const fs=require('node:fs'), http=require('node:http'),crypto=require('node:cryp
 const {execFileSync}=require('node:child_process');
 process.chdir(__dirname);
 const workspace=process.argv.includes('--workspace');
-const port=workspace?8742:8741, url='http://127.0.0.1:'+port;
+const single=process.argv.includes('--single');
+const port=single?8743:workspace?8742:8741, url='http://127.0.0.1:'+port;
 const model='hand_landmarker.task', runtime='node_modules/package/';
 const files=['vision_bundle.mjs','wasm/vision_wasm_internal.js','wasm/vision_wasm_internal.wasm','wasm/vision_wasm_nosimd_internal.js','wasm/vision_wasm_nosimd_internal.wasm'];
 function hash(file){return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').toUpperCase()}
@@ -16,7 +17,11 @@ function fetchPinned(address,file,digest){
 }
 const routes=new Map(['index.html','style.css','app.mjs','gesture.mjs'].map(f=>['/'+f,f]));
 routes.set('/','index.html');
-if(workspace){
+if(single){
+  routes.set('/','single/index.html');
+  for(const f of ['index.html','app.mjs','control.mjs','tracker.js','single.css'])routes.set('/'+f,'single/'+f);
+  for(const f of ['style.css','hands.mjs'])routes.set('/'+f,'v2/'+f);
+}else if(workspace){
   for(const name of ['index.html','style.css','app.mjs','hands.mjs'])routes.set('/'+name,'v2/'+name);
   routes.set('/','v2/index.html');
 }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIS • Handspace</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="single.css"></head>
+<body>
+<video hidden autoplay muted playsinline></video><div id="grid"></div>
+<header><div class="brand"><strong>ARIS</strong><span>Workspace<br><small>Glass OS 0.0.3</small></span></div>
+<div class="actions"><button id="reset">Reset layout</button><button id="camera"><svg viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l6-3v10l-6-3"/></svg><span>Start camera</span></button></div></header>
+<main aria-label="Floating windows">
+<article tabindex="0" aria-label="Clock" id="clock"><div class="bar"><b><i></i> Time</b><span>01 / Local</span></div>
+<div class="content"><strong id="time"></strong><span id="date"></span></div></article>
+<article tabindex="0" aria-label="Motion" id="motion"><div class="bar"><b><i></i> Aris</b><span>02 / Motion</span></div>
+<canvas id="orb" width="600" height="300"></canvas></article>
+<article tabindex="0" aria-label="Trail" id="trail"><div class="bar"><b><i></i> Walk</b><span>03 / Demo</span></div>
+<div class="content"><svg viewBox="0 0 240 72" aria-hidden="true"><path d="M2 61 Q62 60 80 35 T163 30 T225 12" stroke="#c85415" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11" fill="none"/><circle cx="222" cy="14" r="10" fill="#fc6b22" stroke="white" stroke-width="4"/></svg><b>Lake pier · 120 m</b></div></article>
+</main>
+<div class="ring" hidden></div><div class="ring" hidden></div>
+<footer>
+<div id="prompt" role="status">Select a window. Pinch its middle to move or opposite corners to resize.</div>
+<div class="steps"><span>01 &nbsp; Select</span><b>→</b><span>02 &nbsp; Pinch to move</span><b>→</b><span>03 &nbsp; Pinch opposite corners</span></div>
+<div class="foot"><span id="mode">Camera off</span> · Local processing · No recording</div>
+</footer>
+<script type="module" src="app.mjs"></script></body></html>
