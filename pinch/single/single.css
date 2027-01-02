@@ -20,3 +20,6 @@ video:not([hidden])+#grid{display:none}
 @media(max-width:500px){.steps{font-size:10px}}
 [data-state=move],[data-state=resize]{transition:transform var(--ease,65ms) linear,width var(--ease,65ms) linear,height var(--ease,65ms) linear}
 .ring{transition:transform var(--ease,65ms) linear}
+
+.thumb{position:fixed;top:0;left:0;width:12px;height:12px;border:2px solid white;background:#ff761c;border-radius:50%;pointer-events:none;z-index:6;box-shadow:0 0 0 1px #2228}
+.ring.closed.corner{background:#05765b;border-color:#ff9128}

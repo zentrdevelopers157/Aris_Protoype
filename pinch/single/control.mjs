@@ -38,9 +38,17 @@ function match(old, samples){
 }
 export function controller(initial=null){
   let selected=initial, tracks=[], grip=null, locked=false, serial=0;
-  let focus=null;
+  let focus=null, pairSince=null, lostAt=null;
+  // Keep the previous hand identities during a brief detector dropout.
+
   return (input,boxes,bounds,now=performance.now())=>{
     const samples=input.filter(Boolean).slice(0,2);
+    if(grip?.mode==='resize' && samples.length<2){
+      lostAt??=now;
+      if(now-lostAt<200)return {mode:'pause',selected,tracks:[]};
+      grip=null; locked=true;
+    }
+    lostAt=null;
     const previous=match(tracks,samples);
     tracks=samples.map((p,i)=>{
       const old=previous[i],h={x:p.x,y:p.y,id:old?.id??++serial,armed:old?.armed,closed:old?.closed};
@@ -49,12 +57,20 @@ export function controller(initial=null){
         const alpha=distance(old,p)>10 ? 1 : .6;
         for(const k of ['x','y'])h[k]=old[k]+alpha*(p[k]-old[k]);
       }
-      if(p.gap>=.55){h.armed=true;h.closed=false}
-      if(p.gap<=.40 && h.armed){h.closed=true;h.fresh=true;h.armed=false}
+      if(p.gap>=.62){h.armed=true;h.closed=false}
+      if(p.gap<=.43 && (h.armed || (!old && selected && corner(h,selected)>=0))){h.closed=true;h.fresh=true;h.armed=false}
+      h.thumb=p.thumb;
+      h.pointing=p.pointing;
+      // Closing the hand moves the fingertip away from its intended target.
+      const hit=corner(h,selected);
+      if(hit>=0 && !h.closed){h.hit=hit;h.at=now}
+      else if(old && now-old.at<350){h.hit=old.hit;h.at=old.at}
       return h;
     });
     const closed=tracks.filter(h=>h.closed);
-    const answer=(mode,next=null,hover=null)=>({mode,next,hover,selected,tracks});
+    const answer=(mode,next=null,hover=null)=>({mode,next,hover,selected,tracks,
+      preview:mode==='resize'?hands=>stretch(grip.base,span(hands)/grip.span,bounds):
+        mode==='move'?([h])=>fit({...grip.base,x:grip.base.x+h.x-grip.x,y:grip.base.y+h.y-grip.y},bounds):null});
     const hover=tracks.filter(h=>h.armed).map(h=>topAt(h,boxes)).find(Boolean);
     // An extended index is a touch after a short pause. Reserve corners for resizing.
     const finger=tracks[0];
@@ -70,6 +86,19 @@ export function controller(initial=null){
         return answer('focus');
       }
     }
+    const pair=tracks.length===2 && tracks.every(h=>h.armed && h.pointing);
+    const diagonal=pair && selected && corner(tracks[0],selected)+corner(tracks[1],selected)===3;
+    if(!diagonal)pairSince=null;
+    if(!locked && !grip && diagonal){
+      pairSince??=now;
+      if(now-pairSince>=220)grip={mode:'resize',point:true,base:{...selected},span:span(tracks)};
+      else return answer('align');
+    }
+    if(grip?.point){
+      if(pair)return answer('resize',stretch(grip.base,span(tracks)/grip.span,bounds));
+      grip=null;pairSince=null;locked=closed.length>0;
+      return answer('release');
+    }
     if(!tracks.length){grip=null;locked=false;return answer('idle')}
     if(locked || grip?.mode==='resize' && closed.length!==2){
       grip=null;locked=closed.length>0;
@@ -83,9 +112,9 @@ export function controller(initial=null){
     // Only opposite corners add up to three. Capture the starting diagonal once.
     if(selected && closed.length===2){
       if(grip?.mode!=='resize'){
-        const [a,b]=closed.map(h=>corner(h,selected));
-        if(a+b!==3 || span(closed)<55 || grip?.mode==='move'){
-          locked=true;grip=null;return answer('retry');
+        const [a,b]=closed.map(h=>grip?.mode==='wait' && grip.id===h.id ? grip.hit : h.hit??corner(h,selected));
+        if(a+b!==3 || span(closed)<55){
+          grip=null;return answer('retry');
         }
         grip={mode:'resize',base:{...selected},span:span(closed)};
       }
@@ -94,8 +123,8 @@ export function controller(initial=null){
     const h=closed[0];
     if(grip && grip.id!==h.id){grip=null;locked=true;return answer('release')}
     if(!grip && h.fresh){
-      if(corner(h,selected)>=0){
-        grip={id:h.id,mode:'wait'};
+      if(h.hit!=null || corner(h,selected)>=0){
+        grip={id:h.id,mode:'wait',hit:h.hit??corner(h,selected)};
         return answer('wait');
       }
       const hit=topAt(h,boxes);
@@ -110,4 +139,28 @@ export function controller(initial=null){
     const b=grip.base;
     return answer('move',fit({...b,x:b.x+h.x-grip.x,y:b.y+h.y-grip.y},bounds));
   };
+}
+
+// Search for the same fingertip texture in two small camera images.
+// Reject flat patches and weak matches. This never starts or ends a gesture.
+export function shift(a,b,w,h,x,y){
+  x=Math.round(x);y=Math.round(y);
+  if(x<6||y<6||x>=w-6||y>=h-6)return null;
+  let best=Infinity,dx=0,dy=0,lo=255,hi=0;
+  const patch=[];
+  for(let r=-6;r<=6;r+=2)for(let c=-6;c<=6;c+=2){
+    const k=4*((y+r)*w+x+c)+1;
+    patch.push(k);lo=Math.min(lo,a[k]);hi=Math.max(hi,a[k]);
+  }
+  if(hi-lo<22)return null;
+  for(let j=Math.max(-12,6-y);j<=Math.min(12,h-7-y);j++)
+    for(let i=Math.max(-12,6-x);i<=Math.min(12,w-7-x);i++){
+      const offset=4*(j*w+i);
+      let cost=2*(i*i+j*j);
+      for(let n=0;n<patch.length && cost<best;n++){
+        const k=patch[n];cost+=Math.abs(a[k]-b[k+offset]);
+      }
+      if(cost<best){best=cost;dx=i;dy=j}
+    }
+  return best<patch.length*22?{dx,dy}:null;
 }

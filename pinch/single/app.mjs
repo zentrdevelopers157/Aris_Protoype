@@ -1,10 +1,10 @@
 import {measure} from './gesture.mjs';
 
-import {controller,stretch,corner,fit} from './control.mjs';
+import {shift,controller,stretch,corner,fit} from './control.mjs';
 const el=s=>document.querySelector(s);
 const area=el('main'),video=el('video'),rings=[...document.querySelectorAll('.ring')];
 const prompt=s=>{if(el('#prompt').textContent!==s)el('#prompt').textContent=s};
-let stream,worker,drag,bounds,selected=null,level=3,generation=0,loop,last=0,busy=false;
+let stream,worker,drag,bounds,selected=null,level=3,generation=0,loop,busy=false;
 let update=controller();
 const boxes=[...document.querySelectorAll('article')].map(node=>{
   node.insertAdjacentHTML('beforeend','<output></output>'+['↖','↗','↙','↘'].map((s,i)=>'<div class="handle" data-i="'+i+'">'+s+'</div>').join(''));
@@ -72,12 +72,13 @@ for(const b of boxes){
     place(b,step?fit({...b,x:b.x+step[0],y:b.y+step[1]},bounds):stretch(b,k,bounds));
   };
 }
-const hints={idle:'Show open palms to begin.',aim:'Point your index finger at a window.',
+const hints={pause:'Tracking paused. Show both hands.',align:'Hold both tips here to grab.',idle:'Show open palms to begin.',aim:'Point your index finger at a window.',
  ready:'Hold your fingertip still to select. Pinch the middle to drag.',focus:'Selected. Pinch to drag or grab opposite corners.',select:'Selected. Open your fingers.',
- release:'Open your fingers. Selection stays.',corner:'Pinch one corner, then its diagonal opposite.',
+ release:'Open your fingers. Selection stays.',corner:'Point at opposite corners with both index fingers.',
  wait:'Keep holding. Pinch the opposite corner with your other hand.',
  retry:'Open both hands. Try opposite corners of the orange window.',
- move:'Moving. Open your fingers to drop.',resize:'Spread diagonally or bring closer. Release to finish.'};
+ move:'Moving. Open your fingers to drop.',resize:'Spread or bring closer. Lower both hands to finish.'};
+const thumbs=rings.map(()=>{const dot=document.createElement('div');dot.className='thumb';dot.hidden=true;document.body.append(dot);return dot});
 function follow(points){
   const samples=points.map(p=>measure(p,video.videoWidth,video.videoHeight,innerWidth,innerHeight));
   for(const [i,p] of samples.entries())if(p){
@@ -87,7 +88,7 @@ function follow(points){
     const reach=i=>Math.hypot(hand[i].x-hand[0].x,hand[i].y-hand[0].y);
     p.pointing=reach(8)>1.12*reach(6);
   }
-  const {mode,tracks,selected:b,hover,next}=update(samples,boxes,bounds);
+  const {mode,tracks,selected:b,hover,next,preview}=update(samples,boxes,bounds);
   select(b);if(b)b.z=level;
   if(next)place(b,next);
   for(const box of boxes){
@@ -97,14 +98,19 @@ function follow(points){
   const corners=tracks.map(h=>corner(h,b));
   if(b)b.node.querySelectorAll('.handle').forEach((node,i)=>node.classList.toggle('target',corners.includes(i)));
   rings.forEach((node,i)=>{
-    const h=tracks[i];node.hidden=!h;if(!h)return;
+    const h=tracks[i],dot=thumbs[i];
+    dot.hidden=!h;
+    if(h)dot.style.transform='translate('+(h.thumb.x-6)+'px,'+(h.thumb.y-6)+'px)';
+    node.hidden=!h;if(!h)return;
     node.classList.toggle('closed',!!h.closed);node.classList.toggle('corner',corners[i]>=0);
     node.style.transform='translate('+(h.x-18)+'px,'+(h.y+bounds.top-18)+'px)';
   });
   prompt(hints[mode]);
+  return {tracks,preview,b};
+
 }
 function stop(message='Camera off. Your selection stays.'){
-  generation++;cancelAnimationFrame(loop);worker?.terminate();worker=null;
+  generation++;video.cancelVideoFrameCallback?.(loop);cancelAnimationFrame(loop);worker?.terminate();worker=null;
   stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true;
   busy=false;update=controller(selected);follow([]);
   el('#camera span').textContent='Start camera';el('#mode').textContent='Camera off';prompt(message);
@@ -115,12 +121,40 @@ async function start(){
   el('#camera span').textContent='Cancel';prompt('Starting hand tracking… First launch may take a few seconds.');
   worker=new Worker('/tracker.js');
   worker.onerror=e=>{console.error(e);if(id===generation)stop('Tracker failed. Restart the local server.')};
-  let count=0,since=performance.now(),frame=-1;
-  function tick(now,repeat=true){
+  let count=0,since=performance.now(),frame=-1,frames=0,matches=0;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+  let sent,anchor,latest,state,stamp,submitted=-1;
+  const schedule=()=>video.requestVideoFrameCallback?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+  function tick(now,info){
     if(id!==generation)return;
-    if(repeat)loop=requestAnimationFrame(tick);
-    if(busy||drag||video.readyState<2||video.currentTime===frame||now-last<12)return;
-    last=now;frame=video.currentTime;busy=true;
+    loop=schedule();
+    const time=info?.mediaTime??video.currentTime;
+    if(drag||video.readyState<2||time===frame)return;
+    frame=time;frames++;
+    const w=240,h=Math.round(w*video.videoHeight/video.videoWidth);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;state=null}
+    if(!busy || state?.preview)capture(w,h);
+
+    if(state?.preview && now-stamp<240 && state.b===selected && anchor.length===latest.length){
+      const scale=Math.max(innerWidth/w,innerHeight/h);
+      const hands=state.tracks.map(hand=>{
+        const delta=shift(anchor,latest,w,h,w/2-(hand.x-innerWidth/2)/scale,h/2+(hand.y+bounds.top-innerHeight/2)/scale);
+        return delta && {x:hand.x-delta.dx*scale,y:hand.y+delta.dy*scale};
+      });
+      if(hands.every(Boolean)){
+        matches++;
+        place(selected,state.preview(hands));
+        hands.forEach((p,i)=>rings[i].style.transform='translate('+(p.x-18)+'px,'+(p.y+bounds.top-18)+'px)');
+      }
+    }
+    if(!busy)submit(performance.now());
+  }
+  function capture(w,h){
+    ctx.drawImage(video,0,0,w,h);
+    latest=ctx.getImageData(0,0,w,h).data;
+  }
+  function submit(now){
+    submitted=frame;busy=true;sent=latest;
     createImageBitmap(video).then(bitmap=>{
       if(id!==generation){bitmap.close();return}
       worker.postMessage({frame:bitmap,stamp:now},[bitmap]);
@@ -137,19 +171,22 @@ async function start(){
         if(id!==generation)return;
         input.getVideoTracks()[0].onended=()=>{if(id===generation)stop()};
         video.hidden=false;el('#camera span').textContent='Stop camera';since=performance.now();
-        loop=requestAnimationFrame(tick);
+        loop=schedule();
       }catch(e){if(id===generation)stop('Check camera permission and close other camera tabs.')}
       return;
     }
     busy=false;
-    if(!drag)follow(data.points);
-    tick(performance.now(),false);
+    anchor=sent;stamp=data.stamp;state=drag?null:follow(data.points);
+    if(!drag && submitted!==frame){
+      capture(canvas.width,canvas.height);
+      submit(performance.now());
+    }
     count++;
     const now=performance.now();
     if(now-since>=1000){
-      el('#mode').textContent=Math.round(count*1000/(now-since))+' updates/s · '+data.points.length+' hands · '+data.backend+' '+Math.round(now-data.stamp)+' ms';
-      document.documentElement.style.setProperty('--ease',Math.min(32,Math.round(.45*(now-since)/count))+'ms');
-      count=0;since=now;
+      el('#mode').textContent=Math.round(frames*1000/(now-since))+' camera fps · '+Math.round(count*1000/(now-since))+' detections/s · '+Math.round(matches*1000/(now-since))+' motion/s · '+data.points.length+' hands · '+data.backend+' '+Math.round(now-data.stamp)+' ms';
+      document.documentElement.style.setProperty('--ease',Math.min(20,Math.round(.45*(now-since)/count))+'ms');
+      matches=frames=count=0;since=now;
     }
   };
   worker.postMessage({init:true,cpu:location.hash==='#cpu'});
