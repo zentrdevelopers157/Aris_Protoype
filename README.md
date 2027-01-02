@@ -2,6 +2,108 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
+## ARIS Glass OS Design Bible
+
+**01 / Look Up** · Design proposal, first edition · [Try the laptop prototype](#glass-os-005--point-pinch-and-resize)
+
+**The real world is the home screen.** Imagine walking to meet a friend. Check the time, follow a turn, put the interface away, then ask Aris about the bridge. Success means you can describe the walk and remember the conversation.
+
+![Four wearer concepts showing a glance at the desk, a turn in Kolkata, a quiet café and Aris by Howrah Bridge](glass-design/wearer.png)
+
+*Generated concepts in reading order. These scenes illustrate intent. The apparent field of view, contrast, blur and ground alignment have yet to be demonstrated on the single-eye display.*
+
+### 02 / What deserves space
+
+| Principle | Default behaviour | Check with a wearer |
+|---|---|---|
+| Attention | No wallpaper. Rest shows nothing. Summon one small card at a time. | Can they dismiss it in one action? |
+| Exploration | Show the next useful turn. Offer a place story on request. | Can they find the turn without staring at dots? |
+| Relationships | Quiet clears the view and queues ordinary messages. No face identification needed. | Can they keep talking without interruptions? |
+| Independence | Aris suggests one next step. Preview recipients and content before sending. | Can they decline and continue unaided? |
+| Silence | No streak penalties, autoplay, endless feed or unsolicited fairy animation. | Does the view stay clear after dismissal? |
+
+### 03 / Visual identity and app library
+
+![Three separate glass interface studies for launching an app, checking daily tools and approving a reply, with colour samples](glass-design/cards.svg)
+
+**Read these as three successive views.** The orange outline means focus. A filled control with a verb invites action. A check plus a word confirms it. White rings mark the index tips and orange dots mark thumbs during training. Hide those aids when idle.
+
+| Token | Use |
+|---|---|
+| Orange #FF8533 | Focus, selected action and route dots with a white rim |
+| Pearl #FFF9F2 | Light strokes and primary luminous text |
+| Ink #382B24 | Text on opaque simulator cards. A see-through display cannot paint darkness over sunlight. |
+| Teal #047663 | Simulator confirmation with check mark. On optics use the brightest readable check and label. |
+| Type and motion | Start with system sans, 24 px title and 18 px body on laptop, tabular times. Measure angular legibility on hardware. Direct manipulation follows the hand. Reduced motion removes decorative flight and fades. |
+
+**Daylight test.** Compare one white arrow, one outlined numeral and a short label against sky, foliage and pavement. Remove fills and decorative edges first. If cues wash out, suppress unreliable guidance. Test through the actual optics before promising outdoor readability.
+
+**Dock** · Navigate / Messages / Aris / All apps. Allow pinning and voice lookup. Open All apps as five short pages with text labels. A single Back returns to the previous page. Keep the dock closed during navigation.
+
+| Page | Proposed entries from the sketches and discussion | First useful action |
+|---|---|---|
+| 1 · Quick tools | Notes, Calculator, News, Files | Capture one thought. News ends after a finite briefing. Files opens the local file explorer. |
+| 2 · Around me | Maps, Clock, Weather, Messages | Start navigation, set a timer, check a timestamped forecast or draft a reply. |
+| 3 · Today | Habit tracker, Task manager, Steps counter, Water counter | Check off a habit, complete a task, read a sensor estimate or log a glass with Undo. No automatic water claims. |
+| 4 · Studio | Writer, Spreadsheet, Slides, Paint | Read a paragraph, check a cell, advance a slide or draw a stroke. These represent the Office tools in the sketch. File compatibility needs separate testing. |
+| 5 · Library | Gallery, Browser, Settings, Blackhole | Review local media, open a saved article or change permissions. Blackhole is a working title with its function still open. |
+
+Counters and progress in the drawing are illustrative. Only show progress against a goal the user set. Use one shared Today card for all four daily tools. Avoid loading four programs at startup. Keep full web browsing and complex office editing outside the first device build until memory tests pass.
+
+### 04 / A window from start to finish
+
+1. **Glance.** Request time and weather. Show stale data with its timestamp or say unavailable. Never substitute example readings for live data.
+2. **Choose.** Point for 150 ms to focus. Pinch to activate a button. Focus alone never sends, deletes or buys anything.
+3. **Arrange.** Pinch a blank title area to move. Hold opposite corners with two extended index fingers for 220 ms, spread to scale and lower hands to finish. Offer size presets and voice or button alternatives.
+4. **Switch.** Each tab stores a document identifier and reading position. Pause hidden work, save drafts locally and restore the chosen tab. Start with one visible card on hardware. Multiple windows remain a laptop experiment.
+5. **Leave.** Back closes a detail, Home clears the card and Quiet suspends ordinary prompts. If a hand disappears, freeze briefly then cancel the grip. Never treat tracking loss as confirmation.
+
+**Modes are shortcuts to these behaviours.** Live gives a glance, Explore gives directions, Focus and Create open one workspace, Social clears interruptions, Companion summons Aris and Quiet clears the overlay. Private is an independent permission setting across all modes. Camera access requires an indicator and a stop control. Keep gaze and video transient by default. Require permission before sending context off device.
+
+### 05 / How light becomes an interface
+
+A **head-fixed** clock stays in the same corner when you turn. A **world-fixed** dot should stay on the pavement. Both can start as flat sprites, small images drawn at chosen coordinates. For a ground dot, measure head pose, locate the ground, project the route point into the calibrated eye view and clip it to the visible area. Hide dots when confidence falls. Show a turn arrow only if direction remains reliable.
+
+A holographic optical element redirects light. Its presence alone does not create a volumetric image or provide tracking. For the proposed monocular design, try one arrow and distance first. Compare a narrow 4° test view with the proposed 16.8° trail under the same axis and eye position. Neither is a measured usable field here.
+
+### 06 / What we build and what we reuse
+
+```mermaid
+flowchart TD
+  A[Camera, IMU and controls] --> B[Hand events and pose confidence]
+  B --> C[ARIS shell and permissions]
+  D[Apps and local drafts] --> C
+  C --> E[Window layout and sprite drawing]
+  B --> F[Calibrated route projection]
+  F --> E
+  E --> G[Display driver and controller]
+  G --> H[Light engine and optical combiner]
+```
+
+| Option | Decision and evidence |
+|---|---|
+| iOS | Study consistency and accessibility. [Apple publishes XNU](https://github.com/apple-oss-distributions/xnu), the underlying kernel. That repository does not supply a complete iOS interface or a board port for ARIS. Use original assets and code. |
+| Android XR | [Jetpack XR](https://developer.android.com/develop/xr/jetpack-xr-sdk) supports spatial software. Reconsider for supported hardware. We have no verified Android XR port for the proposed board. |
+| Embedded Linux | First candidate. Start with the [Milk-V board SDK](https://github.com/milkv-duo/duo-buildroot-sdk-v2). [Buildroot](https://buildroot.org/) generates a tailored Linux system. Linux handles processes, memory, files and drivers. |
+| LVGL | Test [LVGL](https://github.com/lvgl/lvgl) for buttons, labels and sprites. ARIS must supply focus rules, pose tracking, optical calibration and app lifecycle. |
+| Custom kernel | Defer. Writing drivers, scheduling, recovery and memory management would postpone the first useful display test. |
+
+**Memory exercise.** [Milk-V Duo 256M](https://milkv.io/duo) pairs SG2002 with 256 MB. Treat 128 MB as a stress-test ceiling for the combined system and 8 GB as proposed storage. At an illustrative 640 × 480, two RGB565 buffers take 640 × 480 × 2 bytes × 2 = 1,228,800 bytes, about 1.17 MiB. Camera buffers, model, fonts, kernel and reserved memory are extra. Measure peak use before assigning quotas.
+
+**First app format.** Ship built-in tools sharing one renderer, icon set and fonts. Each tool declares its name, actions, permissions, saved state and assets. A future store requires isolation, package verification, update rollback and measured installed size. A browser simulation cannot establish those properties.
+
+### 07 / Evidence before expansion
+
+| Stage | Proof required |
+|---|---|
+| Laptop now | Point, drag and diagonal resize exist. The sample benchmark below missed 30 detections/s. Repeat on live hands and count failed grabs. |
+| Next zero-cost study | Mock Clock → Notes → Quiet in a constrained viewport. Ask first-time testers to open, move and dismiss a note without coaching. Record mistakes and unwanted selections. |
+| Board bench | Verify exposed connector, signal format, timing, power and driver against the chosen engine controller. Demonstrate a test pattern before ordering custom boards. |
+| Optical bench | Capture an arrow and text with an artificial eye. Measure clipping, contrast, alignment and drift. Require optical safety review before wearer trials. |
+| Product decision | Measure battery draw, temperature, memory, input latency and task completion together. Decide whether to keep this processor before building a store. |
+
+*The feature catalogue is a design proposal. The section below documents the running simulator and its current controls.*
+
 ## Glass OS 0.0.5 · Point, pinch and resize
 
 Close the old camera session first. Double-click [Start Diagonal.cmd](pinch/Start%20Diagonal.cmd) or run `node pinch/server.cjs --single` from the project root. Open [the local workspace](http://127.0.0.1:8743/) in Chrome. The earlier versions remain available separately.
