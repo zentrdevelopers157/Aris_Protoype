@@ -38,14 +38,15 @@ function match(old, samples){
 }
 export function controller(initial=null){
   let selected=initial, tracks=[], grip=null, locked=false, serial=0;
-  return (input,boxes,bounds)=>{
+  let focus=null;
+  return (input,boxes,bounds,now=performance.now())=>{
     const samples=input.filter(Boolean).slice(0,2);
     const previous=match(tracks,samples);
     tracks=samples.map((p,i)=>{
       const old=previous[i],h={x:p.x,y:p.y,id:old?.id??++serial,armed:old?.armed,closed:old?.closed};
       if(old){
         // Small changes are often tremor. Follow larger, deliberate motions faster.
-        const alpha=distance(old,p)>12 ? .82 : .38;
+        const alpha=distance(old,p)>10 ? 1 : .6;
         for(const k of ['x','y'])h[k]=old[k]+alpha*(p[k]-old[k]);
       }
       if(p.gap>=.55){h.armed=true;h.closed=false}
@@ -55,6 +56,20 @@ export function controller(initial=null){
     const closed=tracks.filter(h=>h.closed);
     const answer=(mode,next=null,hover=null)=>({mode,next,hover,selected,tracks});
     const hover=tracks.filter(h=>h.armed).map(h=>topAt(h,boxes)).find(Boolean);
+    // An extended index is a touch after a short pause. Reserve corners for resizing.
+    const finger=tracks[0];
+    const target=tracks.length===1 && samples[0].pointing && finger.armed &&
+      !locked && !grip && hover && hover!==selected && corner(finger,selected)<0 ? hover : null;
+    if(!target)focus=null;
+    else if(focus?.target!==target || distance(finger,focus)>38 || now-focus.last>650){
+      focus={target,x:finger.x,y:finger.y,start:now,last:now};
+    }else{
+      focus.last=now;
+      if(now-focus.start>=150){
+        selected=target;focus=null;
+        return answer('focus');
+      }
+    }
     if(!tracks.length){grip=null;locked=false;return answer('idle')}
     if(locked || grip?.mode==='resize' && closed.length!==2){
       grip=null;locked=closed.length>0;

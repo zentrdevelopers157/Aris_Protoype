@@ -36,3 +36,19 @@ for(const flip of [false,true]){
  assert.equal(send(hand(box.x,box.y,true),hand(box.x+box.w,box.y,true)),'retry');
 }
 console.log('Both diagonals passed: select, move, hold, grow, shrink, release, reject adjacent corners.');
+
+const box={x:300,y:200,w:400,h:300,z:1};
+const run=controller();
+const point={x:500,y:350,gap:.9,pointing:true};
+const check=(ms,...hands)=>run(hands,[box],bounds,ms);
+assert.equal(check(0,point).selected,null);
+assert.equal(check(100,point).selected,null);
+assert.equal(check(180,point,{...point,x:700}).selected,null);
+assert.equal(check(220,point).selected,null);
+assert.equal(check(400,point).mode,'focus');
+const pinch={...point,gap:.25};
+assert.equal(check(450,pinch).mode,'move');
+assert.equal(check(500,{...pinch,x:560}).next.x,360);
+assert.equal(check(600,point).next,null);
+assert.equal(check(650).selected,box);
+console.log('Index selection, interruption, drag and drop passed.');

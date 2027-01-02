@@ -72,15 +72,21 @@ for(const b of boxes){
     place(b,step?fit({...b,x:b.x+step[0],y:b.y+step[1]},bounds):stretch(b,k,bounds));
   };
 }
-const hints={idle:'Show open palms to begin.',aim:'Aim a ring at a panel, then pinch and release.',
- ready:'Pinch the middle to select or move.',select:'Selected. Open your fingers.',
+const hints={idle:'Show open palms to begin.',aim:'Point your index finger at a window.',
+ ready:'Hold your fingertip still to select. Pinch the middle to drag.',focus:'Selected. Pinch to drag or grab opposite corners.',select:'Selected. Open your fingers.',
  release:'Open your fingers. Selection stays.',corner:'Pinch one corner, then its diagonal opposite.',
  wait:'Keep holding. Pinch the opposite corner with your other hand.',
  retry:'Open both hands. Try opposite corners of the orange window.',
  move:'Moving. Open your fingers to drop.',resize:'Spread diagonally or bring closer. Release to finish.'};
 function follow(points){
   const samples=points.map(p=>measure(p,video.videoWidth,video.videoHeight,innerWidth,innerHeight));
-  for(const p of samples)if(p)p.y-=bounds.top;
+  for(const [i,p] of samples.entries())if(p){
+    p.x=p.index.x;
+    p.y=p.index.y-bounds.top;
+    const hand=points[i];
+    const reach=i=>Math.hypot(hand[i].x-hand[0].x,hand[i].y-hand[0].y);
+    p.pointing=reach(8)>1.12*reach(6);
+  }
   const {mode,tracks,selected:b,hover,next}=update(samples,boxes,bounds);
   select(b);if(b)b.z=level;
   if(next)place(b,next);
@@ -106,14 +112,14 @@ function stop(message='Camera off. Your selection stays.'){
 // Transfer only one frame at a time. Never queue stale video behind a slow detection.
 async function start(){
   const id=++generation;
-  el('#camera span').textContent='Cancel';prompt('Loading the local tracker…');
+  el('#camera span').textContent='Cancel';prompt('Starting hand tracking… First launch may take a few seconds.');
   worker=new Worker('/tracker.js');
   worker.onerror=e=>{console.error(e);if(id===generation)stop('Tracker failed. Restart the local server.')};
   let count=0,since=performance.now(),frame=-1;
-  function tick(now){
+  function tick(now,repeat=true){
     if(id!==generation)return;
-    loop=requestAnimationFrame(tick);
-    if(busy||drag||video.readyState<2||video.currentTime===frame||now-last<32)return;
+    if(repeat)loop=requestAnimationFrame(tick);
+    if(busy||drag||video.readyState<2||video.currentTime===frame||now-last<12)return;
     last=now;frame=video.currentTime;busy=true;
     createImageBitmap(video).then(bitmap=>{
       if(id!==generation){bitmap.close();return}
@@ -137,15 +143,16 @@ async function start(){
     }
     busy=false;
     if(!drag)follow(data.points);
+    tick(performance.now(),false);
     count++;
     const now=performance.now();
     if(now-since>=1000){
-      el('#mode').textContent=Math.round(count*1000/(now-since))+' updates/s · '+data.points.length+' hands';
-      document.documentElement.style.setProperty('--ease',Math.min(110,Math.round(.7*(now-since)/count))+'ms');
+      el('#mode').textContent=Math.round(count*1000/(now-since))+' updates/s · '+data.points.length+' hands · '+data.backend+' '+Math.round(now-data.stamp)+' ms';
+      document.documentElement.style.setProperty('--ease',Math.min(32,Math.round(.45*(now-since)/count))+'ms');
       count=0;since=now;
     }
   };
-  worker.postMessage({init:true});
+  worker.postMessage({init:true,cpu:location.hash==='#cpu'});
 }
 el('#camera').onclick=()=>worker?stop():start();
 window.onpagehide=()=>stop();

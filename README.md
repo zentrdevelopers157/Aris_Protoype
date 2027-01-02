@@ -2,19 +2,21 @@
 
 **Single-ear spatial computer · Prototype 1 research**
 
-## Glass OS 0.0.3 · Diagonal resize
+## Glass OS 0.0.4 · Point, pinch and resize
 
 Close the old camera session first. Double-click [Start Diagonal.cmd](pinch/Start%20Diagonal.cmd) or run `node pinch/server.cjs --single` from the project root. Open [the local workspace](http://127.0.0.1:8743/) in Chrome. The earlier versions remain available separately.
 
 ![Selected Motion panel with four orange corner handles](pinch/single/selected.png)
 
-1. **Select.** Open the hand, aim at a window, pinch once and reopen. Selection stays orange. The first pinch does not move it.
-2. **Move.** Pinch the middle again and hold. Move one hand, then open to drop. Keep the same selection.
+1. **Point.** Hold one extended index fingertip over the middle of a window with your thumb apart. The ring follows the fingertip. Two or more steady samples spanning at least 150 ms select the window in orange. A quick pinch and release also selects it.
+2. **Move.** Pinch thumb and index together over the middle and hold. Move one hand, then open to drop. Keep the same selection.
 3. **Resize.** Aim both open hands at opposite corners. Green indicates a corner hit. Pinch top left and bottom right, or top right and bottom left. Hold the first while grabbing the other. Spread diagonally to enlarge or draw together to shrink. Open both hands before the next gesture. Adjacent corners are rejected.
 
 **Why it works.** [The controller](pinch/single/control.mjs) divides the current distance between the two pinch points by their starting distance. A change from 300 to 450 pixels scales both width and height by 1.5. The centre stays fixed until it hits a workspace boundary. Try the mouse first by selecting a panel and dragging an orange corner.
 
-**Latency.** [A worker](pinch/single/tracker.js) runs the detector off the UI thread. [The app](pinch/single/app.mjs) keeps one frame in flight, requests 480 × 360 video, skips stale frames and smooths motion. The footer reports completed tracking updates per second. A sample feed reached about 5 updates/s in one headless test. Real laptop responsiveness is unverified. Smoothing cannot replace missing samples.
+**How tracking works.** [The app](pinch/single/app.mjs) uses landmark 8 for the cursor and measures the distance to landmark 4 (thumb) relative to palm width. A gap below 40% grabs and 55% releases. [The controller](pinch/single/control.mjs) filters small movements and follows larger ones immediately. Two hands suspend point selection so the second finger cannot switch panels.
+
+**Checking lag.** [The worker](pinch/single/tracker.js) tries WebGL 2 acceleration and falls back to CPU. The app requests 480 × 360 video, sends one frame at a time and checks for fresh video immediately after each result. Animation is capped at 32 ms, previously 110 ms. The footer reports updates per second, hands, backend and the most recent frame submission to result time. Compare the same gesture after warm-up in [default mode](http://127.0.0.1:8743/) and [CPU mode](http://127.0.0.1:8743/#cpu). Stop and restart the camera when switching. Higher updates/s and lower ms are better. These numbers exclude webcam exposure and final screen rendering.
 
 Run `node pinch/single/test.mjs` to check both diagonal pairs, selection, dragging, proportional scaling and release. Separate browser tests used a sample webcam feed and controlled landmark positions. No personal camera imagery is included.
 
